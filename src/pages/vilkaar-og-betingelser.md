@@ -11,7 +11,7 @@ Disse generelle vilkår ("Vilkår") gælder for alle ydelser, som jeg igennem JK
 Vilkårene udgør en juridisk bindende aftale mellem mig og Kunden, når Kunden accepterer mit tilbud eller min ordrebekræftelse.
 
 ## 2. Ydelser og omfang
-Jeg leverer de ydelser, der er specificeret i den underskrevne projektaftale, tilbud eller ordrebekræftelse ("Aftalen"). Ydelserne kan omfatte digitalt design, webudvikling, branding og digital markedsføring.
+Jeg leverer de ydelser, der er specificeret i den underskrevne projektaftale, tilbud eller ordrebekræftelse ("Aftalen"). Ydelserne kan omfatte softwareudvikling, integrationer, automatisering og AI-løsninger, hjemmesider og webshops, teknisk rådgivning samt teknisk ledelse, herunder som Fractional CTO.
 
 Omfanget af arbejdet er defineret i Aftalen. Eventuelt ekstra arbejde eller ændringer i omfanget ("scope creep") skal aftales skriftligt og kan medføre justering af tidsplan og pris.
 
@@ -22,9 +22,17 @@ Alle priser angives i DKK eller EUR, afhængigt af kundens geografiske placering
 
 Priserne er eksklusive moms (VAT), medmindre andet er angivet. Moms vil blive tilføjet på fakturaen i henhold til gældende dansk lov. Ved fakturering i anden valuta end DKK angives momsbeløbet også i DKK efter valutakursen på fakturadatoen.
 
-**Betalingsbetingelser:**
+Medmindre andet fremgår af Aftalen, gælder følgende betalingsbetingelser:
+
+**Projekter til fast pris:**
 - 50 % af projektets samlede honorar betales ved underskrivelse af Aftalen. Projektet påbegyndes først, når betalingen er modtaget.
 - De resterende 50 % betales ved endelig levering af alle aftalte ydelser. Faktura sendes ved levering, og betaling forfalder 8 dage efter fakturadatoen.
+
+**Klippekort:**
+- Klippekort faktureres ved køb, og betaling forfalder 8 dage efter fakturadatoen. Forbrugt tid trækkes fra klippekortet.
+
+**Faste månedlige aftaler, f.eks. Fractional CTO:**
+- Den aftalte pris faktureres månedligt, og betaling forfalder 8 dage efter fakturadatoen.
 
 Ved forsinket betaling kan jeg opkræve morarente i henhold til Renteloven samt et gebyr for B2B-transaktioner.
 
@@ -52,7 +60,7 @@ Jeg garanterer, at leverancerne overholder de specifikationer, der fremgår af A
 - For ydelser til erhvervskunder (B2B) skal eventuelle reklamationer indsendes skriftligt inden for rimelig tid efter, at fejlen er opdaget eller burde være opdaget. Jeg har ret til at afhjælpe eller levere ydelserne på ny.
 
 ## 8. Opsigelse
-Aftalen kan opsiges af begge parter med 1 måneds skriftlig varsel, medmindre andet er aftalt.
+Aftalen kan opsiges af begge parter med 1 måneds skriftligt varsel, medmindre andet er aftalt. Faste månedlige aftaler har ingen bindingsperiode ud over opsigelsesvarslet.
 
 Aftalen kan opsiges øjeblikkeligt ved væsentlig misligholdelse, f.eks. betydelig forsinkelse i betaling eller levering.
 
