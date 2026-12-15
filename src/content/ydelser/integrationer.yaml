@@ -1,34 +1,34 @@
 order: 3
 name: Integrationer & API'er
-heading: Få systemerne til at tale sammen, så I kan tale om noget andet
-description: Integrationer mellem regnskab, CRM, webshop, lager og egne systemer. Data bliver tastet én gang og dukker op de rigtige steder.
-intro: De fleste virksomheder har fine systemer hver for sig. Problemet bor i mellemrummet, hvor et menneske flytter data fra den ene skærm til den anden. Jeg bygger broen, så tallene følger med af sig selv.
+heading: Integrationer mellem de systemer, I allerede har
+description: Integrationer mellem ERP, regnskab, CRM, webshop og egne systemer, så I slipper for at taste de samme data flere gange.
+intro: Jeres regnskabssystem er sikkert fint, og det er jeres CRM nok også. Problemet er, at en kollega skal taste ordren ind igen, når den skal fra det ene til det andet. Det arbejde kan en integration overtage.
 symptoms:
-  - Den samme kunde findes tre steder med fire adresser
-  - Fakturaen venter på, at nogen får tastet ordren
-  - Regnskabet og webshoppen er uenige om, hvad der er solgt
-  - Integrationen gik i stykker i tirsdags, og I fandt ud af det i dag
+  - De samme kunder er oprettet i flere systemer med forskellige oplysninger
+  - Fakturaerne bliver sendt sent, fordi ordrerne først skal tastes ind
+  - Tallene i webshoppen og regnskabet stemmer ikke
+  - Jeres nuværende integration fejler, uden at nogen får besked
 offerings:
-  - title: Regnskab, ordrer og CRM
-    text: Kunder, ordrer og fakturaer følges ad fra salg til bogføring. Nummeret kommer retur, så man altid kan finde den ene ud fra den anden.
-  - title: Webshop, kasse, lager og betaling
-    text: Salget bliver registreret ét sted, uanset om det sker på nettet eller over disken, og lageret følger med.
-  - title: Jeres kunders systemer
-    text: Lad kunderne bestille fra det, de allerede bruger. Det kan være et API, en fil eller et regneark. Det behøver ikke være fint for at være smart.
-  - title: Egne API'er
-    text: Findes der ikke en færdig kobling, bygger jeg den og dokumenterer den, så andre også kan bruge den.
+  - title: Regnskab, ERP og CRM
+    text: Kunder, ordrer og fakturaer bliver synkroniseret, så salg og økonomi ser på de samme tal.
+  - title: Webshop, POS, lager og betaling
+    text: Salg fra webshop og butik ender samme sted, og lageret bliver opdateret. Det gælder også returvarer og refunderinger, som ofte bliver glemt.
+  - title: Integration med jeres kunders systemer
+    text: Større kunder vil gerne bestille fra deres eget system. Det kan løses med et API, en fil på en server eller et regneark.
+  - title: API'er
+    text: Skal andre kunne integrere med jeres produkt, designer og bygger jeg API'et og skriver dokumentationen.
 process:
-  - title: Tegn kortet
-    text: Hvilke systemer har I, hvad skal flyttes hvorhen, og hvem har ret, når to systemer er uenige?
-  - title: Byg med seler og livrem
-    text: Forbindelser ryger, og systemer går ned. Derfor bliver fejl fanget, forsøgt igen og skrevet ned, og den samme ordre bliver ikke oprettet to gange.
-  - title: Hold øje
-    text: Når et system ændrer sig, skal integrationen følge med. I får besked, før kunderne gør.
+  - title: Vi kortlægger systemerne
+    text: Hvilke data skal flyttes, hvor tit og i hvilken retning? Vi skal også beslutte, hvilket system der bestemmer, når to af dem er uenige.
+  - title: Jeg bygger og tester
+    text: API'er går ned og ændrer sig. Derfor er logging, retries og beskyttelse mod dubletter med fra starten.
+  - title: Monitorering
+    text: I får en besked, når noget fejler, og kan se, hvilken ordre det handler om.
 honest:
-  title: Ikke alt skal kobles sammen
-  text: Sker det to gange om måneden og tager fem minutter, så lad det være. En integration skal også passes, og den skal tjene sig selv hjem.
+  title: Hvornår det ikke kan betale sig
+  text: Hvis det drejer sig om ti ordrer om måneden, er det billigere at taste dem. En integration skal også vedligeholdes, og den tid skal den helst kunne tjene ind igen.
 proof:
-  title: Det har jeg gjort før
-  text: Tre selskaber, to regnskabssystemer og ét ordresystem. Eller kunder, der bestilte direkte fra deres eget regneark.
+  title: Cases
+  text: Jeg har blandt andet forbundet et ordresystem med to regnskabssystemer på tværs af tre selskaber og ladet kunder bestille direkte fra Smartsheet.
   cases: [ordre-til-faktura, regneark-til-ordre, faelles-crm]
 tags: [e-conomic, Billy, Bitrix24, SumUp, Smartsheet, REST API, Webhooks]

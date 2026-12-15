@@ -2,34 +2,34 @@
 import AiUseCases from './AiUseCases.astro';
 
 const standards = [
-  { title: 'Jeg kan forklare hver linje', text: 'Jeg bruger selv AI som værktøj, når jeg udvikler. Men jeg læser, forstår og tester alt, før det når frem til jer. I får ikke kode, som ingen ved, hvorfor virker.' },
-  { title: 'Det bliver målt og ikke bare demonstreret', text: 'Alt ser godt ud i en demo. Derfor tester jeg på jeres egne, rodede data og tæller, hvor tit svaret er rigtigt.' },
-  { title: 'Tvivl er en funktion', text: 'Systemet skal kunne sige "det ved jeg ikke". Usikre svar går til et menneske i stedet for at blive pyntet på.' },
-  { title: 'Jeres data er jeres', text: 'Vi aftaler på forhånd, hvad der må sendes hvorhen, og hvad der skal blive i huset. Og I kan se, hvad systemet har gjort og hvorfor.' },
-  { title: 'Ingen tekst for tekstens skyld', text: 'Målet er mindre støj og ikke mere af den. Jeg bygger ikke maskiner, der fylder jeres hjemmeside eller kundernes indbakke med ord, ingen har tænkt over.' },
-  { title: 'Det skal kunne passes', text: 'Modeller og priser ændrer sig. Løsningen bliver bygget, så delene kan skiftes ud, og så den stadig virker, når nyhedens interesse har lagt sig.' },
+  { title: 'Jeg kender koden', text: 'Jeg bruger AI, når jeg udvikler, og det gør mig hurtigere. Jeg læser og tester stadig al koden, og I kan altid spørge, hvorfor noget er lavet, som det er.' },
+  { title: 'Vi måler, hvor tit den tager fejl', text: 'En demo siger ikke ret meget. Jeg tester på jeres egne data, også de rodede, og viser jer fejlraten, før I beslutter noget.' },
+  { title: 'Usikre svar bliver sendt videre', text: 'Når modellen er i tvivl, skal sagen over til en medarbejder. Det skal bygges ind fra starten, for AI lyder lige sikker, uanset om svaret er rigtigt.' },
+  { title: 'Styr på data', text: 'Vi aftaler, hvilke data der må sendes til hvilke leverandører. Alt, hvad løsningen gør, bliver logget, så I kan se, hvad der er sket på en given sag.' },
+  { title: 'I kan skifte model', text: 'Modeller og priser ændrer sig hele tiden. Jeg bygger det, så I kan skifte leverandør uden at lave resten om.' },
+  { title: 'Ikke mere indhold, end I har brug for', text: 'Jeg laver ikke løsninger, der masseproducerer blogindlæg eller salgsmails. Det er der rigeligt af i forvejen.' },
 ];
 
 const notFor = [
-  'Beslutninger om mennesker, for eksempel hvem der skal ansættes',
-  'Beregninger, der skal være rigtige hver gang. Det er almindelig software bedre til',
-  'Opgaver, hvor en fast regel er nok',
-  'Svar til kunder, som ingen hos jer vil stå på mål for',
+  'At vælge, hvem der skal ansættes eller fyres',
+  'Lønberegning, moms og andre regnestykker. Det er almindelig kode bedre til',
+  'Opgaver, der kan løses med en simpel regel eller et filter',
+  'Automatiske svar til kunder, hvis ingen hos jer holder øje med dem',
 ];
 ---
 
 <div>
-  <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">Hvad kan man så bruge det til?</h2>
+  <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">Seks eksempler</h2>
   <p class="text-lg text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-8">
-    Seks eksempler på opgaver, hvor AI kan gøre en forskel i en helt almindelig virksomhed. Læg mærke til den sidste kolonne. Der er altid et menneske i den.
+    Det er eksempler på, hvad man kan bruge AI til i en almindelig virksomhed. Hos jer ser det sikkert lidt anderledes ud, men princippet er det samme: AI laver forarbejdet, og I beslutter.
   </p>
   <AiUseCases />
 </div>
 
 <div>
-  <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">Godt håndværk, også når maskinen hjælper til</h2>
+  <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">Sådan arbejder jeg med AI</h2>
   <p class="text-lg text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-8">
-    Det er blevet let at få noget til at se færdigt ud. Det er stadig svært at lave noget, man kan stole på. Det er den sidste del, I betaler mig for.
+    Man kan få AI til at bygge en flot prototype på en eftermiddag. Der er et stykke vej derfra til noget, man tør lade køre i sin forretning, og det er den del, jeg har 15 års erfaring med.
   </p>
   <ul class="grid md:grid-cols-2 gap-x-8 gap-y-8">
     {standards.map((item) => (
@@ -42,11 +42,11 @@ const notFor = [
 </div>
 
 <div>
-  <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">Det ville jeg ikke bruge AI til</h2>
+  <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">Hvad jeg ikke ville bruge AI til</h2>
   <ul class="space-y-2 text-lg text-frost-accent dark:text-gray-300 list-disc pl-6 max-w-3xl">
     {notFor.map((item) => <li>{item}</li>)}
   </ul>
   <p class="mt-6 text-lg text-frost-accent dark:text-gray-300">
-    Læs også <a href="/ai/" class="underline underline-offset-2 decoration-1 hover:text-frost-dark dark:hover:text-gray-100 transition-colors">min generelle tilgang til AI</a>.
+    Se også, <a href="/ai/" class="underline underline-offset-2 decoration-1 hover:text-frost-dark dark:hover:text-gray-100 transition-colors">hvordan jeg selv bruger AI</a>.
   </p>
 </div>

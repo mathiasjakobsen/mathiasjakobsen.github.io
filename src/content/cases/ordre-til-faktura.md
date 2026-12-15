@@ -1,38 +1,38 @@
 ---
-order: 7
-title: Fra ordre til faktura uden at taste det hele igen
+order: 8
+title: Fra ordre til faktura i tre selskaber
 product: Regnskabsintegration
 client: VoiceArchive
 audience: Økonomi og projektledere i tre selskaber
 period: 2015–2020
 role: Arkitekt og hovedudvikler
-summary: Tre selskaber og to regnskabssystemer, men kun ét ordresystem. Integrationen sørgede for, at fakturagrundlaget lå klar i det rigtige regnskab.
+summary: VoiceArchive havde ét ordresystem, men fakturerede fra tre selskaber i to regnskabssystemer. Integrationen oprettede fakturakladden det rigtige sted.
 highlights:
   - Kunde, linjer, valuta, moms og betalingsfrist følger med ordren
-  - Fakturanummeret bliver skrevet tilbage på ordren
-  - Spærrer for, at den samme ordre bliver sendt to gange på én gang
+  - Fakturanummeret bliver sendt tilbage til ordren
+  - Beskyttelse mod, at den samme ordre bliver sendt to gange
 tech: [Ruby on Rails, PostgreSQL, Redis]
 ---
 
 ## Udfordringen
 
-VoiceArchive fakturerede fra tre selskaber i forskellige lande, med hver deres valuta og betalingsbetingelser og med to forskellige regnskabssystemer. Ordrerne kom til gengæld ét sted fra.
+VoiceArchive fakturerede fra tre selskaber i forskellige lande. De havde hver deres valuta og betalingsbetingelser, og regnskabet lå i to forskellige systemer. Alle ordrerne kom fra det samme ordresystem.
 
-Det er den slags opgave, der let ender som copy-paste mellem to skærme. Og hvor en tastefejl først bliver opdaget, når kunden ringer.
+Uden en integration ville nogen skulle kopiere hver eneste ordre fra den ene skærm til den anden.
 
 ## Løsningen
 
-En lille tjeneste, der står midt imellem og taler alle sprogene. Når en ordre er klar til at blive faktureret, opretter eller opdaterer den kunden, samler linjerne, vælger den rigtige momskode og valuta og lægger det hele klar i regnskabet. Bagefter får ordren sit fakturanummer retur, så de to systemer er enige.
+Jeg byggede en service, der ligger mellem systemerne. Når en ordre er klar til fakturering, opretter eller opdaterer den kunden, samler linjerne, vælger momskode og valuta og opretter kladden i det rigtige regnskab. Derefter får ordren sit fakturanummer.
 
-Der er næsten ingen brugerflade. Den bedste integration er den, ingen lægger mærke til.
+Der er næsten ingen brugerflade. Det meste af tiden er der ikke noget at se på.
 
-## Detaljerne, der gør forskellen
+## Et par detaljer
 
-- **Fakturaer, man kan læse.** Linjerne fortæller, hvad der er lavet: ydelse, sprog, stemme og kundens egen reference. Genindtalinger er tydeligt markeret.
-- **"Gik den igennem?"** Ryger forbindelsen midt i det hele, tjekker systemet, om ordren alligevel nåede frem, før det prøver igen.
-- **Første ting først.** Kunden skal findes i regnskabet, før fakturaen bliver lavet.
-- **Et lighus til de døde.** Overførsler, der var gået i stå, landede på en side med adressen "/morgue". Så var ingen i tvivl om, hvor man skulle kigge.
+- Fakturalinjerne er til at forstå for kunden. De viser ydelse, sprog, stemme og kundens egen reference, og genindtalinger er markeret.
+- Hvis forbindelsen ryger, tjekker systemet, om ordren nåede frem, før det prøver igen.
+- Kunden bliver altid oprettet i regnskabet før fakturaen.
+- Overførsler, der var gået i stå, kunne man finde på en side med adressen "/morgue".
 
 ## Min rolle
 
-Jeg havde ansvaret for løsningen, tegnede den og skrev næsten det hele, fra første linje i november 2015. Den kom i drift i foråret 2016 og blev passet og forbedret frem til 2020, hvor jeg byggede regnskabskoblingen direkte ind i selve platformen. Det var ét system mindre at holde øje med.
+Jeg havde ansvaret for løsningen, designede arkitekturen og skrev næsten al koden. Jeg begyndte i november 2015, og den gik live i foråret 2016. I 2020 byggede jeg integrationen ind i selve platformen, så vi havde ét system mindre at vedligeholde.

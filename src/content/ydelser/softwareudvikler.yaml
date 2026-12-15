@@ -1,34 +1,34 @@
 order: 1
 name: Softwareudvikling
-heading: Software, der passer til jer. Ikke omvendt
-description: Skræddersyede systemer, kundeportaler og nye produkter til små og mellemstore virksomheder. Bygget i små skridt og til at leve med bagefter.
-intro: Når standardsystemerne næsten passer, ender man med at bygge resten i regneark. Jeg udvikler de værktøjer, der mangler, så de følger jeres måde at arbejde på, og så nogen også kan vedligeholde dem om fem år.
+heading: Software til det, jeres standardsystemer ikke kan
+description: Interne værktøjer, kundeportaler, MVP'er og modernisering af legacy-systemer for små og mellemstore virksomheder. Udviklet af én erfaren softwareudvikler i Aarhus.
+intro: De fleste virksomheder kommer langt med standardsystemer og et par regneark. Når det ikke rækker længere, udvikler jeg det, der mangler. Det kan være et internt værktøj, en kundeportal, en MVP eller en ny udgave af det system, ingen rigtig har lyst til at røre ved.
 symptoms:
-  - Det vigtigste regneark i firmaet hedder noget med "endelig_v7"
-  - Kunderne ringer for at få svar, de selv kunne have slået op
-  - I har en idé til et produkt, men ingen til at bygge det
-  - Det gamle system virker, men ingen tør ændre noget i det
+  - I styrer en vigtig del af forretningen i et regneark, som kun én person forstår
+  - Kunderne ringer for at få svar på noget, de godt kunne have slået op selv
+  - I har en idé til et produkt, men mangler en til at bygge det
+  - Jeres system er fra før GDPR, og udvikleren bag er stoppet
 offerings:
-  - title: Interne værktøjer
-    text: Ét sted til sager, planlægning, lager eller produktion i stedet for regneark, mails og gule sedler. Med kun de knapper, I faktisk bruger.
-  - title: Kundeportaler og selvbetjening
-    text: Lad kunderne bestille, følge med og hente det, de skal bruge, når det passer dem. Det sparer begge parter for en masse "hvor langt er I?".
-  - title: Nye produkter og første versioner
-    text: Fra idé til noget, rigtige mennesker kan prøve. Lille nok til at komme hurtigt i gang og solidt nok til, at man kan bygge videre på det.
-  - title: Fornyelse af gamle systemer
-    text: Jeg skifter det gamle ud stykke for stykke, mens I arbejder videre. Gammelt og nyt kører side om side, til ingen savner det gamle.
+  - title: Interne værktøjer og dashboards
+    text: Når sager, planlægning eller lager er spredt over mails og regneark, samler jeg det i ét system, som er lavet til den måde, I arbejder på.
+  - title: Kundeportaler
+    text: Jeres kunder kan selv bestille, følge status og hente filer eller fakturaer. Det giver dem hurtigere svar og jer færre opkald.
+  - title: MVP'er og nye produkter
+    text: Vi finder ud af, hvad første version skal kunne, og får den ud til rigtige brugere. Jeg bygger den på en moden stack, så I ikke skal starte forfra, hvis den bliver en succes.
+  - title: Legacy og modernisering
+    text: Jeg har stået for moderniseringen af et ti år gammelt system, som en hel virksomhed arbejdede i imens. Det foregik ét område ad gangen, og det er stadig sådan, jeg helst gør det.
 process:
-  - title: Vis mig tirsdagen
-    text: Jeg ser, hvordan I arbejder i dag, og hvor det gør ondt. Først derefter taler vi om skærme og knapper.
-  - title: Byg lidt, vis det frem
-    text: I prøver løsningen undervejs og ikke først til sidst. Så er det billigt at skifte mening.
-  - title: Hold det i live
-    text: Software bliver ikke færdig ved lanceringen. Jeg kan stå for drift og videreudvikling eller give det ordentligt videre til jeres egne folk.
+  - title: Vi starter hos dem, der skal bruge det
+    text: Jeg vil gerne se, hvordan I arbejder i dag, før vi taler features. Det plejer at ændre listen en del.
+  - title: Vi aftaler første version
+    text: I får et overslag på scope og pris, før jeg går i gang. Derefter viser jeg jer løbende, hvor langt jeg er, så I kan nå at blive klogere undervejs.
+  - title: Drift og videreudvikling
+    text: Efter launch kan jeg stå for hosting, support og nye features. Har I selv udviklere, sørger jeg for en ordentlig overlevering.
 honest:
-  title: Nogle gange skal I ikke bygge noget
-  text: Findes der et standardsystem, der løser opgaven godt nok, siger jeg det. Det er billigere for jer, og så kan vi bruge kræfterne dér, hvor I faktisk skiller jer ud.
+  title: Måske skal I bare købe noget
+  text: Hvis der findes et standardsystem, som løser 80 % af jeres behov, er det som regel det rigtige valg. Det siger jeg gerne på det første møde, og så kan jeg i stedet hjælpe med at vælge det og få det sat op.
 proof:
-  title: Det har jeg gjort før
-  text: Jeg har både bygget nyt fra bunden og fornyet et ti år gammelt system, mens hele firmaet brugte det.
-  cases: [kundeportal, platform, voicefinder]
+  title: Cases
+  text: Jeg har stået i spidsen for VoiceFlow fra idé til drift og for moderniseringen af VoiceArchives produktionsplatform. Systemet til morˢ har jeg udviklet alene.
+  cases: [kundeportal, platform, mors]
 tags: [Ruby on Rails, Go, PHP, React, React Native, PostgreSQL]

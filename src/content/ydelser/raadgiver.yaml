@@ -1,36 +1,36 @@
 order: 5
 name: Teknisk rådgivning
-heading: En, der kan sige, om det er en god idé
-description: Teknisk rådgivning om systemvalg, leverandører, arkitektur og due diligence. Klare anbefalinger på almindeligt dansk.
-intro: Tekniske beslutninger er svære at tage, når man ikke kan gennemskue dem, og når alle andre ved bordet har noget at sælge. Jeg sætter mig på jeres side, stiller spørgsmålene og fortæller, hvad jeg selv ville gøre.
+heading: Teknisk rådgivning til jer, der skal træffe beslutningen
+description: Sparring om systemvalg, leverandører, arkitektur og teknisk due diligence. Fra en rådgiver, der selv har været både udvikler, CTO og CEO.
+intro: Det er svært at vurdere et tilbud på et nyt system, hvis man ikke selv er teknisk. Jeg læser det igennem, stiller leverandøren de tekniske spørgsmål og siger, hvad jeg selv ville gøre i jeres sted.
 symptoms:
-  - I har fået tre tilbud, og de ligner ikke hinanden
-  - Leverandøren siger, at det ikke kan lade sig gøre, og I kan ikke vide, om det passer
-  - I overvejer at købe en virksomhed, hvis værdi er dens software
-  - Ingen i ledelsen har ansvaret for teknikken
+  - I har fået tre tilbud på det samme projekt med tre meget forskellige priser
+  - Projektet er forsinket, og I kan ikke vurdere, om forklaringen holder
+  - I skal købe eller investere i en virksomhed, hvor softwaren er en stor del af værdien
+  - Ingen i ledelsen har teknisk baggrund
 offerings:
-  - title: Byg, køb eller lad være
-    text: Vi holder mulighederne op mod jeres forretning, budget og folk. I får én anbefaling og begrundelsen for den.
-  - title: Sparring om leverandører og tilbud
-    text: Jeg læser tilbud og kontrakter, finder hullerne og tager gerne med til mødet. Det er utroligt, hvad der bliver muligt, når nogen spørger på det rigtige sprog.
-  - title: Gennemgang af systemer
-    text: Hvad har I, hvor skrøbeligt er det, og hvad bør I gøre først? Prioriteret, så I kan begynde i morgen.
+  - title: Build or buy
+    text: Skal I købe et standardsystem, få noget udviklet eller vente et år? Jeg ser på behov, budget og hvem der skal drive det, og giver jer én anbefaling.
+  - title: Tilbud og leverandører
+    text: Jeg gennemgår tilbud, kontrakter og estimater og deltager gerne i møderne med leverandøren.
+  - title: Review af arkitektur og kode
+    text: En gennemgang af jeres systemer med en prioriteret liste over, hvad der bør laves, og hvad I roligt kan lade ligge.
   - title: Teknisk due diligence
-    text: Før I investerer eller køber, undersøger jeg, om teknikken holder, hvad den kommer til at koste, og hvem den afhænger af.
-  - title: Team og arbejdsgange
-    text: Når udviklingen går i stå, er det sjældent på grund af koden. Jeg ser på, hvordan opgaver bliver til, bliver prioriteret og bliver færdige.
+    text: Til investorer og opkøbere. Jeg vurderer kodebasen, teamet, driften og den tekniske gæld, og hvad det kommer til at koste at rydde op.
+  - title: Udviklingsteam og processer
+    text: Når releases bliver forsinket, og backloggen kun vokser, kigger jeg på, hvordan opgaverne bliver prioriteret og beskrevet, før de når udviklerne.
 process:
-  - title: En snak
-    text: Hvor er I, hvor vil I hen, og hvad skal besluttes? Den første er gratis.
-  - title: Ned i materien
-    text: Jeg kigger på systemer, kode, aftaler og tilbud og taler med dem, der bruger det til daglig.
-  - title: Et svar, I kan bruge
-    text: I får en klar anbefaling på få sider og ikke en rapport til reolen. Bagefter kan jeg hjælpe med at føre den ud i livet, eller I kan gøre det selv.
+  - title: En gratis snak
+    text: Vi finder ud af, hvad I skal beslutte, og om jeg er den rette til at hjælpe.
+  - title: Gennemgang
+    text: Jeg får adgang til det relevante materiale og taler med de folk, der kender systemerne.
+  - title: Anbefaling
+    text: I får mine konklusioner på skrift, kort nok til, at de bliver læst, og vi gennemgår dem sammen. Derefter kan jeg blive på projektet, eller I kan tage den selv.
 honest:
-  title: Rådet kan godt være at lade være
-  text: Er det bedste at beholde det, I har, siger jeg det. Det er et kedeligt svar at betale for, men det er som regel det billigste.
+  title: Jeg anbefaler ikke altid et nyt projekt
+  text: Nogle gange er den bedste løsning at beholde det system, I har, og bruge pengene på noget andet.
 proof:
-  title: Jeg har selv siddet i stolen
-  text: Som udvikler, CTO og CEO har jeg både lavet løsningerne, valgt leverandørerne og stået på mål for regningen.
+  title: Erfaring
+  text: Jeg har selv bestilt, bygget og betalt for software, først som udvikler og senere som CTO og CEO i VoiceArchive.
   cases: [platform, faelles-crm]
-tags: [Systemvalg, Leverandører, Arkitektur, Due diligence, Prioritering]
+tags: [Build or buy, Leverandører, Arkitektur, Due diligence, Teknisk gæld]

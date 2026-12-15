@@ -1,37 +1,37 @@
 ---
-order: 2
-title: Find stemmen, og få kollegerne med på valget
+order: 3
+title: Vælg en stemme og bliv enige om den
 product: VoiceFinder
 client: VoiceArchive
-audience: Alle, der skal vælge en stemme, og dem, der skal være enige i valget
+audience: Kunder, der skal vælge en speaker, og projektledere, der hjælper dem
 period: 2020–2025
 role: CTO og hovedudvikler
-summary: Lyt, vælg, del og godkend. Hele vejen fra "hvem skal lægge stemme til?" til et accepteret tilbud foregår på ét link.
+summary: På VoiceFinder kan kunderne lytte til stemmer, samle favoritter og dele dem med kollegerne. Tilbuddet kan godkendes via det samme link.
 highlights:
-  - Kolleger og kunder stemmer om favoritten uden at oprette en konto
-  - Tilbuddet kan tilpasses og godkendes på samme side
-  - Egne sider for hvert sprog, så man også kan finde dem på Google
+  - Kolleger kan stemme om favoritten uden at oprette en konto
+  - Tilbuddet kan tilpasses og accepteres på samme side
+  - Landingssider til SEO på hvert sprog
 tech: [React, Server-side rendering, Tailwind CSS, CRM-integration]
 ---
 
 ## Udfordringen
 
-At vælge en stemme er en smagssag, og derfor er der altid flere, der skal høres. Chefen, kunden og hende fra marketing har hver sin favorit. Samtidig er udvalget enormt: tusindvis af stemmer fordelt på over 150 sprog.
+Der er som regel flere, der skal være enige om en stemme, og de har sjældent samme smag. Samtidig var der tusindvis af stemmer på over 150 sprog at vælge imellem.
 
 ## Løsningen
 
-VoiceFinder er en hjemmeside, hvor man kan filtrere på sprog, køn, alder og projekttype og lytte med det samme. Favoritterne samles til et projekt med sit eget link, og det link følger med resten af vejen: afstemning, kontaktoplysninger, tilbud og godkendelse.
+På VoiceFinder kan man filtrere på sprog, køn, alder og projekttype og lytte med det samme. Favoritterne bliver samlet i et projekt med sit eget link. Det link bruger man hele vejen igennem: til at stemme med kollegerne, få et tilbud og godkende det.
 
-Projektlederne bruger præcis det samme værktøj. De kan forberede en side til en kunde med kundens eget logo og egne farver og rette teksten direkte på siden. Uden at spørge en udvikler.
+Projektlederne hos VoiceArchive bruger det samme værktøj. De kan lave en side til en kunde med kundens logo og farver og rette teksten uden hjælp fra en udvikler.
 
-## Detaljerne, der gør forskellen
+## Et par detaljer
 
-- **Ingen konto, intet bøvl.** Valget bliver gemt, og man kan altid vende tilbage til linket. Dem, der skal stemme, skal heller ikke oprette sig.
-- **Roller i spil.** Til film og computerspil kan stemmerne grupperes efter karakter med træk og slip.
-- **Ingen blindgyder.** Giver søgningen ikke noget, tilbyder et rigtigt menneske at finde stemmen.
-- **Lov mindre, hold mere.** Vi droppede løftet om en "instant price", fordi vi hellere ville overraske positivt.
-- **Skruet ned for salgstrykket.** "Book Now" blev til "Request" og på stemmekortene til "Save". Man er jo bare i gang med at lytte.
+- Man behøver ikke en konto, hverken for at vælge eller for at stemme.
+- Til film og computerspil kan man lave roller og placere stemmerne med drag and drop.
+- Hvis en søgning ikke giver noget, kan man bede en projektleder om at finde stemmen.
+- Vi fjernede løftet om en "instant price". Vi ville hellere love lidt mindre og svare hurtigere end ventet.
+- "Book Now" blev til "Request". Folk var jo stadig i gang med at lytte.
 
 ## Min rolle
 
-Jeg ledede VoiceFinder fra den første prototype i foråret 2020 og var selv hovedudvikler. I 2022 stod jeg for version 2.0. Den kørte først som beta ved siden af den gamle, og da den overtog forsiden i november, slettede vi den gamle version to dage efter. Året efter fik den AI-forslag: indsæt manuskriptet, og få foreslået, hvilke stemmer der passer.
+Jeg ledede VoiceFinder fra den første prototype i foråret 2020 og var selv hovedudvikler. I 2022 stod jeg for version 2.0, som først kørte som beta ved siden af den gamle. I november overtog den forsiden. Året efter kom der AI-forslag, hvor man indsætter sit manuskript og får foreslået stemmer, der passer til det.

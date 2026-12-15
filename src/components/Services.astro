@@ -6,16 +6,16 @@ const ydelser = (await getCollection('ydelser')).sort((a, b) => a.data.order - b
 const services = [
   {
     id: 'architecture',
-    title: 'Digital strategi for din SMV',
-    price: 'Fra 9.995,00 kr.',
+    title: 'Digital strategi for jeres SMV',
+    price: 'Fra 9.995 kr.',
     status: 'yellow',
-    summary: 'Design af skalerbare systemer der vokser med dine forretningsbehov.',
+    summary: 'En gennemgang af jeres systemer og en plan for, hvad I skal gøre de næste 12 måneder.',
     details: [
-      'Systemarkitektur gennemgang og design',
-      'Evaluering og valg af teknologisk stack',
-      'Microservices og distribuerede systemer',
-      'Cloud infrastruktur planlægning (AWS, GCP, Azure)',
-      'Performance optimering og skaleringsstrategier',
+      'Review af jeres nuværende systemer og arkitektur',
+      'Anbefaling af tech stack og leverandører',
+      'Build or buy på de systemer, I overvejer',
+      'Plan for hosting, drift og skalering',
+      'Et prioriteret roadmap',
     ],
   },
   {
@@ -23,27 +23,27 @@ const services = [
     title: 'Hands-on produkt- og softwareudvikling',
     price: 'Fra 1.100 kr. i timen ved klippekort',
     status: 'green',
-    summary: 'Byg software af høj kvalitet med moderne best practices.',
+    summary: 'Jeg udvikler for jer, enten alene eller sammen med jeres eget team.',
     details: [
-      'Full-stack udvikling (React, Node.js, Python, Go)',
-      'API design og implementering',
-      'Database optimering og design',
-      'CI/CD pipeline opsætning og automatisering',
-      'Code review og team mentorskab',
+      'Full-stack-udvikling (Ruby on Rails, Go, PHP og React)',
+      'Apps i React Native',
+      'API\'er og integrationer',
+      'Databaser og performance',
+      'CI/CD, code review og sparring med jeres udviklere',
     ],
   },
   {
     id: 'leadership',
     title: 'Fractional CTO',
-    price: 'Fast aftalt pris pr. måned. Ingen binding.',
+    price: 'Fast pris pr. måned. Ingen binding.',
     status: 'red',
-    summary: 'Dit eksterne CTO/tekniske lead, som en forlænget del af dit team.',
+    summary: 'Jeg har ansvaret for det tekniske et antal dage om måneden og er en del af jeres team.',
     details: [
-      'Opbygning og ansættelse af udviklingsteam',
-      'Optimering af udviklingsprocesser',
-      'Roadmap planlægning og prioritering',
-      'Håndtering af teknisk gæld',
-      'Engineering kultur og best practices',
+      'Ledelse og ansættelse af udviklere',
+      'Roadmap og prioritering',
+      'Bedre processer fra idé til release',
+      'En plan for den tekniske gæld',
+      'Oversættelse mellem udviklere og ledelse',
     ],
   },
 ];
@@ -69,7 +69,7 @@ const getStatusColor = (status: string) => {
         Hvad har I brug for?
       </h2>
       <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
-        Medmindre du bare er nysgerrig (<i class="italic">hej, mor!</i>), så er du her formegentligt fordi du mangler nogle tech resourcer, eller helt er i tvivl om hvordan pokker I kan forbedre jeres tech netop det spørgsmål er svært at svare på,  når tech ikke har den fremgang du gerne vil have.
+        Medmindre du bare er nysgerrig (<i class="italic">hej, mor!</i>), mangler I nok tech-ressourcer eller er i tvivl om, hvad I skal stille op med de systemer, I har. Her er tre måder, jeg kan hjælpe på.
       </p>
     </div>
 
@@ -109,7 +109,7 @@ const getStatusColor = (status: string) => {
           >
             <div class="px-6 md:px-8 pb-6 md:pb-8 pt-2">
               <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
-                <h4 class="text-lg font-medium text-frost-dark dark:text-gray-100 mb-4">Hvad du får:</h4>
+                <h4 class="text-lg font-medium text-frost-dark dark:text-gray-100 mb-4">Det får I</h4>
                 <ul class="space-y-3">
                   {service.details.map((detail) => (
                     <li class="flex items-start">
@@ -132,7 +132,7 @@ const getStatusColor = (status: string) => {
       ))}
     </div>
 
-    <p class="mt-8 md:mt-12 text-lg text-frost-accent dark:text-gray-300">Eller gå direkte til det, I har brug for:</p>
+    <p class="mt-8 md:mt-12 text-lg text-frost-accent dark:text-gray-300">Alle priser er ekskl. moms. Læs mere om, hvad jeg laver:</p>
     <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-lg">
       {ydelser.map((ydelse) => (
         <li><a href={`/${ydelse.id}/`} class="text-frost-dark dark:text-gray-100 underline underline-offset-4 decoration-1">{ydelse.data.name}</a></li>

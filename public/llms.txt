@@ -29,7 +29,7 @@ Omsorg A/S, VoiceArchive, Arnsbo Group, Spotify, M2 Film, Fliva, ADRENALINE Stud
 
 - [Home](https://mathiasjakobsen.dk/): services overview, client logos, common client challenges
 - [About Mathias](https://mathiasjakobsen.dk/om/): background, career and way of working
-- [Cases](https://mathiasjakobsen.dk/cases/): products built for VoiceArchive, Fliva and Arnsbo Group
+- [Cases](https://mathiasjakobsen.dk/cases/): products and internal systems built for morˢ, VoiceArchive, Fliva and Arnsbo Group
 - [Tech stack](https://mathiasjakobsen.dk/tech-stack/): technologies used in production, preferred choices per category
 - [Contact](https://mathiasjakobsen.dk/kontakt/): contact information
 - [Technical advisory](https://mathiasjakobsen.dk/raadgiver/): system and vendor choices, architecture reviews, due diligence
@@ -39,6 +39,6 @@ Omsorg A/S, VoiceArchive, Arnsbo Group, Spotify, M2 Film, Fliva, ADRENALINE Stud
 - [Fractional CTO](https://mathiasjakobsen.dk/fractional-cto/): fractional CTO service details
 - [Software developer](https://mathiasjakobsen.dk/softwareudvikler/): software development services
 - [AI policy](https://mathiasjakobsen.dk/ai/): how AI is used
-- [Accessibility](https://mathiasjakobsen.dk/tilgaengelighed/): accessibility statement
-- [Data protection](https://mathiasjakobsen.dk/databeskyttelse/): GDPR policy
+- [Accessibility](https://mathiasjakobsen.dk/tilgaengelighed/): accessibility services and WCAG
+- [Data protection](https://mathiasjakobsen.dk/databeskyttelse/): privacy policy
 - [Terms](https://mathiasjakobsen.dk/vilkaar-og-betingelser/): terms and conditions

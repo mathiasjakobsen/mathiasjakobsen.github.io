@@ -1,38 +1,38 @@
 order: 2
 name: Automatisering & AI
-heading: Giv det kedelige til maskinen. Behold dømmekraften selv
-description: Automatisering og AI til små og mellemstore virksomheder. Konkrete opgaver, målbar nytte og et menneske, der har det sidste ord.
-intro: Der er opgaver hos jer, som ingen bliver gladere af at løse, og som ingen ville savne. Jeg finder dem, vurderer, om de skal løses med helt almindelig automatisering eller med AI, og bygger løsningen ind i de systemer, I allerede bruger.
+heading: Automatisering og AI til de opgaver, ingen gider
+description: Jeg hjælper små og mellemstore virksomheder med at automatisere manuelle workflows og bruge AI, hvor det giver mening. Testet på jeres egne data.
+intro: I de fleste virksomheder er der nogen, der flytter data mellem systemer, sorterer mails eller taster bilag ind flere timer om ugen. Jeg finder ud af, hvad der kan automatiseres, og om det kræver AI. Derefter bygger jeg det ind i de systemer, I allerede bruger.
 symptoms:
-  - Nogen bruger hver mandag på at samle de samme tal fra tre steder
-  - Alle siger, at I skal i gang med AI, men ingen siger med hvad
-  - I har prøvet en chatbot, og den svarede flot og forkert
-  - Medarbejderne bruger allerede AI, men ingen har aftalt hvordan
+  - Der går en halv dag om ugen med at samle tal til en rapport
+  - Bestyrelsen spørger til jeres AI-strategi, og I har ikke rigtig et svar
+  - I har prøvet en chatbot, men kunne ikke stole på det, den svarede
+  - Medarbejderne bruger ChatGPT, men I har aldrig aftalt, hvad de må lægge ind i det
 offerings:
-  - title: Arbejdsgange, der kører selv
-    text: Fra ordre til faktura, påmindelser, rapporter og opfølgning. Det sker i baggrunden, og I hører kun fra systemet, når der er brug for et menneske.
-  - title: AI i de systemer, I har
-    text: Sprogmodeller er gode til rodet tekst. De kan læse, sortere, opsummere og udfylde felter. Jeg bygger dem ind dér, hvor arbejdet foregår, så ingen skal kopiere til og fra et chatvindue.
-  - title: Svar fra jeres egen viden
-    text: Spørg i manualer, aftaler og gamle sager, og få et svar med henvisning til kilden. Står det der ikke, skal systemet sige det og ikke finde på noget.
-  - title: Afklaring og prøveforsøg
-    text: Vi tester idéen på jeres egne data, før I bruger rigtige penge på den. Virker den ikke, har I fundet ud af det billigt.
-  - title: Klare regler for brug af AI
-    text: Hvad må medarbejderne lægge ind hvor? Hvilke data bliver i huset? I får enkle retningslinjer på almindeligt dansk og en gennemgang, så de også bliver brugt.
+  - title: Automatisering af workflows
+    text: Ordrer, fakturaer, rapporter, påmindelser og andet, der sker på samme måde hver gang. Det kører i baggrunden, og I får besked, hvis noget fejler.
+  - title: AI i jeres nuværende systemer
+    text: AI er god til at læse og sortere tekst, der ikke følger en fast skabelon, f.eks. mails, PDF'er og noter. Jeg bygger det ind i det CRM eller ERP, I har, så ingen skal copy-paste til og fra ChatGPT.
+  - title: Søgning i jeres egne dokumenter
+    text: Medarbejderne kan stille spørgsmål til jeres manualer, aftaler og gamle sager. Svaret kommer med et link til kilden, så man selv kan tjekke det.
+  - title: Proof of concept
+    text: En lille test på jeres egne data, før I beslutter, om I vil investere i det. Bagefter ved vi, hvor godt det virker, og hvad det koster at drive.
+  - title: AI-politik
+    text: Hvilke værktøjer må I bruge, og hvilke data må I lægge ind i dem? Jeg hjælper med at skrive det ned på et par sider og gennemgå det med medarbejderne.
 process:
-  - title: Find det, der gentager sig
-    text: Vi går en almindelig uge igennem og leder efter opgaver, der tager tid uden at kræve omtanke.
-  - title: Vælg det enkleste, der virker
-    text: Kan det løses med en fast regel, gør vi det. AI kommer først i spil, når opgaven kræver, at nogen læser og forstår.
-  - title: Test mod facit
-    text: Vi prøver løsningen på gamle sager, hvor I allerede kender det rigtige svar. Så ved vi, hvor tit den rammer, før den får lov til noget.
-  - title: Slip den løs i små skridt
-    text: Først foreslår den, og et menneske godkender. Når den har gjort sig fortjent til det, får den lov til mere. Og der er altid en stopknap.
+  - title: Vi finder opgaverne
+    text: Jeg taler med dem, der sidder med arbejdet, og laver en liste over, hvad der tager tid, og hvor ofte det sker.
+  - title: Vi vælger den simpleste løsning
+    text: Hvis et script eller en integration kan klare opgaven, gør vi det. Det er billigere at drive end AI og nemmere at fejlsøge.
+  - title: Vi tester på gamle sager
+    text: Jeg kører løsningen på sager, hvor I allerede kender det rigtige svar. Så kan vi se, hvor tit den rammer rigtigt, før den kommer i nærheden af jeres kunder eller regnskab.
+  - title: Vi sætter den i drift
+    text: I starten laver den kun forslag, som en medarbejder godkender. Når I kan se, at det går godt, kan vi lade den klare de sikre sager selv.
 honest:
-  title: Tit er svaret slet ikke AI
-  text: En simpel automatisering er billigere, hurtigere og tager ikke fejl på nye måder. Hvis det er nok, er det dét, I får anbefalet. Også selvom det lyder mindre smart til bestyrelsesmødet.
+  title: Det er ikke altid AI, I har brug for
+  text: Mange af de opgaver, man gerne vil løse med AI, kan løses med en helt almindelig integration. Så anbefaler jeg integrationen. Den koster mindre og giver det samme svar hver gang.
 proof:
-  title: Jeg bruger det på mit eget bogholderi
-  text: Jeg har bygget en assistent, der læser bilag og foreslår konto og moms i regnskabet. Den første udgave gættede for tit forkert. Det opdagede jeg, fordi den blev testet på gamle bilag, hvor svaret var kendt. Nu rammer den oftere, og når den ikke er sikker nok, lægger den bilaget til side til et menneske. Nedenfor er tre kundeløsninger. De er mest helt almindelig automatisering, og kun VoiceFinder fik AI-forslag.
+  title: Jeg bruger det selv til bogføring
+  text: I mine egne selskaber bruger jeg en AI-assistent, jeg har udviklet til bogføring. Den læser bilag og foreslår konto og moms. Da jeg testede den på gamle bilag, ramte den for tit forkert, og det tog nogle runder at få den god nok. Er den usikker på et bilag, ender det stadig hos mig. Casene herunder er mest klassisk automatisering. Kun VoiceFinder har AI-forslag.
   cases: [voicefinder, regneark-til-ordre, speaker-onboarding]
-tags: [Automatiske arbejdsgange, Sprogmodeller, Dokumentlæsning, Søgning i egen viden, Overvågning]
+tags: [Workflows, LLM'er, Dokumentlæsning, Søgning, Monitorering]

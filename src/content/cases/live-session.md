@@ -1,35 +1,35 @@
 ---
-order: 6
-title: Med i studiet, uanset hvor du er
+order: 7
+title: Vær med, når der bliver optaget
 product: Live Session
 client: VoiceArchive
 audience: Kunder, der vil instruere en indtaling, og speakere i hele verden
 period: 2017–2025
 role: Projektleder og teknisk ansvarlig
-summary: Kunden lytter med, mens der bliver optaget, og kan give sine rettelser med det samme. Via browseren eller en helt almindelig telefon.
+summary: Kunden kunne lytte med under optagelsen og give feedback med det samme, enten i browseren eller via en almindelig telefon.
 highlights:
-  - Ring op, bliv ringet op, eller klik på et link
-  - Mikrofonen bliver testet, før man er på
-  - Værten kan se, hvem der er klar, og hvem der mangler
+  - Deltag via link, ring ind, eller bliv ringet op
+  - Mikrofonen blev testet, før man gik ind
+  - Værten kunne se, hvem der var klar, og hvem der manglede
 tech: [Ruby on Rails, React, GraphQL, PostgreSQL, Twilio]
 ---
 
 ## Udfordringen
 
-"Kan du sige det lidt varmere?" er svært at skrive i en mail. Når tone og tempo skal sidde lige i skabet, er det nemmest at være til stede, mens der bliver optaget. Men kunden sidder ét sted, speakeren et andet, og de kender ikke hinanden i forvejen.
+"Kan du sige det lidt varmere?" er svær feedback at give på mail. Når tone og tempo er vigtigt, er det nemmest at være med, mens der bliver optaget. Men kunde og speaker sidder sjældent i samme land.
 
 ## Løsningen
 
-Live Session er et enkelt mødelokale, lavet til netop det øjeblik. Projektlederen inviterer, deltagerne får et link og en kalenderaftale, og når tiden er inde, lukker værten op. Al kontakt går gennem projektlederen, så kunden kan koncentrere sig om lyden.
+Live Session var et onlinemøde, der var lavet til optagelser. Projektlederen inviterede, deltagerne fik et link og en kalenderinvitation, og værten lukkede folk ind. Projektlederen var vært og stod for kontakten mellem kunde og speaker.
 
-## Detaljerne, der gør forskellen
+## Et par detaljer
 
-- **Der er altid en vej ind.** Driller browseren, kan systemet ringe dig op. Og sidder du i en taxa, kan du ringe til et lokalt nummer.
-- **En mikrofontest, der taler som et menneske.** "The volume is very low - try to speak a bit louder" hjælper mere end en fejlkode.
-- **For tidligt er ikke en fejl.** Møder man op før tid, får man det at vide på en venlig måde.
-- **Overblik til værten.** Hvem er på, hvem taler, og hvem har glemt at slå lyden til?
-- **Hilsen på tysk.** Ringer man ind fra Tyskland, Østrig eller Schweiz, bliver man budt velkommen på sit eget sprog.
+- Hvis browseren drillede, kunne systemet ringe deltageren op. Man kunne også ringe til et lokalt nummer.
+- Mikrofontesten gav konkrete råd som "The volume is very low - try to speak a bit louder".
+- Kom man for tidligt, fik man en venlig besked om det.
+- Værten kunne se, hvem der var på, hvem der talte, og hvem der var muted.
+- Ringede man ind fra Tyskland, Østrig eller Schweiz, blev man budt velkommen på tysk.
 
 ## Min rolle
 
-Jeg ledede projektet og havde det tekniske ansvar, fra vi gik i gang i 2017. Meget af det blev til i makkerpar ved den samme skærm. I 2021 stod jeg selv for at opgradere systemet og flytte det til nye servere. Da det havde gjort sin tjeneste i 2025, blev det lukket ordentligt ned med en vejledning til, hvordan man tænder det igen.
+Jeg ledede projektet og havde det tekniske ansvar fra starten i 2017. Vi skrev meget af koden i pair programming. I 2021 opgraderede jeg selv systemet og flyttede det til nye servere. Det blev lukket ned i 2025 med en vejledning til, hvordan man starter det igen.

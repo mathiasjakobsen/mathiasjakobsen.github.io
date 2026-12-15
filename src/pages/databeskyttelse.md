@@ -1,55 +1,31 @@
 ---
 layout: ../layouts/MarkdownLayout.astro
-title: Databeskyttelse - Mathias Jakobsen
+title: Databeskyttelse - Mathias Lynnerup Jakobsen
+description: Hvilke oplysninger jeg gemmer om dig, hvorfor jeg gør det, og hvordan du får dem slettet.
 ---
 
-# Databeskyttelse som standard
+# Databeskyttelse
 
-**Mit løfte om sikkerhed og privatliv**
+Her kan du læse, hvilke oplysninger jeg gemmer, når du besøger siden, skriver til mig eller bliver kunde. Den dataansvarlige er JKBSN ApS, CVR-nr. 45522717, Klostergade 70B, 2. sal, 8000 Aarhus C.
 
-Jeg overholder ikke bare lovgivningen – jeg går oprigtigt op i databeskyttelse. Overholdelse af GDPR er ikke blot et hak i en tjekliste; det er en integreret del af alt, jeg gør. Fra første kontakt til levering behandler jeg dine oplysninger med samme omhu og respekt, som jeg selv ønsker for mine egne. I Norden er privatliv mere end et lovkrav – det er en værdi, jeg tager seriøst.
+## Når du besøger siden
 
-## Dine ord og projekter bliver hos mig
-**Fortrolighed er altafgørende**
+Jeg bruger Umami til at se, hvilke sider der bliver læst. Det kører på min egen server og registrerer blandt andet, hvilken side du besøger, hvor du kom fra, dit land og din browser- og enhedstype. Der bliver ikke sat cookies, og du bliver ikke fulgt på tværs af hjemmesider.
 
-Uanset om du lancerer et produkt eller opdaterer interne dokumenter, fortjener dit indhold absolut fortrolighed. Freelancere underskriver fortrolighedsaftaler, sikre arbejdsgange forhindrer uautoriseret adgang, og intet materiale bruges uden din tilladelse. Dine oplysninger forbliver private, præcis som det skal være.
+Vælger du mørkt eller lyst tema, bliver det gemt i din egen browser. Siden er hostet hos GitHub, som kan logge din IP-adresse af hensyn til sikkerheden.
 
-## Udnyttelse af skyen til sikkerhed og bæredygtighed
-**Bevidst digitalt**
+## Når du kontakter mig
 
-Jeg foretrækker nøje udvalgte cloud-løsninger frem for lokale værktøjer. Det giver øget sikkerhed, centraliserede opdateringer og reducerer CO2-aftryk. Dine projekter er kun tilgængelige for autoriserede personer, og kryptering samt adgangskontrol beskytter indholdet i alle faser.
+Skriver, ringer eller booker du et møde, bruger jeg dine oplysninger til at svare dig og holde mødet. Min mail og kalender ligger hos Google.
 
-## Omhyggeligt udvalgte værktøjer
-**Ingen tvivlsom software**
+## Når du er kunde
 
-Jeg udvælger alle teknologiske løsninger med databeskyttelse som prioritet. Projektstyring og fildeling sker kun via sikre platforme, der bliver løbende revideret og opdateret for at følge med udviklingen inden for privatliv og sikkerhed.
+Så gemmer jeg de kontaktoplysninger, aftaler og fakturaer, der hører til samarbejdet. Bogføringsloven kræver, at regnskabsmateriale bliver gemt i fem år.
 
-## CO2-neutral kommunikation
-**Ord og design bør ikke belaste planeten**
+Skal jeg behandle persondata i jeres systemer, laver vi en databehandleraftale. Hvordan vi håndterer fortrolighed, står i mine [vilkår](/vilkaar-og-betingelser/).
 
-Mit website er CO2-neutralt, og jeg optimerer billeder, kode og hosting for at minimere energiforbrug. Samtidig skaber det en hurtigere og mere effektiv oplevelse for brugerne. Privatliv og bæredygtighed går hånd i hånd.
+## Dine rettigheder
 
-## Minimalistisk dataindsamling
-**Kun det nødvendige**
+Du kan få at vide, hvad jeg har gemt om dig, og få det rettet eller slettet, medmindre loven kræver, at jeg beholder det. Skriv til [mathias@mathiasjakobsen.dk](mailto:mathias@mathiasjakobsen.dk).
 
-Jeg indsamler kun oplysninger, der er nødvendige for at levere en fremragende service. Ingen påtrængende sporing, ingen skjulte cookies, ingen dataindsamling til markedsføringsformål.
-
-## Besøgsstatistik uden cookies
-**Jeg tæller besøg, ikke mennesker**
-
-For at se, hvilke sider der bliver læst, bruger jeg Umami, som kører på min egen server. Den registrerer blandt andet, hvilken side du besøger, hvor du kom fra, dit land og hvilken type browser og enhed du bruger. Den sætter ingen cookies, følger dig ikke på tværs af hjemmesider, og tallene bliver ikke solgt eller brugt til annoncer.
-
-## Gennemsigtige datapraksis
-**Klart sprog, klare politikker**
-
-Min privatlivspolitik er enkel og jargonfri. Jeg forklarer tydeligt, hvilke data jeg indsamler, hvorfor, hvordan de bruges, og hvor længe de opbevares.
-
-## Ingen lyssky tredjeparter
-**Jeg vælger partnere med omhu**
-
-Jeg deler ikke dine data med ukendte tredjeparter. Kun nøje udvalgte og betroede samarbejdspartnere får adgang, underlagt strenge aftaler og løbende kontrol.
-
-## Europæiske værdier og globale standarder
-**Skandinavisk af natur, beskyttende af princip**
-
-Med base i Skandinavien anvender jeg europæiske databeskyttelsesstandarder på alle aktiviteter, også når jeg samarbejder med partnere uden for EU. Privatlivets fred er en værdi, der går foran profit.
+Er du utilfreds med den måde, jeg behandler dine oplysninger på, kan du klage til [Datatilsynet](https://www.datatilsynet.dk/).

@@ -5,24 +5,24 @@ import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
 
 const services = [
-  'En teknisk plan, der hænger sammen med forretningen',
-  'Gennemgang af systemer og arkitektur',
-  'Opbygning, ledelse og sparring med udviklingsteamet',
+  'Et roadmap, der hænger sammen med budgettet og forretningsplanen',
+  'Review af systemer, arkitektur og teknisk gæld',
+  'Ansættelse og ledelse af udviklere, også de eksterne',
   'Teknisk due diligence for investorer og opkøbere',
-  'Valg af leverandører og teknologi',
+  'Valg af leverandører og tech stack',
 ];
 
 const audiences = [
-  'Startups, der skal bygge deres første produkt',
-  'Virksomheder, hvor udviklingsteamet er vokset hurtigere end strukturen',
-  'Stiftere og ejerledere uden teknisk baggrund',
-  'Virksomheder, der står foran et stort teknisk skifte',
+  'Startups, der skal have bygget deres første produkt og mangler en teknisk co-founder',
+  'SMV\'er med et par udviklere, men uden en til at lede dem',
+  'Ejerledere uden teknisk baggrund, som gerne vil have en at spørge',
+  'Virksomheder, der skal skifte et stort system',
 ];
 ---
 
 <Layout
   title="Fractional CTO - Mathias Lynnerup Jakobsen"
-  description="Erfaren teknisk ledelse på deltid for startups og små og mellemstore virksomheder, uden prisen på en fastansat CTO."
+  description="Få en erfaren CTO på deltid. Teknisk ledelse til startups og små og mellemstore virksomheder til en fast pris pr. måned."
   canonicalPath="/fractional-cto/"
 >
   <Header />
@@ -33,7 +33,7 @@ const audiences = [
           Fractional CTO
         </h1>
         <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-8">
-          Få en erfaren teknisk leder, når I har brug for det. Jeg hjælper startups og små og mellemstore virksomheder med de svære tekniske beslutninger, uden at I skal ansætte en CTO på fuld tid.
+          Mange SMV'er har brug for en CTO, men ikke 37 timer om ugen. Jeg tager rollen på deltid til en fast pris pr. måned og uden binding.
         </p>
 
         <div class="space-y-12 mt-12">
@@ -42,7 +42,7 @@ const audiences = [
               Hvad er en Fractional CTO?
             </h2>
             <p class="text-lg text-frost-accent dark:text-gray-300 leading-relaxed">
-              På godt gammeldags dansk: en EDB-chef på deltid. I får en, der tager ansvar for teknikken, lægger retningen og leder udviklerne, men kun i det omfang, I har brug for og råd til.
+              I gamle dage hed det EDB-chef. Jeg har ansvaret for jeres software, jeres udviklere og de tekniske beslutninger, og jeg deltager i ledelsen på lige fod med de andre. Forskellen er, at jeg kun er der nogle dage om måneden. Jeg har selv været CTO og CEO i en SMV, så jeg kender også den anden side af budgettet.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ const audiences = [
 
           <div>
             <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">
-              Hvem er det for?
+              Hvem bruger en Fractional CTO?
             </h2>
             <ul class="space-y-2 text-lg text-frost-accent dark:text-gray-300 list-disc pl-6">
               {audiences.map((audience) => <li>{audience}</li>)}

@@ -5,13 +5,13 @@ import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
 
 const timeline = [
-  { period: '2025 –', title: 'Freelance EDB-chef, JKBSN ApS', text: 'Ekstern CTO, rådgiver og udvikler for små og mellemstore virksomheder.' },
-  { period: '2023 – 2025', title: 'CEO, VoiceArchive', text: 'Ansvaret for hele butikken, og bagefter en tur i bestyrelsen frem til sommeren 2026.' },
-  { period: '2020 – 2023', title: 'CTO, VoiceArchive', text: 'Fornyede platformen, som hele firmaet arbejder i. Fra 2021 også som partner.' },
-  { period: '2018 – 2020', title: 'Technical Lead, ADRENALINE Studios', text: 'Med det ene ben i Aarhus og det andet i London.' },
-  { period: '2014 – 2020', title: 'Softwareudvikler, Fliva og VoiceArchive', text: 'Produktionssystemer, integrationer og alt det, der skal virke mandag morgen.' },
-  { period: '2011 – 2014', title: 'Operatør, systemadministrator og webudvikler', text: 'Boligfilm hos Fliva, servere hos PiiPL og hjemmesider for egen regning. Ved siden af HTX på Aarhus Tech.' },
-  { period: '2009', title: 'Første job i Arnsbo Group', text: 'Jeg gik stadig i skole. Og blev hængende i 16 år.' },
+  { period: '2025 –', title: 'Selvstændig, JKBSN ApS', text: 'Fractional CTO, rådgiver og softwareudvikler for små og mellemstore virksomheder.' },
+  { period: '2023 – 2025', title: 'CEO, VoiceArchive', text: 'Ansvar for hele virksomheden. Derefter medlem af bestyrelsen frem til sommeren 2026.' },
+  { period: '2020 – 2023', title: 'CTO, VoiceArchive', text: 'Modernisering af den platform, hele virksomheden arbejder i. Partner fra 2021.' },
+  { period: '2018 – 2020', title: 'Technical Lead, ADRENALINE Studios', text: 'I Aarhus og London.' },
+  { period: '2014 – 2020', title: 'Softwareudvikler, Fliva og VoiceArchive', text: 'Produktionssystemer og integrationer.' },
+  { period: '2011 – 2014', title: 'Operatør, systemadministrator og webudvikler', text: 'Boligfilm hos Fliva, servere hos PiiPL og freelance-hjemmesider ved siden af HTX på Aarhus Tech.' },
+  { period: '2009', title: 'Første job i Arnsbo Group', text: 'Fritidsjob ved siden af skolen.' },
 ];
 
 const linkClass = 'underline underline-offset-2 decoration-1 hover:text-frost-dark dark:hover:text-gray-100 transition-colors';
@@ -19,7 +19,7 @@ const linkClass = 'underline underline-offset-2 decoration-1 hover:text-frost-da
 
 <Layout
   title="Om Mathias - Mathias Lynnerup Jakobsen"
-  description="Fra skoledreng med fritidsjob til CTO og CEO i samme koncern. Nu hjælper jeg små og mellemstore virksomheder med teknik, ledelse og udvikling."
+  description="Freelance EDB-chef i Aarhus med mere end 15 års erfaring som softwareudvikler, CTO og CEO."
   canonicalPath="/om/"
 >
   <Header />
@@ -32,22 +32,22 @@ const linkClass = 'underline underline-offset-2 decoration-1 hover:text-frost-da
 
         <div class="space-y-6 text-lg text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl">
           <p class="text-lg md:text-xl">
-            Jeg er freelance EDB-chef. Det hedder vist Fractional CTO nu om dage, men arbejdet er det samme: Jeg hjælper små og mellemstore virksomheder med at få teknikken til at arbejde for forretningen. Nogle gange ved at rådgive, nogle gange ved at lede og tit ved at bygge det selv.
+            Jeg er freelance EDB-chef. Det hedder Fractional CTO på LinkedIn, men det dækker over det samme: Jeg hjælper små og mellemstore virksomheder med deres software som rådgiver, leder eller udvikler.
           </p>
 
-          <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 pt-8">Halvdelen af livet bag samme grønne dør</h2>
+          <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 pt-8">16 år i samme koncern</h2>
           <p>
-            Jeg fik mit første job i Arnsbo Group i 2009, mens jeg stadig gik i skole. Det blev til 16 år. Jeg har lavet boligfilm, passet servere, skrevet kode, ledet udviklingen og til sidst stået i spidsen for VoiceArchive som CEO.
+            Jeg fik mit første job i Arnsbo Group i 2009, mens jeg gik i skole, og blev der i 16 år. Undervejs har jeg produceret boligfilm, passet servere, udviklet software og ledet udviklingen. Til sidst var jeg CEO i VoiceArchive.
           </p>
           <p>
-            Derfor kender jeg begge sider af bordet. Jeg har været ham, der skulle bygge det, ham, der skulle bruge det, og ham, der skulle betale for det. Det gør det en del nemmere at oversætte mellem dem.
+            Jeg har selv siddet med systemerne som bruger, udviklet dem og haft ansvaret for budgettet. Derfor kan jeg som regel godt forstå, hvorfor udviklerne og ledelsen er uenige.
           </p>
           <p>
-            I efteråret 2025 flyttede jeg hjemmefra, rent arbejdsmæssigt, og åbnede for alvor min egen butik.
+            I efteråret 2025 blev jeg selvstændig på fuld tid.
           </p>
         </div>
 
-        <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mt-16 mb-8">Den korte version</h2>
+        <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mt-16 mb-8">CV i kort form</h2>
         <ol class="max-w-3xl border-t border-gray-200 dark:border-gray-700">
           {timeline.map((item) => (
             <li class="grid sm:grid-cols-[9rem_1fr] gap-1 sm:gap-6 py-5 border-b border-gray-200 dark:border-gray-700">
@@ -60,27 +60,27 @@ const linkClass = 'underline underline-offset-2 decoration-1 hover:text-frost-da
           ))}
         </ol>
         <p class="mt-6 text-lg text-frost-accent dark:text-gray-300">
-          Se, hvad det er blevet til, under <a href="/cases/" class={linkClass}>cases</a>.
+          Se eksempler på, hvad jeg har lavet, under <a href="/cases/" class={linkClass}>cases</a>.
         </p>
 
         <div class="space-y-6 text-lg text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mt-16">
           <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100">Sådan arbejder jeg</h2>
           <ul class="space-y-3 list-disc pl-6">
-            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Problemet først.</strong> Teknologien vælger vi bagefter. Nogle gange er svaret slet ikke ny software.</li>
-            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Små skridt.</strong> Hellere noget, der virker om to uger, end noget perfekt om to år.</li>
-            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Almindeligt dansk.</strong> Forstår du ikke, hvad jeg siger, er det min fejl.</li>
-            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Ærlige svar.</strong> Også når svaret er "lad være".</li>
+            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Vi starter med problemet.</strong> Jeg vil gerne forstå, hvad I prøver at opnå, før vi taler om teknologi.</li>
+            <li><strong class="font-medium text-frost-dark dark:text-gray-100">I ser noget tidligt.</strong> Jeg deler løsningen op, så I kan bruge den første del, før resten er færdig.</li>
+            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Jeg forklarer mig.</strong> Forstår I ikke, hvad jeg siger, har jeg sagt det forkert.</li>
+            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Jeg siger min mening.</strong> Synes jeg, det er en dårlig idé, siger jeg det.</li>
           </ul>
 
-          <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 pt-8">Og når det ikke handler om kunder</h2>
+          <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 pt-8">Ved siden af</h2>
           <p>
-            Så er jeg medejer af kaffebaren morˢ i Aarhus, hvor jeg er CFO, pedel og selvudnævnt formand for festudvalget. Jeg må ikke stå bag baren. Jeg er også investor og rådgiver i Efektive, og under navnet Not Rocket Science™ leger jeg med de idéer, der ellers ville blive på en Post-it.
+            Jeg er medejer af kaffebaren morˢ i Aarhus, hvor jeg er CFO, pedel og selvudnævnt formand for festudvalget. Jeg må ikke stå bag baren. Jeg er også investor og advisor i Efektive, og mine sideprojekter ligger i Not Rocket Science™.
           </p>
         </div>
 
         <div class="mt-16 space-y-6">
           <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
-            Rimer det på tech, opstart eller "det kan man da ikke løse", så giver jeg gerne en kop kaffe.
+            Vil du vide mere, eller har du et projekt, du gerne vil vende? Så giver jeg gerne en kop kaffe.
           </p>
           <Button href="/kontakt">Kom i kontakt</Button>
         </div>

@@ -1,9 +1,9 @@
 ---
 layout: ../layouts/MarkdownLayout.astro
-title: Vilkår og Betingelser - Mathias Jakobsen
+title: Vilkår og betingelser - Mathias Lynnerup Jakobsen
 ---
 
-# Vilkår og Betingelser
+# Vilkår og betingelser
 
 ## 1. Generelt
 Disse generelle vilkår ("Vilkår") gælder for alle ydelser, som jeg igennem JKBSN ApS, CVR-nr. DK45522717, med adresse Klostergade 70B, 2. sal, 8000 Aarhus C, Danmark, leverer til mine kunder ("Kunden"). Kundens egne vilkår gælder kun, hvis de skriftligt er aftalt med mig.

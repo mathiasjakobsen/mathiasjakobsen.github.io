@@ -1,36 +1,36 @@
 ---
-order: 9
-title: Én skabelon, ét regneark, én video pr. række
-product: Selvbetjening og API
+order: 10
+title: Bestilling af videoer fra et regneark
+product: Self-service og API
 client: Fliva
 audience: Virksomheder med mange produkter og brug for mange videoer
 period: 2016–2018
 role: Projektleder og udvikler
-summary: Flivas videomotor var bygget til boligfilm. Her blev den åbnet for alle andre, så kunderne selv kunne bestille videoer i bundter.
+summary: Flivas videomotor var lavet til boligfilm. Vi byggede en platform, hvor andre virksomheder selv kunne bruge den til at lave videoer i stort antal.
 highlights:
-  - Hver række i regnearket bliver til sin egen video
+  - Hver række i regnearket bliver til en video
   - Fejl i én række stopper ikke resten
-  - Videoen kan sendes direkte til kundens egen kanal
+  - Videoen kan publiceres direkte til YouTube eller Facebook
 tech: [Ruby on Rails, PostgreSQL, Redis, YouTube, Facebook, AWS]
 ---
 
 ## Udfordringen
 
-Fliva kunne lave boligfilm på samlebånd, men hver ny kunde krævede sin egen tilpasning. Maskineriet bagved var jo ligeglad med, om videoen handlede om et rækkehus eller et kamera. Så hvorfor ikke lade andre bruge det?
+Fliva kunne producere boligfilm i stort antal, men hver ny type kunde krævede specialudvikling. Motoren bag kunne lige så godt lave video om et kamera som om et rækkehus, så vi ville gøre den tilgængelig for andre.
 
 ## Løsningen
 
-Vi byggede en selvbetjent indgang til videomotoren. Kunden lægger en skabelon op, tilføjer et regneark med data og får én video for hver række. Udviklere kunne springe skærmene over og koble deres eget system direkte på.
+Vi byggede en self-service-platform. Kunden oprettede en template, uploadede et regneark og fik en video for hver række. Udviklere kunne bruge API'et og integrere direkte fra deres eget system.
 
-Platformen åbnede i 2016 som en lukket beta med invitationer.
+Platformen åbnede i 2016 som en lukket beta.
 
-## Detaljerne, der gør forskellen
+## Et par detaljer
 
-- **Én dårlig række vælter ikke læsset.** Fejl bliver meldt tilbage for sig, mens resten går i produktion.
-- **Direkte til kanalen.** Kunden forbinder sin egen YouTube- eller Facebook-konto uden at udlevere sit kodeord.
-- **Flere sider, samme kunde.** Man kan forbinde flere konti og give dem navne, så man ikke kommer til at lægge videoen det forkerte sted.
-- **Samme motor til det hele.** Boligfilm og nye typer video kunne bruge det samme fundament.
+- Er der fejl i en række, får man besked om netop den, og resten bliver produceret.
+- Kunden forbinder selv sin YouTube- eller Facebook-konto uden at give os adgangskoden.
+- Man kan forbinde flere konti og give dem navne, så videoen ikke ender på den forkerte.
+- Boligfilm og de nye videotyper kørte på den samme motor.
 
 ## Min rolle
 
-Jeg ledede projektet og udviklede selv centrale dele: forbindelsen til kundernes kanaler, bestilling fra regneark og koblingen til den motor, der laver selve videoen.
+Jeg ledede projektet og udviklede selv integrationen til YouTube og Facebook, bestilling fra regneark og forbindelsen til videomotoren.

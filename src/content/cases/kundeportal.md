@@ -1,39 +1,39 @@
 ---
-order: 1
-title: En bestillingsportal, der retter sig efter kunden
+order: 2
+title: En kundeportal, der kan tilpasses den enkelte kunde
 product: VoiceFlow
 client: VoiceArchive
-audience: Marketing- og produktionsteams, der bestiller speak igen og igen
+audience: Marketing- og produktionsteams, der bestiller meget speak
 period: 2021–2022
 role: CTO og hovedudvikler
-summary: Kunderne bestiller speak, følger produktionen og henter de færdige filer ét sted. Formularen er bygget til netop deres måde at arbejde på.
+summary: I VoiceFlow kan kunderne bestille speak, følge produktionen og hente de færdige filer. Bestillingsformularen bliver sat op til den enkelte kunde.
 highlights:
-  - Hver kunde får sin egen formular med kun de felter, de har brug for
-  - Svære brandnavne kan indtales direkte i bestillingen
-  - Chat, status og færdige filer ligger i én samlet tidslinje
+  - Hver kunde har sin egen formular med de felter, de har brug for
+  - Udtalen af et brandnavn kan indtales direkte i bestillingen
+  - Chat, status og filer ligger samlet på ordren
 tech: [React, Tailwind CSS, PHP, MySQL, Redis]
 ---
 
 ## Udfordringen
 
-Når en virksomhed bestiller speak til reklamer, e-learning eller telefonsystemer, er der mange detaljer på spil: manuskript, stemme, spotlængde, deadline, udtale og lydformat. Og de er sjældent ens fra kunde til kunde.
+Når man bestiller speak til reklamer, e-learning eller telefonsystemer, skal der tages stilling til manuskript, stemme, spotlængde, deadline, udtale og lydformat. Og behovene er meget forskellige fra kunde til kunde.
 
-Da en stor ny kunde kom til, blev det tydeligt, hvor meget der hang på manuelt arbejde. Lydprøver og leverancer blev håndteret i hånden, og både salg og produktion fik ekstra travlt, netop når det gik godt.
+Da VoiceArchive fik en stor ny kunde, kunne vi mærke, hvor meget der stadig blev gjort i hånden. Lydprøver og leverancer krævede manuelt arbejde, og det gav ekstra travlhed hos både salg og produktion.
 
 ## Løsningen
 
-VoiceFlow er kundens egen indgang til VoiceArchive. I stedet for én standardformular, der passer halvdårligt til alle, samles bestillingen af byggeklodser. Kunden ser kun det, der er relevant, og aftalte priser, projektleder og deadlines er på plads bag kulissen.
+VoiceFlow er kundens egen portal. Formularen er sat sammen af blokke, så hver kunde kun ser de felter, der er relevante for dem. Priser, projektleder og deadlines er aftalt og sat op på forhånd.
 
-Når kunden trykker send, bliver bestillingen automatisk til de rigtige opgaver i produktionen.
+Når kunden sender en bestilling, bliver den automatisk oprettet som opgaver i produktionen.
 
-## Detaljerne, der gør forskellen
+## Et par detaljer
 
-- **"Det udtales altså sådan her."** Kunden kan optage udtalen af et brandnavn direkte i formularen. Det er hurtigere end at forklare det på skrift.
-- **Lydprøver på ét link.** Flere stemmer indtaler en prøve, og kunden får ét link, der kan deles med resten af holdet.
-- **Eget stemmebibliotek.** Håndplukkede stemmer med filtre og favoritter, så man ikke starter forfra hver gang.
-- **Rettelser med omtanke.** Skal noget laves om, spørger systemet hvorfor. Handler det om musikken, bliver speakeren ikke forstyrret.
-- **Prisen, mens man bestiller.** Prisen bliver regnet ud undervejs.
+- Kunden kan optage udtalen af et brandnavn i formularen. Det er meget nemmere end at forklare den på skrift.
+- Når flere speakere har indtalt en lydprøve, får kunden ét link, som kan deles med kollegerne.
+- Kunderne har deres eget stemmebibliotek med filtre og favoritter.
+- Skal noget genindtales, spørger systemet om årsagen. Hvis det kun handler om musikken, bliver speakeren ikke involveret.
+- Prisen bliver beregnet, mens man udfylder formularen.
 
 ## Min rolle
 
-Jeg stod i spidsen for VoiceFlow fra idé til drift, både som CTO og som den, der skrev en stor del af koden. Den første version så dagens lys i februar 2021 og blev udvidet i små, hyppige skridt sammen med holdet. Da den nye portal var på plads, kunne vi slette de gamle kundeskærme samme efterår.
+Jeg stod i spidsen for VoiceFlow fra idé til drift, både som CTO og som den, der skrev en stor del af koden. Første version gik live i februar 2021, og derefter udvidede vi den løbende. Samme efterår kunne vi lukke de gamle kundesider.

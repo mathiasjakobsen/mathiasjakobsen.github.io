@@ -20,7 +20,7 @@ const { Content } = await render(entry);
 
 const facts = [
   { label: 'Kunde', value: data.client },
-  { label: 'Bygget til', value: data.audience },
+  { label: 'Brugere', value: data.audience },
   { label: 'Periode', value: data.period },
   { label: 'Min rolle', value: data.role },
 ];
@@ -65,7 +65,7 @@ const facts = [
           <Content />
         </div>
 
-        <h2 class="text-sm font-medium text-frost-accent dark:text-gray-400 mt-12 mb-3">Under motorhjelmen</h2>
+        <h2 class="text-sm font-medium text-frost-accent dark:text-gray-400 mt-12 mb-3">Tech stack</h2>
         <ul class="flex flex-wrap gap-2">
           {data.tech.map((tech) => (
             <li class="px-3 py-1 bg-frost-light dark:bg-gray-700 text-frost-accent dark:text-gray-300 text-sm rounded-full border border-gray-200 dark:border-gray-600">{tech}</li>
@@ -74,7 +74,7 @@ const facts = [
 
         <div class="mt-16 md:mt-24 space-y-6">
           <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
-            Har I noget, der ligner? Så vil jeg gerne høre om det.
+            Sidder I med noget, der ligner? Så ring eller skriv.
           </p>
           <Button href="/kontakt">Kom i kontakt</Button>
         </div>

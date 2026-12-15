@@ -1,35 +1,34 @@
 ---
-order: 10
-title: Køb standard, og byg kun det, der gør forskellen
-product: Fælles CRM og intranet
+order: 11
+title: Fælles CRM og intranet i Arnsbo Group
+product: CRM og intranet
 client: Arnsbo Group
 audience: Salg og administration i koncernens selskaber
 period: 2016–2022
 role: Projektleder og udvikler
-summary: Koncernens selskaber fik et fælles standardsystem til kunder og samarbejde. Vi brugte kræfterne på at koble det sammen med det, vi selv havde bygget.
+summary: Koncernens selskaber fik et fælles CRM i Bitrix24. Vi brugte udviklingstiden på at integrere det med vores egne systemer.
 highlights:
-  - Seks områder med hver sit udseende i samme system
-  - Henvendelser fra hjemmesiden lander direkte hos salg
-  - Aftaler følger med fra salg til produktion
+  - Seks områder med hver sit design i samme system
+  - Forespørgsler fra VoiceFinder lander direkte hos salg
+  - Lukkede aftaler bliver sendt videre til produktionen
 tech: [Bitrix24, PHP, REST API]
 ---
 
 ## Udfordringen
 
-Flere små selskaber under samme tag har brug for det samme: styr på kunder, dokumenter og kolleger. Det er fristende at bygge selv, når man har udviklere i huset. Men et kundekartotek er sjældent det, der får kunden til at vælge én frem for konkurrenten.
+Selskaberne i Arnsbo Group havde brug for det samme: et CRM, et sted til dokumenter og et intranet. Vi havde udviklere i huset og kunne have bygget det selv. Men det ville have taget tid fra de produkter, kunderne betalte for.
 
 ## Løsningen
 
-Vi valgte et standardsystem, Bitrix24, og gav hvert selskab sit eget område med eget udseende. Før vi byggede løs, testede vi det vigtigste i lille skala: Kan det fortælle vores egne systemer, når en kunde bliver ændret? Og kan de svare tilbage?
+Vi valgte Bitrix24 og gav hvert selskab sit eget område med eget design. Først lavede vi et proof of concept for at se, om det kunne sende ændringer på en kunde til vores egne systemer, og om de kunne sende data den anden vej.
 
-Det kunne det. Siden blev det koblet tættere på, så forespørgsler fra VoiceFinder landede hos salg, og lukkede aftaler gik videre til produktionen.
+Det kunne de, og derefter byggede vi integrationerne færdige. Forespørgsler fra VoiceFinder blev oprettet hos salg, og lukkede aftaler blev sendt til produktionen.
 
-## Detaljerne, der gør forskellen
+## Et par detaljer
 
-- **Prøv småt først.** Et par små forsøg afklarede de svære spørgsmål, før der blev brugt penge på dem.
-- **Kundens valg følger med.** Når nogen beder om et tilbud, kan sælgeren se, hvilke stemmer de har valgt.
-- **Ordren inde i aftalen.** Sælgeren kan gøre ordren klar til produktion uden at forlade sit eget system.
+- Når en kunde beder om et tilbud, kan sælgeren se, hvilke stemmer kunden har valgt.
+- Sælgeren kan klargøre ordren til produktion inde i CRM'et.
 
 ## Min rolle
 
-Jeg ledede projektet fra de første forsøg i 2016. I 2020 stod jeg for flytningen til en ny udgave og den tættere kobling til VoiceArchives egne systemer.
+Jeg ledede projektet fra de første tests i 2016. I 2020 stod jeg for migreringen til en ny version og for at integrere det tættere med VoiceArchives platform.

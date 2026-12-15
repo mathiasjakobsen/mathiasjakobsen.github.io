@@ -1,40 +1,40 @@
 ---
-order: 3
-title: Sådan fornyer man et ti år gammelt system, mens hele firmaet bruger det
+order: 4
+title: Modernisering af et ti år gammelt system, mens det var i brug
 product: Produktionsplatform
 client: VoiceArchive
 audience: Salg, projektledere, lydteknikere, økonomi, speakere og kunder
 period: 2014–2025
 role: Teknisk ansvarlig, siden CTO og CEO
-summary: Platformen følger en opgave fra solgt ordre til færdig lydfil og faktura. Den skulle have en ny motor, uden at nogen fik lov at holde stille imens.
+summary: Platformen følger en ordre fra salg til færdig lydfil og faktura. Vi moderniserede den ét område ad gangen, mens hele virksomheden arbejdede i den.
 highlights:
-  - Gammelt og nyt kørte side om side, til det gamle kunne slettes
-  - Salgets aftale bliver til produktionens ordre
-  - Syv sprog og fire forskellige brugerflader til fire slags brugere
+  - Nyt og gammelt kørte side om side, til det gamle kunne slettes
+  - Lukkede aftaler bliver til ordrer i produktionen
+  - Syv sprog og fire forskellige brugerflader
 tech: [PHP, MySQL, Redis, React, Tailwind CSS, AWS]
 ---
 
 ## Udfordringen
 
-Et speakbureau er i praksis en lille fabrik. En ordre kan rumme oversættelse, indtaling, klip, korrektur og kvalitetskontrol, på flere sprog og med folk i flere tidszoner. Alt sammen holdt på plads af ét internt system, hvis første linjer kode er fra 2010.
+En ordre på speak kan indeholde oversættelse, indtaling, klipning, korrektur og kvalitetskontrol på flere sprog. VoiceArchive styrede det hele i ét internt system, hvor de ældste linjer kode er fra 2010.
 
-Ti år senere var der vokset lag på lag. Salg og produktion arbejdede i hvert sit system, de samme oplysninger fandtes flere steder, og økonomien gik gennem endnu et mellemled. At lukke ned og starte forfra var ikke en mulighed. Der var jo ordrer, der skulle ud ad døren.
+Ti år senere var systemet blevet svært at arbejde i. Salg og produktion brugte hvert sit system, de samme data lå flere steder, og økonomien kørte gennem endnu et. Vi kunne ikke lukke ned og begynde forfra, for der var ordrer, der skulle leveres hver dag.
 
 ## Løsningen
 
-Vi skiftede systemet ud indefra, ét område ad gangen. De nye skærme blev lagt ind ved siden af de gamle og tændt, når de var klar. Først når ingen brugte det gamle længere, røg det ud.
+Vi byggede nye sider ved siden af de gamle og skiftede over, når de var klar. Når ingen brugte den gamle side længere, slettede vi den.
 
-- **Fra salg til produktion.** Når en aftale er lukket, ligger ordren klar til projektlederen, som kan tage den, sende den videre eller bede salg om flere oplysninger.
-- **Fra produktion til faktura.** Økonomien blev koblet direkte på, og et helt mellemsystem kunne lukkes.
-- **Et sted at arbejde.** Projektlederne fik ny navigation, global søgning og nye ordreskærme.
-- **Oprydning først.** Gamle, overlappende data blev samlet og ryddet op, før der blev bygget nyt ovenpå.
+- Når salg lukker en aftale, får projektlederen ordren og kan tage den, sende den videre eller bede om flere oplysninger.
+- Regnskabet blev integreret direkte, så vi kunne lukke et helt mellemsystem.
+- Projektlederne fik ny navigation, global søgning og nye ordresider.
+- Vi ryddede op i gamle og overlappende data, før vi byggede nyt ovenpå.
 
-## Detaljerne, der gør forskellen
+## Et par detaljer
 
-- **Fejlbeskeder på menneskesprog.** Vage fejlmeddelelser gav mange supporthenvendelser, så beskederne blev skrevet om, så man kan se, hvad der er galt med lydfilen.
-- **Et venligt prik i tide.** Speakeren får en påmindelse en time før deadline, hvis der ikke er afleveret noget.
-- **Bolden ligger altid hos nogen.** En ny ordre bliver taget, sendt videre eller sendt retur med en besked. Den bliver ikke bare liggende.
+- Uklare fejlbeskeder gav mange supporthenvendelser. Vi skrev dem om, så man kan se, hvad der er galt med lydfilen.
+- Speakeren får en påmindelse en time før deadline, hvis der ikke er afleveret noget.
+- En ny ordre skal enten tages, sendes videre eller sendes retur med en besked, så den ikke bliver liggende.
 
 ## Min rolle
 
-Platformen har fulgt mig det meste af min karriere, først som udvikler, siden som CTO og til sidst som CEO i den virksomhed, der levede af den. Jeg stod i spidsen for fornyelsen: lagde retningen, prioriterede, sad side om side med udviklerne og skrev selv en stor del af koden. Det giver en vis ydmyghed over for gamle systemer. Der er som regel en god grund til, at de ser ud, som de gør.
+Jeg har arbejdet med platformen det meste af min karriere, først som udvikler, senere som CTO og til sidst som CEO i den virksomhed, der levede af den. Jeg stod i spidsen for moderniseringen. Jeg lagde planen, prioriterede, sad sammen med udviklerne og skrev selv en stor del af koden. Det har gjort mig lidt mere tålmodig med gammel kode. Der er som regel en grund til, at den ser ud, som den gør.

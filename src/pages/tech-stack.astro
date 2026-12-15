@@ -25,7 +25,7 @@ const categories: { title: string; description: string; tools: Tool[] }[] = [
   },
   {
     title: 'Databaser',
-    description: 'Relationelt som udgangspunkt, dokumentbaseret når data kalder på det.',
+    description: 'Som udgangspunkt en relationsdatabase. Dokumentdatabaser, når der er en god grund.',
     tools: [
       { name: 'PostgreSQL', url: 'https://www.postgresql.org', favorite: true },
       { name: 'MySQL', url: 'https://www.mysql.com' },
@@ -36,7 +36,7 @@ const categories: { title: string; description: string; tools: Tool[] }[] = [
   },
   {
     title: 'Caching',
-    description: 'Når svartider skal ned, og databasen skal have lidt ro.',
+    description: 'Når svartiderne skal ned, og databasen har brug for en pause.',
     tools: [
       { name: 'Redis', url: 'https://redis.io', favorite: true },
       { name: 'Memcached', url: 'https://memcached.org' },
@@ -89,7 +89,7 @@ const graveyard: Tool[] = [
 
 <Layout
   title="Tech stack - Mathias Lynnerup Jakobsen"
-  description="Det rette værktøj til den rette opgave. Teknologier jeg har brugt i produktion og kommercielle projekter."
+  description="Det rette værktøj til den rette opgave. De teknologier, jeg har brugt i produktion."
   canonicalPath="/tech-stack"
 >
   <Header />
@@ -102,13 +102,13 @@ const graveyard: Tool[] = [
 
         <div class="space-y-4 text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-12 md:mb-16">
           <p>
-            En bootstrapped MVP og en platform med millioner af brugere har sjældent brug for den samme stack. Derfor starter jeg med opgaven, teamet og budgettet, og vælger teknologien bagefter.
+            En bootstrapped MVP og en platform med millioner af brugere har sjældent brug for den samme stack. Derfor ser jeg på opgaven, teamet og budgettet, før jeg vælger teknologi.
           </p>
           <p>
-            Herunder er de teknologier, jeg har brugt i rigtig produktion og kommercielle projekter. Dertil kommer alle de tusindvis af JavaScript-frameworks og <i class="italic">"det skal jeg lige prøve at lege med"</i>-teknologier, naturligvis.
+            Herunder er de teknologier, jeg har brugt i produktion på kommercielle projekter. Dertil kommer naturligvis tusindvis af JavaScript-frameworks og <i class="italic">"det skal jeg lige prøve at lege med"</i>-teknologier.
           </p>
           <p class="text-base">
-            <span aria-hidden="true">★</span><span class="sr-only">Stjerne</span> = mit foretrukne valg inden for kategorien. Der hvor jeg starter, hvis intet taler imod.
+            <span aria-hidden="true">★</span><span class="sr-only">Stjerne</span> = det, jeg selv vælger, hvis der ikke er noget, der taler imod.
           </p>
         </div>
 
@@ -148,7 +148,7 @@ const graveyard: Tool[] = [
             Vinterhi  <span aria-hidden="true">💤</span>
           </h2>
           <p class="text-lg text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-6">
-            Lidt som at cykle, så glemmer man ikke et værktøj man har brugt dagligt i mange år. Jeg har imidlertig hverken cyklet eller brug disse værktøjer i 5+ år, så de skal lige støves af hvis de skal i brug igen.
+            Det er lidt som at cykle: Man glemmer ikke et værktøj, man har brugt dagligt i mange år. Jeg har dog hverken cyklet eller brugt de her i 5+ år, så de skal lige støves af først.
           </p>
           <ul class="flex flex-wrap gap-2">
             {graveyard.map((tool) => (
@@ -170,7 +170,7 @@ const graveyard: Tool[] = [
 
         <div class="mt-16 md:mt-24 space-y-6">
           <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
-            Står I og skal vælge stack, eller er I i tvivl om den I har? Lad os tage en snak.
+            Skal I vælge stack, eller er I i tvivl om den, I har? Så lad os tage en snak.
           </p>
           <Button href="/kontakt">Kom i kontakt</Button>
         </div>

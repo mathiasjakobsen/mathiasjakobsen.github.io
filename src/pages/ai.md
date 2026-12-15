@@ -1,39 +1,38 @@
 ---
 layout: ../layouts/MarkdownLayout.astro
-title: Min tilgang til AI - Mathias Jakobsen
+title: Sådan bruger jeg AI - Mathias Lynnerup Jakobsen
+description: Hvordan jeg bruger AI, når jeg udvikler software og rådgiver, hvad jeg aldrig overlader til den, og hvad det betyder for jeres data.
 ---
 
-# Min tilgang til AI
+# Sådan bruger jeg AI
 
-**Mennesket først – teknologien som støtte**
+Jeg bruger AI hver dag, og det synes jeg, mine kunder skal vide. Her kan I læse, hvad jeg bruger det til, og hvad det betyder for jer.
 
-Jeg ser AI som en hjælpende hånd, ikke en erstatning for mennesker. Jeg kombinerer innovation med menneskelig kreativitet: AI håndterer gentagne opgaver og skaber udgangspunkter, men det er stadig mine erfarne designere og forfattere (eller jeg selv), der sikrer de kulturelle, kreative og følelsesmæssige nuancer.
+Leder I efter hjælp til at bruge AI i jeres egen virksomhed, så se siden om [automatisering og AI](/automatisering-og-ai/).
 
-## Gennemsigtig teknologi
-**Ingen skjulte robotter**
+## Hvad jeg bruger AI til
 
-Jeg er åben om, hvornår og hvordan jeg bruger AI. Du får altid klart overblik over, hvilke dele af dit projekt der er AI-assisterede, og hvilke der er skabt udelukkende af mennesker. Ingen sorte bokse – kun ærlig kommunikation om den kreative proces.
+- At skrive kode, især den slags, jeg har skrevet mange gange før
+- At skrive tests og finde fejl
+- At sætte mig ind i en kodebase, jeg ikke kender
+- Research og første udkast til dokumentation
 
-## Kundekontrol
-**Dit projekt, dine AI-præferencer**
+Det gør mig hurtigere, og det kan I mærke på, hvor meget vi når. Det ændrer ikke på, hvem der har ansvaret.
 
-Du bestemmer selv, hvor meget AI der skal bruges. Nogle kunder ønsker effektivisering med AI, andre vil have alt skabt af mennesker. Jeg tilpasser processen, så dine præferencer respekteres, og dit indhold afspejler både dit brands stemme og dine værdier.
+## Hvad jeg selv står for
 
-## Smart integration
-**Det bedste fra to verdener**
+Jeg beslutter arkitekturen, læser koden igennem og tester den, før den går i produktion. Hvis jeg ikke kan forklare, hvad et stykke kode gør, kommer det ikke med.
 
-Jeg kombinerer AI's effektivitet med menneskelig ekspertise. AI kan generere første udkast, undersøge fagterminologi eller sikre konsistens, men det er altid mennesker, der leverer den kreative finpudsning og kulturelle intuition, som gør indholdet autentisk og engagerende.
+Det samme gælder rådgivning. Når I får en anbefaling af mig, er det min egen vurdering.
 
-## Kvalitetssikring
-**Menneskelig ekspertise har sidste ord**
+## Jeres kode og data
 
-Alle projekter gennemgår streng menneskelig kontrol. Jeg eller mine eksperter fanger subtile fejl, kulturelle nuancer og toneproblemer, som AI ikke kan håndtere alene. Det sikrer, at dit indhold altid lever op til de højeste standarder.
+Før vi går i gang, aftaler vi, hvad der må deles med AI-værktøjer, og hvad der ikke må. Har I allerede en AI-politik, tager vi udgangspunkt i den.
 
-## En ansvarlig vej mod fremtiden
-**Etisk brug af AI**
+Vil I helst have, at jeg helt lader være med at bruge AI på jeres projekt, kan vi også aftale det. Det tager bare lidt længere tid.
 
-Jeg evaluerer løbende nye AI-værktøjer i forhold til kvalitet, privatliv og etik. Min afbalancerede tilgang giver dig fordelene ved avanceret teknologi uden at gå på kompromis med det menneskelige aspekt, der skaber meningsfuld kommunikation.
+## AI i det, jeg bygger til jer
 
-## Ikke mennesker MOD AI – mennesker OG AI
+Bygger jeg en løsning med AI i, får I at vide, hvor den bliver brugt, hvilken leverandør der ligger bag, og hvor tit den tog fejl, da vi testede den.
 
-Jeg tror på partnerskabet mellem menneskelig kreativitet og AI. Ved at lade AI tage sig af rutineopgaver kan jeg fokusere på de komplekse, kreative udfordringer, hvor jeg virkelig skinner. Resultatet er indhold, der er både effektivt og autentisk engagerende.
+Er der noget, I er i tvivl om, så [skriv eller ring](/kontakt/).

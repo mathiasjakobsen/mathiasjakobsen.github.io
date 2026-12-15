@@ -42,7 +42,7 @@ const linkClass = 'text-frost-dark dark:text-gray-100 underline underline-offset
 
         <div class="space-y-16 md:space-y-20 mt-16 md:mt-20">
           <div>
-            <h2 class={headingClass}>Lyder det bekendt?</h2>
+            <h2 class={headingClass}>Kender I det?</h2>
             <ul class="space-y-3 text-lg text-frost-accent dark:text-gray-300 list-disc pl-6 max-w-3xl">
               {data.symptoms.map((symptom) => <li>{symptom}</li>)}
             </ul>
@@ -93,7 +93,7 @@ const linkClass = 'text-frost-dark dark:text-gray-100 underline underline-offset
           </div>
 
           <div>
-            <h2 class="text-sm font-medium text-frost-accent dark:text-gray-400 mb-3">Typisk i spil</h2>
+            <h2 class="text-sm font-medium text-frost-accent dark:text-gray-400 mb-3">Teknologier og emner</h2>
             <ul class="flex flex-wrap gap-2">
               {data.tags.map((tag) => (
                 <li class="px-3 py-1 bg-frost-light dark:bg-gray-700 text-frost-accent dark:text-gray-300 text-sm rounded-full border border-gray-200 dark:border-gray-600">{tag}</li>
@@ -102,7 +102,7 @@ const linkClass = 'text-frost-dark dark:text-gray-100 underline underline-offset
           </div>
 
           <div class="pt-8 border-t border-gray-200 dark:border-gray-700">
-            <h2 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-4">Eller er det noget andet, der driller?</h2>
+            <h2 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-4">Andet, jeg kan hjælpe med</h2>
             <ul class="flex flex-wrap gap-x-6 gap-y-3 text-lg mb-8">
               {others.map((other) => (
                 <li><a href={`/${other.id}/`} class={linkClass}>{other.data.name}</a></li>
