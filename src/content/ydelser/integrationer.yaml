@@ -1,0 +1,34 @@
+order: 3
+name: Integrationer & API'er
+heading: Få systemerne til at tale sammen, så I kan tale om noget andet
+description: Integrationer mellem regnskab, CRM, webshop, lager og egne systemer. Data bliver tastet én gang og dukker op de rigtige steder.
+intro: De fleste virksomheder har fine systemer hver for sig. Problemet bor i mellemrummet, hvor et menneske flytter data fra den ene skærm til den anden. Jeg bygger broen, så tallene følger med af sig selv.
+symptoms:
+  - Den samme kunde findes tre steder med fire adresser
+  - Fakturaen venter på, at nogen får tastet ordren
+  - Regnskabet og webshoppen er uenige om, hvad der er solgt
+  - Integrationen gik i stykker i tirsdags, og I fandt ud af det i dag
+offerings:
+  - title: Regnskab, ordrer og CRM
+    text: Kunder, ordrer og fakturaer følges ad fra salg til bogføring. Nummeret kommer retur, så man altid kan finde den ene ud fra den anden.
+  - title: Webshop, kasse, lager og betaling
+    text: Salget bliver registreret ét sted, uanset om det sker på nettet eller over disken, og lageret følger med.
+  - title: Jeres kunders systemer
+    text: Lad kunderne bestille fra det, de allerede bruger. Det kan være et API, en fil eller et regneark. Det behøver ikke være fint for at være smart.
+  - title: Egne API'er
+    text: Findes der ikke en færdig kobling, bygger jeg den og dokumenterer den, så andre også kan bruge den.
+process:
+  - title: Tegn kortet
+    text: Hvilke systemer har I, hvad skal flyttes hvorhen, og hvem har ret, når to systemer er uenige?
+  - title: Byg med seler og livrem
+    text: Forbindelser ryger, og systemer går ned. Derfor bliver fejl fanget, forsøgt igen og skrevet ned, og den samme ordre bliver ikke oprettet to gange.
+  - title: Hold øje
+    text: Når et system ændrer sig, skal integrationen følge med. I får besked, før kunderne gør.
+honest:
+  title: Ikke alt skal kobles sammen
+  text: Sker det to gange om måneden og tager fem minutter, så lad det være. En integration skal også passes, og den skal tjene sig selv hjem.
+proof:
+  title: Det har jeg gjort før
+  text: Tre selskaber, to regnskabssystemer og ét ordresystem. Eller kunder, der bestilte direkte fra deres eget regneark.
+  cases: [ordre-til-faktura, regneark-til-ordre, faelles-crm]
+tags: [e-conomic, Billy, Bitrix24, SumUp, Smartsheet, REST API, Webhooks]

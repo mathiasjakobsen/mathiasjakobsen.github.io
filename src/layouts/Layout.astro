@@ -117,6 +117,9 @@ const canonicalUrl = canonicalPath ? `${siteUrl}${canonicalPath}` : Astro.url.hr
 
     <title>{title}</title>
 
+    <!-- Umami: self-hosted, cookieless analytics -->
+    <script is:inline defer src="https://umami.notrs.dk/script.js" data-website-id="f4293547-80dc-4dc4-8da4-e8ce5749bb40" data-domains="mathiasjakobsen.dk"></script>
+
     <!-- Dark mode: prevent flash -->
     <script is:inline>
       (function() {

@@ -4,37 +4,55 @@ const scenarios = [
     quote: 'Vores systemer taler ikke sammen',
     challenge: 'Ordren tastes ét sted og fakturaen et andet. Sandheden bor i et regneark, som kun én kollega forstår. Og hun er på ferie.',
     solution: 'Jeg binder systemerne sammen, så I kun taster tingene én gang. Regnearket må gerne gå på pension.',
-    tags: ['Integrationer', 'Automatisering'],
+    link: { href: '/integrationer/', label: 'Integrationer & API\'er' },
   },
   {
     quote: 'Vi har en pisse god idé, men ingen til at bygge den',
     challenge: 'Konsulenthuset lover guld og grønne skove (og en lang kontrakt). Det er for tidligt til en teknisk medstifter og for dyrt med en fastansat CTO.',
     solution: 'I får en første version, der er til at bygge videre på, og ét menneske at ringe til. Vi aftaler omfang og pris, før jeg går i gang.',
-    tags: ['MVP', 'Produktudvikling'],
+    link: { href: '/softwareudvikler/', label: 'Softwareudvikling' },
   },
   {
     quote: 'Hele forretningen kører på et system, ingen tør røre',
     challenge: 'Ham, der byggede det, er for længst videre. Det virker. For det meste. Og hver lille ændring føles som at trække i den nederste klods i tårnet.',
     solution: 'Jeg skifter det ud bid for bid, mens I holder åbent. Ingen big bang. Ingen "vi ses om to år".',
-    tags: ['Modernisering', 'Arkitektur'],
+    link: { href: '/softwareudvikler/', label: 'Softwareudvikling' },
   },
   {
     quote: 'Udviklerne laver det, vi beder om. Bare ikke det, vi mener',
     challenge: 'Projektlederen er frustreret, udviklerne er frustrerede, og kunden venter. Alle har travlt, men ingen taler samme sprog.',
     solution: 'Jeg stiller mig midt imellem og oversætter begge veje. Når udviklerne forstår jeres forretning, behøver de ikke gætte.',
-    tags: ['Ekstern ledelse', 'Processer'],
+    link: { href: '/fractional-cto/', label: 'Fractional CTO' },
   },
   {
     quote: 'Vi aner ikke, om vi får det rigtige for pengene',
     challenge: 'Byg eller køb? Leverandøren siger ét, bureauet noget andet, og tilbuddet fylder 40 sider.',
     solution: 'Jeg læser det med småt, stiller de irriterende spørgsmål og giver jer svaret på almindeligt dansk. Også når svaret er "lad være".',
-    tags: ['Rådgivning', 'Leverandørvalg'],
+    link: { href: '/raadgiver/', label: 'Teknisk rådgivning' },
   },
   {
     quote: 'Vi vokser, men teknikken følger ikke med',
     challenge: 'Det, der fungerede fint med fem ansatte, knager med femogtyve. Alting haster, og intet bliver helt færdigt.',
     solution: 'Jeg finder det, der reelt bremser jer, lægger en plan, alle kan forstå, og bliver hængende, til den er ført ud i livet.',
-    tags: ['Fractional CTO', 'Skalering'],
+    link: { href: '/fractional-cto/', label: 'Fractional CTO' },
+  },
+  {
+    quote: 'Vi bruger halve dage på noget, en maskine burde gøre',
+    challenge: 'Tal flyttes, mails sorteres, bilag tastes. Det er ikke svært, det skal bare gøres. Igen. Af en, I egentlig ansatte til noget andet.',
+    solution: 'Jeg finder det, der gentager sig, og sætter det til at køre selv. I hører kun fra det, når der er brug for et menneske.',
+    link: { href: '/automatisering-og-ai/', label: 'Automatisering & AI' },
+  },
+  {
+    quote: 'Alle siger, vi skal i gang med AI. Ingen siger med hvad',
+    challenge: 'I har set demoerne og måske prøvet en chatbot, der svarede flot og forkert. Nu ligger det på listen over ting, I burde.',
+    solution: 'Vi vælger én konkret opgave, tester på jeres egne data og måler, om det virker. Gør det ikke det, lader vi være.',
+    link: { href: '/automatisering-og-ai/', label: 'Automatisering & AI' },
+  },
+  {
+    quote: 'Webshoppen lever sit eget liv',
+    challenge: 'Den sælger fint, men ordrerne skal tastes ind bagefter, lageret passer ikke, og ingen tør trykke på "opdater".',
+    solution: 'Jeg kobler den sammen med kasse, lager og regnskab og får den op i fart. Kan den reddes, starter vi ikke forfra.',
+    link: { href: '/web-og-ehandel/', label: 'Web & e-handel' },
   },
 ];
 ---
@@ -50,9 +68,9 @@ const scenarios = [
       </p>
     </div>
 
-    <div class="grid gap-6 md:gap-8">
+    <div class="grid md:grid-cols-2 gap-6 md:gap-8">
       {scenarios.map((scenario) => (
-        <div class="bg-white dark:bg-gray-800 rounded-frost p-6 md:p-8 hover:shadow-lg transition-all duration-250 border border-gray-200 dark:border-gray-700">
+        <div class="flex flex-col bg-white dark:bg-gray-800 rounded-frost p-6 md:p-8 hover:shadow-lg transition-all duration-250 border border-gray-200 dark:border-gray-700">
           <h3 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-3">
             &ldquo;{scenario.quote}&rdquo;
           </h3>
@@ -60,13 +78,9 @@ const scenarios = [
           <p class="text-frost-dark dark:text-gray-100 mb-6">
             <span aria-hidden="true">→</span> {scenario.solution}
           </p>
-          <ul class="flex flex-wrap gap-2">
-            {scenario.tags.map((tag) => (
-              <li class="px-3 py-1 bg-frost-light dark:bg-gray-700 text-frost-accent dark:text-gray-300 text-sm rounded-full border border-gray-200 dark:border-gray-600">
-                {tag}
-              </li>
-            ))}
-          </ul>
+          <p class="mt-auto">
+            <a href={scenario.link.href} class="text-frost-dark dark:text-gray-100 underline underline-offset-4 decoration-1">{scenario.link.label}</a>
+          </p>
         </div>
       ))}
     </div>

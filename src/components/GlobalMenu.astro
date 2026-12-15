@@ -8,9 +8,12 @@ const menuItems = [
 ];
 
 const roleItems = [
-  { href: '/raadgiver', label: 'Rådgiver', size: 'medium' },
+  { href: '/softwareudvikler', label: 'Softwareudvikling', size: 'medium' },
+  { href: '/automatisering-og-ai', label: 'Automatisering & AI', size: 'medium' },
+  { href: '/integrationer', label: "Integrationer & API'er", size: 'medium' },
+  { href: '/web-og-ehandel', label: 'Web & e-handel', size: 'medium' },
+  { href: '/raadgiver', label: 'Teknisk rådgivning', size: 'medium' },
   { href: '/fractional-cto', label: 'Fractional CTO', size: 'medium' },
-  { href: '/softwareudvikler', label: 'Softwareudvikler', size: 'medium' },
 ];
 
 const getSizeClass = (size: string) => {
@@ -62,7 +65,7 @@ const getSizeClass = (size: string) => {
 
 
       <ul class="mt-24 space-y-6">
-        <li class="text-md">Hyr mig som</li>
+        <li class="text-md">Det kan jeg hjælpe med</li>
         {roleItems.map((item) => (
           <li>
             <a

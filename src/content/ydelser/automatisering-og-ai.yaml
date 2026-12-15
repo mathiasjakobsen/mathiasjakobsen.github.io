@@ -1,0 +1,38 @@
+order: 2
+name: Automatisering & AI
+heading: Giv det kedelige til maskinen. Behold dømmekraften selv
+description: Automatisering og AI til små og mellemstore virksomheder. Konkrete opgaver, målbar nytte og et menneske, der har det sidste ord.
+intro: Der er opgaver hos jer, som ingen bliver gladere af at løse, og som ingen ville savne. Jeg finder dem, vurderer, om de skal løses med helt almindelig automatisering eller med AI, og bygger løsningen ind i de systemer, I allerede bruger.
+symptoms:
+  - Nogen bruger hver mandag på at samle de samme tal fra tre steder
+  - Alle siger, at I skal i gang med AI, men ingen siger med hvad
+  - I har prøvet en chatbot, og den svarede flot og forkert
+  - Medarbejderne bruger allerede AI, men ingen har aftalt hvordan
+offerings:
+  - title: Arbejdsgange, der kører selv
+    text: Fra ordre til faktura, påmindelser, rapporter og opfølgning. Det sker i baggrunden, og I hører kun fra systemet, når der er brug for et menneske.
+  - title: AI i de systemer, I har
+    text: Sprogmodeller er gode til rodet tekst. De kan læse, sortere, opsummere og udfylde felter. Jeg bygger dem ind dér, hvor arbejdet foregår, så ingen skal kopiere til og fra et chatvindue.
+  - title: Svar fra jeres egen viden
+    text: Spørg i manualer, aftaler og gamle sager, og få et svar med henvisning til kilden. Står det der ikke, skal systemet sige det og ikke finde på noget.
+  - title: Afklaring og prøveforsøg
+    text: Vi tester idéen på jeres egne data, før I bruger rigtige penge på den. Virker den ikke, har I fundet ud af det billigt.
+  - title: Klare regler for brug af AI
+    text: Hvad må medarbejderne lægge ind hvor? Hvilke data bliver i huset? I får enkle retningslinjer på almindeligt dansk og en gennemgang, så de også bliver brugt.
+process:
+  - title: Find det, der gentager sig
+    text: Vi går en almindelig uge igennem og leder efter opgaver, der tager tid uden at kræve omtanke.
+  - title: Vælg det enkleste, der virker
+    text: Kan det løses med en fast regel, gør vi det. AI kommer først i spil, når opgaven kræver, at nogen læser og forstår.
+  - title: Test mod facit
+    text: Vi prøver løsningen på gamle sager, hvor I allerede kender det rigtige svar. Så ved vi, hvor tit den rammer, før den får lov til noget.
+  - title: Slip den løs i små skridt
+    text: Først foreslår den, og et menneske godkender. Når den har gjort sig fortjent til det, får den lov til mere. Og der er altid en stopknap.
+honest:
+  title: Tit er svaret slet ikke AI
+  text: En simpel automatisering er billigere, hurtigere og tager ikke fejl på nye måder. Hvis det er nok, er det dét, I får anbefalet. Også selvom det lyder mindre smart til bestyrelsesmødet.
+proof:
+  title: Jeg bruger det på mit eget bogholderi
+  text: Jeg har bygget en assistent, der læser bilag og foreslår konto og moms i regnskabet. Den første udgave gættede for tit forkert. Det opdagede jeg, fordi den blev testet på gamle bilag, hvor svaret var kendt. Nu rammer den oftere, og når den ikke er sikker nok, lægger den bilaget til side til et menneske. Nedenfor er tre kundeløsninger. De er mest helt almindelig automatisering, og kun VoiceFinder fik AI-forslag.
+  cases: [voicefinder, regneark-til-ordre, speaker-onboarding]
+tags: [Automatiske arbejdsgange, Sprogmodeller, Dokumentlæsning, Søgning i egen viden, Overvågning]

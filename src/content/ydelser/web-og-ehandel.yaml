@@ -1,0 +1,34 @@
+order: 4
+name: Web & e-handel
+heading: En webshop, der ved, hvad resten af forretningen laver
+description: Hurtige hjemmesider og webshops, der hænger sammen med kasse, lager og regnskab, og som I selv kan holde i live.
+intro: En hjemmeside skal være hurtig, til at finde og til at rette i. En webshop skal derudover passe ind i resten af forretningen, så et salg på nettet ikke bliver til ekstra arbejde bagefter.
+symptoms:
+  - Siden er så langsom, at I selv undgår den
+  - Webshoppen lever sit eget liv, og nogen taster ordrerne ind bagefter
+  - I tør ikke trykke på "opdater"
+  - En lille tekstrettelse kræver en mail til bureauet og tre dages tålmodighed
+offerings:
+  - title: Hjemmesider med fart på
+    text: Enkle, hurtige sider, der virker på en gammel telefon med dårlig dækning. Det er godt for de besøgende og for jeres placering på Google.
+  - title: Salg på nettet
+    text: Varer, gavekort, billetter eller bestillinger med betaling og kvittering. Bygget til det, I sælger, og ikke til alt det, I ikke gør.
+  - title: Koblet til resten
+    text: Ordrer, kunder og betalinger lander i de systemer, I bruger i forvejen. Også når noget skal refunderes.
+  - title: Overtagelse og oprydning
+    text: Har I allerede en side, der halter, kigger jeg på den først. Ofte kan den reddes for mindre, end en ny koster.
+process:
+  - title: Hvad skal siden gøre for jer?
+    text: Flere henvendelser, flere salg eller færre opkald? Svaret afgør, hvad vi bygger, og hvad vi lader være med.
+  - title: Byg og kobl på
+    text: I ser siden vokse frem, og forbindelserne til jeres andre systemer er med fra start.
+  - title: Mål og justér
+    text: Vi ser på, hvad folk faktisk gør, og retter til. Uden at følge efter dem rundt på nettet.
+honest:
+  title: En standardshop er ofte det rigtige
+  text: Sælger I almindelige varer på almindelig vis, findes der gode færdige løsninger. Så hjælper jeg jer hellere med at vælge og koble den rigtigt på end med at opfinde den igen.
+proof:
+  title: Jeg står selv på den anden side af disken
+  text: Til kaffebaren morˢ, som jeg er medejer af, har jeg bygget hjemmesiden og et salg af gavekort og billetter, der hænger sammen med kassen. Og siden her får 100 ud af 100 i Googles egen hastighedstest, både på mobil og computer.
+  cases: [kundeportal, voicefinder]
+tags: [Astro, React, Ruby on Rails, SumUp, Teknisk SEO, Umami]

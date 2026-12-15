@@ -34,6 +34,11 @@ Mit website er CO2-neutralt, og jeg optimerer billeder, kode og hosting for at m
 
 Jeg indsamler kun oplysninger, der er nødvendige for at levere en fremragende service. Ingen påtrængende sporing, ingen skjulte cookies, ingen dataindsamling til markedsføringsformål.
 
+## Besøgsstatistik uden cookies
+**Jeg tæller besøg, ikke mennesker**
+
+For at se, hvilke sider der bliver læst, bruger jeg Umami, som kører på min egen server. Den registrerer blandt andet, hvilken side du besøger, hvor du kom fra, dit land og hvilken type browser og enhed du bruger. Den sætter ingen cookies, følger dig ikke på tværs af hjemmesider, og tallene bliver ikke solgt eller brugt til annoncer.
+
 ## Gennemsigtige datapraksis
 **Klart sprog, klare politikker**
 

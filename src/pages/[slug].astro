@@ -1,0 +1,119 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Button from '../components/Button.astro';
+import AiApproach from '../components/AiApproach.astro';
+
+export async function getStaticPaths() {
+  const ydelser = (await getCollection('ydelser')).sort((a, b) => a.data.order - b.data.order);
+  return ydelser.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, others: ydelser.filter((other) => other.id !== entry.id) },
+  }));
+}
+
+const { entry, others } = Astro.props;
+const { data } = entry;
+const cases = await getEntries(data.proof.cases);
+
+const headingClass = 'text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-6';
+const linkClass = 'text-frost-dark dark:text-gray-100 underline underline-offset-4 decoration-1';
+---
+
+<Layout
+  title={`${data.name} - Mathias Lynnerup Jakobsen`}
+  description={data.description}
+  canonicalPath={`/${entry.id}/`}
+>
+  <Header />
+  <main id="main-content">
+    <section class="pt-24 md:pt-32 pb-16 md:pb-24">
+      <div class="max-w-4xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24">
+        <p class="text-frost-accent dark:text-gray-400 mb-2">{data.name}</p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight mb-6">
+          {data.heading}
+        </h1>
+        <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-8">
+          {data.intro}
+        </p>
+        <Button href="/kontakt">Lad os tage en snak</Button>
+
+        <div class="space-y-16 md:space-y-20 mt-16 md:mt-20">
+          <div>
+            <h2 class={headingClass}>Lyder det bekendt?</h2>
+            <ul class="space-y-3 text-lg text-frost-accent dark:text-gray-300 list-disc pl-6 max-w-3xl">
+              {data.symptoms.map((symptom) => <li>{symptom}</li>)}
+            </ul>
+          </div>
+
+          <div>
+            <h2 class={headingClass}>Det kan jeg hjælpe med</h2>
+            <ul class="grid gap-6">
+              {data.offerings.map((offering) => (
+                <li class="bg-white dark:bg-gray-800 rounded-frost p-6 md:p-8 border border-gray-200 dark:border-gray-700">
+                  <h3 class="text-xl md:text-2xl font-light text-frost-dark dark:text-gray-100 mb-2">{offering.title}</h3>
+                  <p class="text-lg text-frost-accent dark:text-gray-300">{offering.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {entry.id === 'automatisering-og-ai' && <AiApproach />}
+
+          <div>
+            <h2 class={headingClass}>Sådan foregår det</h2>
+            <ol class="max-w-3xl border-t border-gray-200 dark:border-gray-700">
+              {data.process.map((step, i) => (
+                <li class="grid grid-cols-[2rem_1fr] gap-4 py-5 border-b border-gray-200 dark:border-gray-700">
+                  <span class="text-2xl font-light text-frost-accent dark:text-gray-400" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3 class="text-lg font-medium text-frost-dark dark:text-gray-100">{step.title}</h3>
+                    <p class="text-lg text-frost-accent dark:text-gray-300">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="rounded-frost p-6 md:p-8 border border-dashed border-gray-300 dark:border-gray-600">
+            <h2 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-3">{data.honest.title}</h2>
+            <p class="text-lg text-frost-accent dark:text-gray-300">{data.honest.text}</p>
+          </div>
+
+          <div>
+            <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">{data.proof.title}</h2>
+            <p class="text-lg text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-6">{data.proof.text}</p>
+            <ul class="space-y-2 text-lg">
+              {cases.map((item) => (
+                <li><span aria-hidden="true">→</span> <a href={`/cases/${item.id}/`} class={linkClass}>{item.data.title}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-sm font-medium text-frost-accent dark:text-gray-400 mb-3">Typisk i spil</h2>
+            <ul class="flex flex-wrap gap-2">
+              {data.tags.map((tag) => (
+                <li class="px-3 py-1 bg-frost-light dark:bg-gray-700 text-frost-accent dark:text-gray-300 text-sm rounded-full border border-gray-200 dark:border-gray-600">{tag}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-8 border-t border-gray-200 dark:border-gray-700">
+            <h2 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-4">Eller er det noget andet, der driller?</h2>
+            <ul class="flex flex-wrap gap-x-6 gap-y-3 text-lg mb-8">
+              {others.map((other) => (
+                <li><a href={`/${other.id}/`} class={linkClass}>{other.data.name}</a></li>
+              ))}
+              <li><a href="/fractional-cto/" class={linkClass}>Fractional CTO</a></li>
+            </ul>
+            <Button href="https://calendar.app.google/sjJBuMZGrPCXMLYH7" external>Gratis sparring</Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

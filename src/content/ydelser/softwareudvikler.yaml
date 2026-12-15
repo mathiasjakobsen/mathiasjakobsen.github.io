@@ -1,0 +1,34 @@
+order: 1
+name: Softwareudvikling
+heading: Software, der passer til jer. Ikke omvendt
+description: Skræddersyede systemer, kundeportaler og nye produkter til små og mellemstore virksomheder. Bygget i små skridt og til at leve med bagefter.
+intro: Når standardsystemerne næsten passer, ender man med at bygge resten i regneark. Jeg udvikler de værktøjer, der mangler, så de følger jeres måde at arbejde på, og så nogen også kan vedligeholde dem om fem år.
+symptoms:
+  - Det vigtigste regneark i firmaet hedder noget med "endelig_v7"
+  - Kunderne ringer for at få svar, de selv kunne have slået op
+  - I har en idé til et produkt, men ingen til at bygge det
+  - Det gamle system virker, men ingen tør ændre noget i det
+offerings:
+  - title: Interne værktøjer
+    text: Ét sted til sager, planlægning, lager eller produktion i stedet for regneark, mails og gule sedler. Med kun de knapper, I faktisk bruger.
+  - title: Kundeportaler og selvbetjening
+    text: Lad kunderne bestille, følge med og hente det, de skal bruge, når det passer dem. Det sparer begge parter for en masse "hvor langt er I?".
+  - title: Nye produkter og første versioner
+    text: Fra idé til noget, rigtige mennesker kan prøve. Lille nok til at komme hurtigt i gang og solidt nok til, at man kan bygge videre på det.
+  - title: Fornyelse af gamle systemer
+    text: Jeg skifter det gamle ud stykke for stykke, mens I arbejder videre. Gammelt og nyt kører side om side, til ingen savner det gamle.
+process:
+  - title: Vis mig tirsdagen
+    text: Jeg ser, hvordan I arbejder i dag, og hvor det gør ondt. Først derefter taler vi om skærme og knapper.
+  - title: Byg lidt, vis det frem
+    text: I prøver løsningen undervejs og ikke først til sidst. Så er det billigt at skifte mening.
+  - title: Hold det i live
+    text: Software bliver ikke færdig ved lanceringen. Jeg kan stå for drift og videreudvikling eller give det ordentligt videre til jeres egne folk.
+honest:
+  title: Nogle gange skal I ikke bygge noget
+  text: Findes der et standardsystem, der løser opgaven godt nok, siger jeg det. Det er billigere for jer, og så kan vi bruge kræfterne dér, hvor I faktisk skiller jer ud.
+proof:
+  title: Det har jeg gjort før
+  text: Jeg har både bygget nyt fra bunden og fornyet et ti år gammelt system, mens hele firmaet brugte det.
+  cases: [kundeportal, platform, voicefinder]
+tags: [Ruby on Rails, Go, PHP, React, React Native, PostgreSQL]

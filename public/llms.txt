@@ -32,7 +32,10 @@ Omsorg A/S, VoiceArchive, Arnsbo Group, Spotify, M2 Film, Fliva, ADRENALINE Stud
 - [Cases](https://mathiasjakobsen.dk/cases/): products built for VoiceArchive, Fliva and Arnsbo Group
 - [Tech stack](https://mathiasjakobsen.dk/tech-stack/): technologies used in production, preferred choices per category
 - [Contact](https://mathiasjakobsen.dk/kontakt/): contact information
-- [Technical advisory](https://mathiasjakobsen.dk/raadgiver/): advisory services
+- [Technical advisory](https://mathiasjakobsen.dk/raadgiver/): system and vendor choices, architecture reviews, due diligence
+- [Automation & AI](https://mathiasjakobsen.dk/automatisering-og-ai/): practical automation and AI with human oversight, including use cases
+- [Integrations & APIs](https://mathiasjakobsen.dk/integrationer/): connecting accounting, CRM, webshop and internal systems
+- [Web & e-commerce](https://mathiasjakobsen.dk/web-og-ehandel/): websites and online sales connected to the business
 - [Fractional CTO](https://mathiasjakobsen.dk/fractional-cto/): fractional CTO service details
 - [Software developer](https://mathiasjakobsen.dk/softwareudvikler/): software development services
 - [AI policy](https://mathiasjakobsen.dk/ai/): how AI is used
