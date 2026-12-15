@@ -4,26 +4,36 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Kontakt - Mathias Jakobsen">
+<Layout
+  title="Kontakt - Mathias Lynnerup Jakobsen"
+  description="Skriv, ring eller book en gratis sparring med Mathias Lynnerup Jakobsen, freelance EDB-chef i Aarhus."
+  canonicalPath="/kontakt/"
+>
   <Header />
-  <main>
+  <main id="main-content">
     <section class="pt-24 md:pt-32 pb-16 md:pb-24">
       <div class="max-w-4xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight mb-6">
-          Let's Talk
+          Lad os tage en snak
         </h1>
         <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-12">
-          Interested in working together? Drop me a line and I'll get back to you within 24 hours.
+          Har I et problem, en idé eller bare et spørgsmål? Skriv eller ring, så vender jeg tilbage inden for 24 timer.
         </p>
 
         <div class="grid md:grid-cols-2 gap-12">
           <div>
-            <h2 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-6">Contact Information</h2>
+            <h2 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-6">Kontaktoplysninger</h2>
             <div class="space-y-4">
               <div>
-                <h3 class="text-sm font-medium text-frost-accent dark:text-gray-400 mb-1">Email</h3>
-                <a href="mailto:hello@mathiasjakobsen.com" class="text-lg text-frost-dark dark:text-gray-100 hover:text-frost-accent dark:hover:text-gray-300 transition-colors">
-                  hello@mathiasjakobsen.com
+                <h3 class="text-sm font-medium text-frost-accent dark:text-gray-400 mb-1">E-mail</h3>
+                <a href="mailto:mathias@mathiasjakobsen.dk" class="text-lg text-frost-dark dark:text-gray-100 hover:text-frost-accent dark:hover:text-gray-300 transition-colors">
+                  mathias@mathiasjakobsen.dk
+                </a>
+              </div>
+              <div>
+                <h3 class="text-sm font-medium text-frost-accent dark:text-gray-400 mb-1">Telefon</h3>
+                <a href="tel:+4593967688" class="text-lg text-frost-dark dark:text-gray-100 hover:text-frost-accent dark:hover:text-gray-300 transition-colors">
+                  +45 93 96 76 88
                 </a>
               </div>
               <div>
@@ -42,26 +52,21 @@ import Footer from '../components/Footer.astro';
           </div>
 
           <div>
-            <h2 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-6">Quick Links</h2>
+            <h2 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-6">Genveje</h2>
             <ul class="space-y-3">
               <li>
                 <a href="/fractional-cto" class="text-lg text-frost-dark dark:text-gray-100 hover:text-frost-accent dark:hover:text-gray-300 transition-colors">
-                  Fractional CTO Services
+                  Fractional CTO
                 </a>
               </li>
               <li>
                 <a href="/softwareudvikler" class="text-lg text-frost-dark dark:text-gray-100 hover:text-frost-accent dark:hover:text-gray-300 transition-colors">
-                  Software Development
-                </a>
-              </li>
-              <li>
-                <a href="/udtalelser" class="text-lg text-frost-dark dark:text-gray-100 hover:text-frost-accent dark:hover:text-gray-300 transition-colors">
-                  Testimonials
+                  Softwareudvikling
                 </a>
               </li>
               <li>
                 <a href="/cases" class="text-lg text-frost-dark dark:text-gray-100 hover:text-frost-accent dark:hover:text-gray-300 transition-colors">
-                  Case Studies
+                  Cases
                 </a>
               </li>
             </ul>

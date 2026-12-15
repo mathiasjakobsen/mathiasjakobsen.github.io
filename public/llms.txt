@@ -27,16 +27,15 @@ Omsorg A/S, VoiceArchive, Arnsbo Group, Spotify, M2 Film, Fliva, ADRENALINE Stud
 
 ## Pages
 
-- / - Home page with services overview, client logos, industry scenarios
-- /om - About Mathias
-- /cases - Case studies (e-commerce, fintech, legacy modernization)
-- /tech-stack - Technologies used in production, preferred choices per category
-- /udtalelser - Client testimonials
-- /kontakt - Contact information
-- /raadgiver - Technical advisory services
-- /fractional-cto - Fractional CTO service details
-- /softwareudvikler - Software developer services
-- /ai - AI policy
-- /tilgaengelighed - Accessibility statement
-- /databeskyttelse - Data protection / GDPR policy
-- /vilkaar-og-betingelser - Terms and conditions
+- [Home](https://mathiasjakobsen.dk/): services overview, client logos, common client challenges
+- [About Mathias](https://mathiasjakobsen.dk/om/): background, career and way of working
+- [Cases](https://mathiasjakobsen.dk/cases/): products built for VoiceArchive, Fliva and Arnsbo Group
+- [Tech stack](https://mathiasjakobsen.dk/tech-stack/): technologies used in production, preferred choices per category
+- [Contact](https://mathiasjakobsen.dk/kontakt/): contact information
+- [Technical advisory](https://mathiasjakobsen.dk/raadgiver/): advisory services
+- [Fractional CTO](https://mathiasjakobsen.dk/fractional-cto/): fractional CTO service details
+- [Software developer](https://mathiasjakobsen.dk/softwareudvikler/): software development services
+- [AI policy](https://mathiasjakobsen.dk/ai/): how AI is used
+- [Accessibility](https://mathiasjakobsen.dk/tilgaengelighed/): accessibility statement
+- [Data protection](https://mathiasjakobsen.dk/databeskyttelse/): GDPR policy
+- [Terms](https://mathiasjakobsen.dk/vilkaar-og-betingelser/): terms and conditions

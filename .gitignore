@@ -21,3 +21,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private working notes (this repo is public)
+research/
+tasks/

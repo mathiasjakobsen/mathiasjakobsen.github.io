@@ -4,8 +4,8 @@ import OfficeStatus from './OfficeStatus.astro';
 const currentYear = new Date().getFullYear();
 
 const quickLinks = [
-  { href: '#services', label: 'Hvad jeg laver' },
-  { href: '#testimonials', label: 'Udtalelser' },
+  { href: '/#services', label: 'Hvad jeg laver' },
+  { href: '/cases', label: 'Cases' },
   { href: '#contact', label: 'Kontakt' },
 ];
 
@@ -37,13 +37,13 @@ const legalLinks = [
     <div class="grid md:grid-cols-3 gap-12 mb-12">
       <!-- About -->
       <div class="space-y-6">
-        <h3 class="text-xl font-light mb-4 text-frost-dark dark:text-gray-100">Mathias Lynnerup Jakobsen</h3>
+        <h2 class="text-xl font-light mb-4 text-frost-dark dark:text-gray-100">Mathias Lynnerup Jakobsen</h2>
         <p class="text-frost-accent dark:text-gray-300 leading-relaxed">
-          Rådgivning, ekstern ledelse & hands-on produkt- og softwareudvikling til små og mellemstore virksomheder.
+          Produkt- og softwareudvikling, ekstern ledelse og rådgivning til små og mellemstore virksomheder.
         </p>
         <address class="text-frost-accent dark:text-gray-300 not-italic">
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Klostergade+70B,+8000+Aarhus+C"
+            href="https://maps.app.goo.gl/kJ3BCnSoEEg5M7jp7"
             target="_blank"
             rel="noopener noreferrer"
             class="hover:text-frost-dark dark:hover:text-gray-100 transition-colors hover:underline underline-offset-2 decoration-1"
@@ -58,7 +58,7 @@ const legalLinks = [
 
       <!-- Quick Links -->
       <div>
-        <h3 class="text-xl font-light mb-4 text-frost-dark dark:text-gray-100">Genveje</h3>
+        <h2 class="text-xl font-light mb-4 text-frost-dark dark:text-gray-100">Genveje</h2>
         <ul class="space-y-3">
           {quickLinks.map((link) => (
             <li>
@@ -72,7 +72,7 @@ const legalLinks = [
 
       <!-- Contact -->
       <div>
-        <h3 class="text-xl font-light mb-4 text-frost-dark dark:text-gray-100">Kom i kontakt</h3>
+        <h2 class="text-xl font-light mb-4 text-frost-dark dark:text-gray-100">Kom i kontakt</h2>
         <ul class="space-y-3 text-frost-accent dark:text-gray-300">
           <li>
             <a href="mailto:mathias@mathiasjakobsen.dk" class="hover:text-frost-dark dark:hover:text-gray-100 transition-colors hover:underline underline-offset-2 decoration-1">
@@ -120,7 +120,7 @@ const legalLinks = [
         <p class="text-gray-500 dark:text-gray-400 text-sm">
           © {currentYear} JKBSN ApS (CVR: DK45522717)
         </p>
-        <div class="flex gap-6">
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
           {legalLinks.map((link) => (
             <a href={link.href} class="text-gray-500 dark:text-gray-400 hover:text-frost-dark dark:hover:text-gray-100 transition-colors text-sm hover:underline underline-offset-2 decoration-1">
               {link.label}

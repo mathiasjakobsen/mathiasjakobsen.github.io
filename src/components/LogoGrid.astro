@@ -2,17 +2,17 @@
 // Add your client logos to public/logos/ directory as SVG files
 // The logos will automatically invert colors between light/dark mode
 const logos = [
-  { name: 'Efektive', file: '/logos/Efektive.svg' },
-  { name: 'Adapt Studio', file: '/logos/Adapt.svg' },
-  { name: 'morˢ coffee', file: '/logos/Mors.svg' },
-  { name: 'Omsorg A/S', file: '/logos/Omsorg.svg' },
-  { name: 'VoiceArchive', file: '/logos/VoiceArchive.svg' },
-  { name: 'Arnsbo Group', file: '/logos/AG.svg' },
-  { name: 'Spotify', file: '/logos/Spotify.svg' },
-  { name: 'M2 Film', file: '/logos/M2.svg' },
-  { name: 'Fliva', file: '/logos/Fliva.svg' },
-  { name: 'ADRENALINE Studios', file: '/logos/ADRENALINE.svg' },
-  { name: '3P Learning', file: '/logos/3P.svg' },
+  { name: 'Efektive', file: '/logos/Efektive.svg', width: 454, height: 99 },
+  { name: 'Adapt Studio', file: '/logos/Adapt.svg', width: 173, height: 32 },
+  { name: 'morˢ coffee', file: '/logos/Mors.svg', width: 1333, height: 371 },
+  { name: 'Omsorg A/S', file: '/logos/Omsorg.svg', width: 551, height: 331 },
+  { name: 'VoiceArchive', file: '/logos/VoiceArchive.svg', width: 454, height: 73 },
+  { name: 'Arnsbo Group', file: '/logos/AG.svg', width: 711, height: 127 },
+  { name: 'Spotify', file: '/logos/Spotify.svg', width: 559, height: 168 },
+  { name: 'M2 Film', file: '/logos/M2.webp', width: 171, height: 192 },
+  { name: 'Fliva', file: '/logos/Fliva.svg', width: 92, height: 26 },
+  { name: 'ADRENALINE Studios', file: '/logos/ADRENALINE.svg', width: 450, height: 100 },
+  { name: '3P Learning', file: '/logos/3P.svg', width: 1549, height: 378 },
 ];
 ---
 
@@ -37,6 +37,10 @@ const logos = [
             src={logo.file}
             alt={logo.name}
             title={logo.name}
+            width={logo.width}
+            height={logo.height}
+            loading="lazy"
+            decoding="async"
             class="w-full h-auto max-h-12 object-contain opacity-60 dark:opacity-70 hover:opacity-100 dark:hover:opacity-100 transition-opacity duration-250 logo-invert"
           />
         </div>

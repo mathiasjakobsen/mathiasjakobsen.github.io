@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['Noto Serif', 'serif'],
+        serif: ['Noto Serif', 'Noto Serif Fallback', 'Noto Serif Fallback Times', 'serif'],
       },
       colors: {
         'frost-dark': 'hsl(0, 0%, 12%)',

@@ -134,7 +134,7 @@ const graveyard: Tool[] = [
                     >
                       {tool.favorite && <span aria-hidden="true">★</span>}
                       {tool.name}
-                      {tool.note && <span class="opacity-60">({tool.note})</span>}
+                      {tool.note && <span>({tool.note})</span>}
                     </a>
                   </li>
                 ))}
@@ -161,7 +161,7 @@ const graveyard: Tool[] = [
                   class="inline-flex items-center gap-1.5 px-3 py-1 text-sm rounded-full border border-dashed border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:text-frost-dark hover:border-frost-dark dark:hover:text-gray-100 dark:hover:border-gray-300 transition-colors duration-250"
                 >
                   {tool.name}
-                  {tool.note && <span class="opacity-70 italic">({tool.note})</span>}
+                  {tool.note && <span class="italic">({tool.note})</span>}
                 </a>
               </li>
             ))}

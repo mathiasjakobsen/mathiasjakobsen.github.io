@@ -3,50 +3,86 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
+
+const timeline = [
+  { period: '2025 –', title: 'Freelance EDB-chef, JKBSN ApS', text: 'Ekstern CTO, rådgiver og udvikler for små og mellemstore virksomheder.' },
+  { period: '2023 – 2025', title: 'CEO, VoiceArchive', text: 'Ansvaret for hele butikken, og bagefter en tur i bestyrelsen frem til sommeren 2026.' },
+  { period: '2020 – 2023', title: 'CTO, VoiceArchive', text: 'Fornyede platformen, som hele firmaet arbejder i. Fra 2021 også som partner.' },
+  { period: '2018 – 2020', title: 'Technical Lead, ADRENALINE Studios', text: 'Med det ene ben i Aarhus og det andet i London.' },
+  { period: '2014 – 2020', title: 'Softwareudvikler, Fliva og VoiceArchive', text: 'Produktionssystemer, integrationer og alt det, der skal virke mandag morgen.' },
+  { period: '2011 – 2014', title: 'Operatør, systemadministrator og webudvikler', text: 'Boligfilm hos Fliva, servere hos PiiPL og hjemmesider for egen regning. Ved siden af HTX på Aarhus Tech.' },
+  { period: '2009', title: 'Første job i Arnsbo Group', text: 'Jeg gik stadig i skole. Og blev hængende i 16 år.' },
+];
+
+const linkClass = 'underline underline-offset-2 decoration-1 hover:text-frost-dark dark:hover:text-gray-100 transition-colors';
 ---
 
-<Layout title="Om Mathias - Mathias Jakobsen">
+<Layout
+  title="Om Mathias - Mathias Lynnerup Jakobsen"
+  description="Fra skoledreng med fritidsjob til CTO og CEO i samme koncern. Nu hjælper jeg små og mellemstore virksomheder med teknik, ledelse og udvikling."
+  canonicalPath="/om/"
+>
   <Header />
-  <main>
+  <main id="main-content">
     <section class="pt-24 md:pt-32 pb-16 md:pb-24">
       <div class="max-w-4xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight mb-6">
-          About Me
+          Hej, jeg er Mathias
         </h1>
 
-        <div class="space-y-8 text-lg text-frost-accent dark:text-gray-300 leading-relaxed">
-          <p>
-            I'm Mathias Jakobsen, a CTO and software engineer with over 15 years of experience building scalable systems and leading engineering teams.
+        <div class="space-y-6 text-lg text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl">
+          <p class="text-lg md:text-xl">
+            Jeg er freelance EDB-chef. Det hedder vist Fractional CTO nu om dage, men arbejdet er det samme: Jeg hjælper små og mellemstore virksomheder med at få teknikken til at arbejde for forretningen. Nogle gange ved at rådgive, nogle gange ved at lede og tit ved at bygge det selv.
           </p>
 
+          <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 pt-8">Halvdelen af livet bag samme grønne dør</h2>
           <p>
-            My journey in tech started with a passion for solving complex problems through code. Over the years, I've worked with startups building their first products, growing companies scaling to millions of users, and enterprises modernizing their legacy systems.
+            Jeg fik mit første job i Arnsbo Group i 2009, mens jeg stadig gik i skole. Det blev til 16 år. Jeg har lavet boligfilm, passet servere, skrevet kode, ledet udviklingen og til sidst stået i spidsen for VoiceArchive som CEO.
           </p>
-
           <p>
-            What drives me is the intersection of technology and business impact. I believe the best technical solutions are those that directly contribute to business goals - whether that's faster time-to-market, improved user experience, or reduced operational costs.
+            Derfor kender jeg begge sider af bordet. Jeg har været ham, der skulle bygge det, ham, der skulle bruge det, og ham, der skulle betale for det. Det gør det en del nemmere at oversætte mellem dem.
           </p>
+          <p>
+            I efteråret 2025 flyttede jeg hjemmefra, rent arbejdsmæssigt, og åbnede for alvor min egen butik.
+          </p>
+        </div>
 
-          <div class="mt-12">
-            <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">Experience Highlights</h2>
-            <ul class="space-y-3">
-              <li>• Led engineering teams from 5 to 50+ engineers</li>
-              <li>• Architected systems handling millions of requests per day</li>
-              <li>• Helped multiple startups secure Series A funding through technical excellence</li>
-              <li>• Mentored dozens of engineers in their career growth</li>
-            </ul>
-          </div>
+        <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mt-16 mb-8">Den korte version</h2>
+        <ol class="max-w-3xl border-t border-gray-200 dark:border-gray-700">
+          {timeline.map((item) => (
+            <li class="grid sm:grid-cols-[9rem_1fr] gap-1 sm:gap-6 py-5 border-b border-gray-200 dark:border-gray-700">
+              <p class="text-frost-accent dark:text-gray-400">{item.period}</p>
+              <div>
+                <h3 class="text-lg font-medium text-frost-dark dark:text-gray-100">{item.title}</h3>
+                <p class="text-frost-accent dark:text-gray-300">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-6 text-lg text-frost-accent dark:text-gray-300">
+          Se, hvad det er blevet til, under <a href="/cases/" class={linkClass}>cases</a>.
+        </p>
 
-          <div class="mt-12">
-            <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">Technical Philosophy</h2>
-            <p>
-              I believe in pragmatic engineering - choosing the right tool for the job, balancing technical debt with feature velocity, and always keeping the end user in mind. Clean code, comprehensive testing, and clear documentation aren't luxuries - they're essentials for sustainable growth.
-            </p>
-          </div>
+        <div class="space-y-6 text-lg text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mt-16">
+          <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100">Sådan arbejder jeg</h2>
+          <ul class="space-y-3 list-disc pl-6">
+            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Problemet først.</strong> Teknologien vælger vi bagefter. Nogle gange er svaret slet ikke ny software.</li>
+            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Små skridt.</strong> Hellere noget, der virker om to uger, end noget perfekt om to år.</li>
+            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Almindeligt dansk.</strong> Forstår du ikke, hvad jeg siger, er det min fejl.</li>
+            <li><strong class="font-medium text-frost-dark dark:text-gray-100">Ærlige svar.</strong> Også når svaret er "lad være".</li>
+          </ul>
 
-          <div class="mt-12">
-            <Button href="/kontakt">Get in Touch</Button>
-          </div>
+          <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 pt-8">Og når det ikke handler om kunder</h2>
+          <p>
+            Så er jeg medejer af kaffebaren morˢ i Aarhus, hvor jeg er CFO, pedel og selvudnævnt formand for festudvalget. Jeg må ikke stå bag baren. Jeg er også investor og rådgiver i Efektive, og under navnet Not Rocket Science™ leger jeg med de idéer, der ellers ville blive på en Post-it.
+          </p>
+        </div>
+
+        <div class="mt-16 space-y-6">
+          <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
+            Rimer det på tech, opstart eller "det kan man da ikke løse", så giver jeg gerne en kop kaffe.
+          </p>
+          <Button href="/kontakt">Kom i kontakt</Button>
         </div>
       </div>
     </section>

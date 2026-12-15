@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import OfficeStatus from './OfficeStatus.astro';
+import hello from '../assets/hello.jpg';
 ---
 
 <section class="pt-32 md:pt-64 pb-16 md:pb-24">
@@ -11,7 +13,7 @@ import OfficeStatus from './OfficeStatus.astro';
           Brug for tech kompetencer,<br /> der forstår din forretning?
         </h1>
         <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-2xl">
-          Rådgivning, ekstern ledelse & hands-on produkt- og softwareudvikling til små og mellemstore virksomheder.
+          Produkt- og softwareudvikling, ekstern ledelse og rådgivning til små og mellemstore virksomheder.
         </p>
 
 
@@ -19,7 +21,7 @@ import OfficeStatus from './OfficeStatus.astro';
           <OfficeStatus />
           <span>⋅</span>
           <a href="tel:+4593967688" class="hover:text-frost-dark dark:hover:text-gray-100 transition-colors text-sm hover:underline underline-offset-2 decoration-1">
-            +45 93 96 77 88
+            +45 93 96 76 88
           </a>
           <span>⋅</span>
           <a href="mailto:mathias@mathiasjakobsen.dk" class="hover:text-frost-dark dark:hover:text-gray-100 transition-colors text-sm hover:underline underline-offset-2 decoration-1">
@@ -33,7 +35,17 @@ import OfficeStatus from './OfficeStatus.astro';
       <!-- Image -->
       <div class="w-full md:w-auto md:flex-shrink-0 mt-16">
         <div class="w-full md:w-2/3 lg:w-2/3 overflow-hidden border-0 rounded-md">
-          <img src="./hello.jpg" alt="Mathias Lynnerup Jakobsen" class="hero-image" />
+          <Picture
+            src={hello}
+            alt="Mathias Lynnerup Jakobsen"
+            class="hero-image"
+            formats={['webp']}
+            widths={[400, 540, 680, 800, 1080, 1440, 1920]}
+            sizes="(min-width: 768px) 60vw, 92vw"
+            quality={50}
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
       </div>
   </div>
@@ -41,11 +53,11 @@ import OfficeStatus from './OfficeStatus.astro';
 
 <style>
   /* Apply grayscale filter to hero image in dark mode */
-  .hero-image {
+  :global(.hero-image) {
     transition: filter 0.3s ease;
   }
 
-  :global(.dark) .hero-image {
+  :global(.dark .hero-image) {
     filter: grayscale(100%);
   }
 </style>

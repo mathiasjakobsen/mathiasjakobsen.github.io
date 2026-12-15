@@ -3,85 +3,76 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Button from '../components/Button.astro';
+
+const services = [
+  'En teknisk plan, der hænger sammen med forretningen',
+  'Gennemgang af systemer og arkitektur',
+  'Opbygning, ledelse og sparring med udviklingsteamet',
+  'Teknisk due diligence for investorer og opkøbere',
+  'Valg af leverandører og teknologi',
+];
+
+const audiences = [
+  'Startups, der skal bygge deres første produkt',
+  'Virksomheder, hvor udviklingsteamet er vokset hurtigere end strukturen',
+  'Stiftere og ejerledere uden teknisk baggrund',
+  'Virksomheder, der står foran et stort teknisk skifte',
+];
 ---
 
-<Layout title="Fractional CTO - Mathias Jakobsen">
+<Layout
+  title="Fractional CTO - Mathias Lynnerup Jakobsen"
+  description="Erfaren teknisk ledelse på deltid for startups og små og mellemstore virksomheder, uden prisen på en fastansat CTO."
+  canonicalPath="/fractional-cto/"
+>
   <Header />
-  <main>
+  <main id="main-content">
     <section class="pt-24 md:pt-32 pb-16 md:pb-24">
       <div class="max-w-4xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight mb-6">
-          Fractional CTO Services
+          Fractional CTO
         </h1>
         <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-8">
-          Get experienced technical leadership on a flexible basis. I help startups and growing companies navigate complex technical decisions without the cost of a full-time CTO.
+          Få en erfaren teknisk leder, når I har brug for det. Jeg hjælper startups og små og mellemstore virksomheder med de svære tekniske beslutninger, uden at I skal ansætte en CTO på fuld tid.
         </p>
 
         <div class="space-y-12 mt-12">
           <div>
             <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">
-              What is a Fractional CTO?
+              Hvad er en Fractional CTO?
             </h2>
             <p class="text-lg text-frost-accent dark:text-gray-300 leading-relaxed">
-              A fractional CTO provides strategic technical leadership on a part-time or contract basis. You get all the benefits of a seasoned technology executive - strategic vision, architectural guidance, team leadership - tailored to your specific needs and budget.
+              På godt gammeldags dansk: en EDB-chef på deltid. I får en, der tager ansvar for teknikken, lægger retningen og leder udviklerne, men kun i det omfang, I har brug for og råd til.
             </p>
           </div>
 
           <div>
             <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">
-              Services I Provide
+              Det kan jeg hjælpe med
             </h2>
             <ul class="space-y-4 text-lg text-frost-accent dark:text-gray-300">
-              <li class="flex items-start">
-                <svg class="w-6 h-6 text-frost-dark dark:text-gray-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span>Technology strategy and roadmap development</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-6 h-6 text-frost-dark dark:text-gray-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span>System architecture design and review</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-6 h-6 text-frost-dark dark:text-gray-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span>Engineering team building and mentorship</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-6 h-6 text-frost-dark dark:text-gray-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span>Technical due diligence for investors</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-6 h-6 text-frost-dark dark:text-gray-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-                <span>Vendor evaluation and technology stack selection</span>
-              </li>
+              {services.map((service) => (
+                <li class="flex items-start">
+                  <svg class="w-6 h-6 text-frost-dark dark:text-gray-300 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                  <span>{service}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-4">
-              Who Is This For?
+              Hvem er det for?
             </h2>
-            <p class="text-lg text-frost-accent dark:text-gray-300 leading-relaxed mb-4">
-              Fractional CTO services are ideal for:
-            </p>
-            <ul class="space-y-2 text-lg text-frost-accent dark:text-gray-300">
-              <li>" Early-stage startups building their first product</li>
-              <li>" Companies scaling from 5 to 50 engineers</li>
-              <li>" Non-technical founders who need technical guidance</li>
-              <li>" Companies navigating a major technical transition</li>
+            <ul class="space-y-2 text-lg text-frost-accent dark:text-gray-300 list-disc pl-6">
+              {audiences.map((audience) => <li>{audience}</li>)}
             </ul>
           </div>
 
           <div class="pt-8">
-            <Button href="/kontakt">Schedule a Consultation</Button>
+            <Button href="/kontakt">Lad os tage en snak</Button>
           </div>
         </div>
       </div>
