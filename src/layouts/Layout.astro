@@ -2,6 +2,7 @@
 import GlobalMenu from '../components/GlobalMenu.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import EasterEggs from '../components/EasterEggs.astro';
+import { titles } from '../data/titles';
 
 interface Props {
   title: string;
@@ -12,11 +13,12 @@ interface Props {
 
 const {
   title,
-  description = "Produkt- og softwareudvikling, ekstern ledelse og rådgivning til små og mellemstore virksomheder.",
+  description = "Teknisk partner til små og mellemstore virksomheder. Produkt- og softwareudvikling, ledelse og rådgivning.",
   canonicalPath,
   ogImage = "https://mathiasjakobsen.dk/og-image.png",
 } = Astro.props;
 
+const imageAlt = `Mathias Lynnerup Jakobsen - ${titles[0]}`;
 const siteUrl = "https://mathiasjakobsen.dk";
 const canonicalUrl = canonicalPath ? `${siteUrl}${canonicalPath}` : Astro.url.href;
 ---
@@ -66,14 +68,14 @@ const canonicalUrl = canonicalPath ? `${siteUrl}${canonicalPath}` : Astro.url.hr
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mathias Lynnerup Jakobsen — CTO & Software Engineer" />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Mathias Lynnerup Jakobsen — CTO & Software Engineer" />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -88,7 +90,7 @@ const canonicalUrl = canonicalPath ? `${siteUrl}${canonicalPath}` : Astro.url.hr
       "founder": {
         "@type": "Person",
         "name": "Mathias Lynnerup Jakobsen",
-        "jobTitle": "CTO & Software Engineer",
+        "jobTitle": titles,
         "url": siteUrl,
       },
       "address": {

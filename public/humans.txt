@@ -1,6 +1,6 @@
 /* TEAM */
 Name: Mathias Lynnerup Jakobsen
-Role: Founder & CTO
+Role: Teknisk partner
 Location: Aarhus, Denmark
 Contact: mathias [at] mathiasjakobsen.dk
 GitHub: @mathiasjakobsen

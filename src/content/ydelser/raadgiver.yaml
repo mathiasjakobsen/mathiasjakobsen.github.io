@@ -1,7 +1,7 @@
 order: 5
 name: Teknisk rådgivning
 heading: Teknisk rådgivning til jer, der skal træffe beslutningen
-description: Sparring om systemvalg, leverandører, arkitektur og teknisk due diligence. Fra en rådgiver, der selv har været både udvikler, CTO og CEO.
+description: Sparring om systemvalg, leverandører, arkitektur og teknisk due diligence. Fra en teknisk partner, der selv har været både udvikler, CTO og CEO.
 intro: Det er svært at vurdere et tilbud på et nyt system, hvis man ikke selv er teknisk. Jeg læser det igennem, stiller leverandøren de tekniske spørgsmål og siger, hvad jeg selv ville gøre i jeres sted.
 symptoms:
   - I har fået tre tilbud på det samme projekt med tre meget forskellige priser

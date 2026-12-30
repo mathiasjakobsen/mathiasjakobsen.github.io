@@ -16,7 +16,7 @@ export const heroCopy: [HeroCopy, ...HeroCopy[]] = [
       'AI, automatisering, udvikling fra A-Z, implementering, forandringsledelse og på ryggen af 16 års erfaring som softwareudvikler, CTO og CEO.',
   },
   {
-    title: 'Din virksomheds egen tech-chef og udvikler. Uden at ansætte nogen.',
+    title: 'Freelance EDB-chef til din virksomhed. Uden at ansætte nogen.',
     subtitle: 'Jeg hjælper ejerledede virksomheder med AI, automatisering og nye digitale løsninger. Du får én fast partner fra første idé, til løsningen er bygget og i brug hos dine medarbejdere og kunder.',
   },
   {
@@ -30,7 +30,7 @@ export const heroCopy: [HeroCopy, ...HeroCopy[]] = [
       'Fra automatisering af interne processer til apps og kundeportaler: Jeg finder ud af, hvad der kan betale sig, bygger det og får det til at fungere i hverdagen.',
   },
   {
-    title: 'Ekstern CTO til ejerledede virksomheder uden egen IT‑afdeling.',
+    title: 'Fractional CTO til ejerledede virksomheder uden egen IT‑afdeling.',
     subtitle:
       'Produkt- og softwareudvikling, AI og digitalisering fra idé til implementeret løsning. 16 års erfaring som softwareudvikler, CTO og CEO.',
   },

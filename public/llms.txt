@@ -1,6 +1,6 @@
 # Mathias Lynnerup Jakobsen - mathiasjakobsen.dk
 
-> Freelance CTO, software engineer, and technical advisor based in Aarhus, Denmark.
+> Teknisk partner based in Aarhus, Denmark. Also known as Freelance EDB-chef and Fractional CTO.
 
 ## About
 
@@ -37,7 +37,7 @@ Omsorg A/S, VoiceArchive, Arnsbo Group, Spotify, M2 Film, Fliva, ADRENALINE Stud
 - [Integrations & APIs](https://mathiasjakobsen.dk/integrationer/): connecting accounting, CRM, webshop and internal systems
 - [Web & e-commerce](https://mathiasjakobsen.dk/web-og-ehandel/): websites and online sales connected to the business
 - [Fractional CTO](https://mathiasjakobsen.dk/fractional-cto/): fractional CTO service details
-- [Software developer](https://mathiasjakobsen.dk/softwareudvikler/): software development services
+- [Software development](https://mathiasjakobsen.dk/softwareudvikler/): software development services
 - [AI policy](https://mathiasjakobsen.dk/ai/): how AI is used
 - [Accessibility](https://mathiasjakobsen.dk/tilgaengelighed/): accessibility services and WCAG
 - [Data protection](https://mathiasjakobsen.dk/databeskyttelse/): privacy policy
