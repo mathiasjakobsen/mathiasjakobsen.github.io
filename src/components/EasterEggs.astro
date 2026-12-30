@@ -64,6 +64,7 @@
   }
 
   // === CONSOLE MESSAGE ===
+  // No colors: DevTools has its own theme, and its default text color is readable in both light and dark
   const asciiArt = `
      ██╗██╗  ██╗██████╗ ███████╗███╗   ██╗  ╔═╗   ╔═╗
      ██║██║ ██╔╝██╔══██╗██╔════╝████╗  ██║  ╠═╣╔═╗╚═╗
@@ -74,16 +75,16 @@
 
   console.log(
     `%c${asciiArt}`,
-    'color: #1f1f1f; font-family: monospace; font-size: 10px; line-height: 1.1;'
+    'font-family: monospace; font-size: 10px; line-height: 1.1;'
   );
 
   console.log(
     '%cHej! Nysgerrig på hvad der er under kølerhjelmen?',
-    'color: #1f1f1f; font-size: 16px; font-weight: bold; font-family: Georgia, serif; padding: 8px 0;'
+    'font-size: 16px; font-weight: bold; font-family: Georgia, serif; padding: 8px 0;'
   );
 
   console.log(
     '%cJeg bygger ting med omtanke, god kode og på masser af kaffe.\nHar du et projekt i tankerne? Lad os snakke.\n\nmathias@mathiasjakobsen.dk\ngithub.com/mathiasjakobsen\n\n— Mathias',
-    'color: #333; font-size: 13px; font-family: Georgia, serif; line-height: 1.6;'
+    'font-size: 13px; font-family: Georgia, serif; line-height: 1.6;'
   );
 </script>
