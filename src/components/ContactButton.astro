@@ -9,7 +9,7 @@ interface Props extends Pick<ComponentProps<typeof Button>, 'size' | 'class'> {
 
 const { booking = false, ...rest } = Astro.props;
 const target = booking
-  ? { href: 'https://calendar.app.google/sjJBuMZGrPCXMLYH7', external: true, label: 'Gratis sparring' }
+  ? { href: 'https://calendar.app.google/sjJBuMZGrPCXMLYH7', external: true, label: 'Book 45m møde' }
   : { href: '/kontakt/', external: false, label: 'Kom i kontakt' };
 ---
 
