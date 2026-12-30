@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactButton from '../components/ContactButton.astro';
 ---
 
 <Layout
@@ -16,9 +17,13 @@ import Footer from '../components/Footer.astro';
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight mb-6">
           Ring, skriv eller kom forbi
         </h1>
-        <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-12">
+        <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-8">
           Du behøver ikke have en færdig kravspecifikation. Fortæl mig kort, hvad det handler om, så vender jeg tilbage inden for 24 timer. Den første snak er gratis.
         </p>
+        <div class="mb-12 md:mb-16">
+          <ContactButton booking>Book 45m møde</ContactButton>
+          <p class="mt-3 text-sm text-frost-accent dark:text-gray-400">100% uforpligtende</p>
+        </div>
 
         <div class="grid md:grid-cols-2 gap-12">
           <div>
