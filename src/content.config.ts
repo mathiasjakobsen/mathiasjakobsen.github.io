@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 
 const cases = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/cases' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     order: z.number(),
     title: z.string(),
     product: z.string(),
@@ -15,6 +15,16 @@ const cases = defineCollection({
     summary: z.string(),
     highlights: z.array(z.string()).min(2).max(4),
     tech: z.array(z.string()),
+    // Shown as a large card on /cases/. Cases without it end up in the archive
+    featured: z
+      .object({
+        logo: z.object({ src: z.string(), width: z.number(), height: z.number() }),
+        teaser: z.string(),
+      })
+      .optional(),
+    screens: z
+      .array(z.object({ device: z.enum(['desktop', 'mobile']), image: image(), alt: z.string(), caption: z.string() }))
+      .default([]),
   }),
 });
 

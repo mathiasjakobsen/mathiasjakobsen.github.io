@@ -1,0 +1,171 @@
+---
+import Demo from './Demo.astro';
+
+// One visit seen from three sides. The wording follows the real app, the people are made up.
+const tasks = ['Støvsug stuen', 'Gør badeværelset rent', 'Skift sengetøj'];
+---
+
+<Demo
+  title="Prøv et besøg"
+  intro="Du er husalfen Maria. Tryk dig igennem besøget, og se, hvad kunden og kontoret ser imens."
+  colors={{ background: '#eeebe5', ink: '#33271a', accent: '#6a3b35' }}
+>
+  <div class="visit" data-step="0">
+    <div class="panel">
+      <h3>Husalfen</h3>
+      <p class="font-medium">Rengøring hos familien Holm</p>
+      <p class="text-sm mb-3">I dag 09.00-11.00</p>
+      <ul class="mb-3">
+        {tasks.map((task) => (
+          <li>
+            <label class="flex items-center gap-3 py-1">
+              <input type="checkbox" class="task" disabled />
+              <span>{task}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="action mt-auto" data-worker>Kør til kunden</button>
+    </div>
+
+    <div class="panel">
+      <h3>Kunden</h3>
+      <p class="font-medium" role="status" data-customer>Maria kommer i dag kl. 9</p>
+      <p class="text-sm" data-customer-note>I kan flytte eller aflyse i appen.</p>
+      <svg class="route mt-auto" viewBox="0 0 200 90" aria-hidden="true">
+        <path d="M14 74 C60 74 50 24 100 34 S150 60 182 24" fill="none" stroke="#d2cabf" stroke-width="4" stroke-linecap="round" />
+        <path class="driven" d="M14 74 C60 74 50 24 100 34 S150 60 182 24" pathLength="1" fill="none" stroke="#6a3b35" stroke-width="4" stroke-linecap="round" />
+        <path d="M170 24 L182 13 L194 24 V37 H170 Z" fill="#6a3b35" />
+        <circle class="car" r="7" fill="#b1865c" stroke="#fff" stroke-width="2" />
+      </svg>
+    </div>
+
+    <div class="panel">
+      <h3>Kontoret</h3>
+      <p class="flex items-center gap-2 font-medium"><span class="dot" aria-hidden="true"></span><span role="status" data-office>Planlagt</span></p>
+      <p class="text-sm mb-3" data-office-note>Maria, familien Holm</p>
+      <ul class="results space-y-2 text-sm mb-3">
+        <li>Løn: 2 timer til lønsystemet</li>
+        <li>Faktura: 2 timer til e-conomic</li>
+      </ul>
+      <button type="button" class="action mt-auto" data-approve disabled>Godkend timer</button>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .visit {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* The visit on top, with the customer and the office side by side below it */
+  @container (min-width: 26rem) {
+    .visit { grid-template-columns: 1fr 1fr; }
+    .visit .panel:first-child { grid-column: 1 / -1; }
+    .visit .panel:not(:first-child) { min-height: 15.5rem; }
+  }
+
+  @container (max-width: 25.99rem) {
+    .visit:not([data-step='4']) .results { display: none; }
+    .route { max-height: 6rem; }
+  }
+
+  .route { width: 100%; }
+
+  .dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: #b1865c;
+  }
+
+  [data-step='1'] .dot,
+  [data-step='2'] .dot { animation: pulse 1.6s ease-in-out infinite; }
+  [data-step='4'] .dot { background: #3f7d4e; }
+
+  .car {
+    offset-path: path('M14 74 C60 74 50 24 100 34 S150 60 182 24');
+    offset-distance: 0%;
+    transition: offset-distance 2.5s ease-in-out;
+  }
+
+  .driven {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.5s ease-in-out;
+  }
+
+  /* On the way: most of the route. Arrived: all of it */
+  [data-step='1'] .car { offset-distance: 70%; }
+  [data-step='1'] .driven { stroke-dashoffset: 0.3; }
+  :is([data-step='2'], [data-step='3'], [data-step='4']) .car { offset-distance: 100%; opacity: 0; transition: offset-distance 0.8s ease-out, opacity 0.3s 0.7s; }
+  :is([data-step='2'], [data-step='3'], [data-step='4']) .driven { stroke-dashoffset: 0; transition-duration: 0.8s; }
+
+  .results li {
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    background: #f7f4f3;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  [data-step='4'] .results li { visibility: visible; opacity: 1; transform: none; }
+  [data-step='4'] .results li + li { transition-delay: 0.25s; }
+
+  @keyframes pulse {
+    50% { opacity: 0.3; transform: scale(0.8); }
+  }
+</style>
+
+<script>
+  const steps = [
+    { worker: 'Kør til kunden', customer: 'Maria kommer i dag kl. 9', customerNote: 'I kan flytte eller aflyse i appen.', office: 'Planlagt', officeNote: 'Maria, familien Holm' },
+    { worker: 'Start besøg', customer: 'Maria er på vej', customerNote: 'I behøver ikke ringe og spørge.', office: 'På vej', officeNote: 'Maria, familien Holm' },
+    { worker: 'Afslut besøg', customer: 'Maria er i gang', customerNote: 'Startet kl. 09.00.', office: 'I gang', officeNote: 'Tiden bliver registreret på besøget.' },
+    { worker: 'Besøget er slut', customer: 'Besøget er slut', customerNote: '09.00-11.00', office: 'Klar til godkendelse', officeNote: 'Maria har registreret 2 timer.' },
+    { worker: 'Besøget er slut', customer: 'Besøget er slut', customerNote: '09.00-11.00', office: 'Godkendt', officeNote: 'Timerne er kun tastet ind én gang.' },
+  ];
+
+  document.querySelectorAll<HTMLElement>('.visit').forEach((visit) => {
+    const demo = visit.closest('.demo')!;
+    const get = <T extends HTMLElement>(selector: string) => demo.querySelector<T>(selector)!;
+    const worker = get<HTMLButtonElement>('[data-worker]');
+    const approve = get<HTMLButtonElement>('[data-approve]');
+    const tasks = demo.querySelectorAll<HTMLInputElement>('.task');
+    let step = 0;
+
+    function show(next: number) {
+      step = next;
+      const text = steps[step];
+      visit.dataset.step = String(step);
+      worker.textContent = text.worker;
+      worker.disabled = step > 2;
+      approve.disabled = step !== 3;
+      get('[data-customer]').textContent = text.customer;
+      get('[data-customer-note]').textContent = text.customerNote;
+      get('[data-office]').textContent = text.office;
+      get('[data-office-note]').textContent = text.officeNote;
+      tasks.forEach((task) => {
+        task.disabled = step !== 2;
+        if (step === 0) task.checked = false;
+      });
+    }
+
+    worker.addEventListener('click', () => {
+      show(step + 1);
+      // The button is now disabled, so move keyboard users on to the next one
+      if (step === 3) approve.focus({ preventScroll: true });
+    });
+    approve.addEventListener('click', () => {
+      show(4);
+      get('[data-reset]').focus({ preventScroll: true });
+    });
+    get('[data-reset]').addEventListener('click', () => {
+      show(0);
+      worker.focus({ preventScroll: true });
+    });
+  });
+</script>

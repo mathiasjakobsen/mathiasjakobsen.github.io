@@ -1,0 +1,169 @@
+---
+import Demo from './Demo.astro';
+
+// Closing time. The messages follow the real system: you may clock out with tasks left, but you are told what is missing.
+const tasks = ['Rens espressomaskinen', 'Tøm opvaskeren', 'Sæt stole op', 'Sluk lyset i vinduet'];
+---
+
+<Demo
+  title="Luk kaffebaren"
+  intro="Klokken er 18, og du er den sidste på vagt. Kryds opgaverne af, og stempl ud."
+  colors={{ background: '#f4ead8', ink: '#2b1a12', accent: '#713b2a' }}
+>
+  <div class="closing" data-state="open">
+    <div class="panel">
+      <h3>iPad'en bag disken</h3>
+      <ul class="mb-2">
+        {tasks.map((task) => (
+          <li>
+            <label class="flex items-center gap-3 py-1.5">
+              <input type="checkbox" class="task" />
+              <span class="name">{task}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div class="bar mb-3" aria-hidden="true"><span></span></div>
+      <p class="message font-medium mb-3" role="status" data-message>0 af {tasks.length} klaret</p>
+      <button type="button" class="action" data-clock-out>Stempl ud</button>
+    </div>
+
+    <div class="flow" aria-hidden="true"><i></i><i></i></div>
+
+    <div class="panel receiver">
+      <h3>Bogføring</h3>
+      <p class="font-medium" data-sales>Venter på dagens salg</p>
+      <p class="text-sm">Kassen er SumUp, og regnskabet er Billy.</p>
+    </div>
+    <div class="panel receiver">
+      <h3>Løn</h3>
+      <p class="font-medium" data-hours>Du er stemplet ind</p>
+      <p class="text-sm">Lønnen bliver kørt i Salary.dk.</p>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .closing {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .flow {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    height: 1.75rem;
+    margin: -0.75rem 0;
+  }
+
+  .flow i {
+    position: relative;
+    justify-self: center;
+    width: 2px;
+    background: rgb(113 59 42 / 0.3);
+  }
+
+  .flow i::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #713b2a;
+    opacity: 0;
+  }
+
+  @container (min-width: 26rem) {
+    .closing { grid-template-columns: 1fr 1fr; }
+    .closing .panel:first-child { grid-column: 1 / -1; }
+    .flow { display: grid; grid-column: 1 / -1; }
+  }
+
+  .name {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1px;
+    transition: background-size 0.3s ease, opacity 0.3s ease;
+  }
+
+  .task:checked + .name { background-size: 100% 1px; opacity: 0.75; }
+
+  .bar {
+    height: 0.375rem;
+    border-radius: 1rem;
+    background: #f4ead8;
+    overflow: hidden;
+  }
+
+  .bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #713b2a;
+    transform: scaleX(var(--done, 0));
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .message { min-height: 3rem; }
+
+  .receiver { transition: background 0.5s ease 0.6s; }
+  [data-state='closed'] .receiver { background: #fffaf0; }
+  [data-state='closed'] .flow i::after { animation: send 0.9s ease-in both; }
+  [data-state='closed'] .flow i:last-child::after { animation-delay: 0.2s; }
+
+  @keyframes send {
+    0% { transform: translateY(-0.25rem); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(1.5rem); opacity: 0; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.closing').forEach((closing) => {
+    const demo = closing.closest('.demo')!;
+    const get = <T extends HTMLElement>(selector: string) => demo.querySelector<T>(selector)!;
+    const tasks = [...demo.querySelectorAll<HTMLInputElement>('.task')];
+    const clockOut = get<HTMLButtonElement>('[data-clock-out]');
+    const reset = get<HTMLButtonElement>('[data-reset]');
+    let warned = false;
+
+    function show() {
+      const done = tasks.filter((task) => task.checked).length;
+      warned = false;
+      closing.style.setProperty('--done', String(done / tasks.length));
+      clockOut.textContent = 'Stempl ud';
+      get('[data-message]').textContent = done === tasks.length ? 'Så er den ged barberet!' : `${done} af ${tasks.length} klaret`;
+    }
+
+    tasks.forEach((task) => task.addEventListener('change', show));
+
+    clockOut.addEventListener('click', () => {
+      const missing = tasks.filter((task) => !task.checked).length;
+      if (missing && !warned) {
+        warned = true;
+        get('[data-message]').textContent = `Der mangler stadig ${missing === 1 ? 'én ting' : `${missing} ting`}. Du kan godt stemple ud alligevel.`;
+        clockOut.textContent = 'Stempl ud alligevel';
+        return;
+      }
+      closing.dataset.state = 'closed';
+      tasks.forEach((task) => (task.disabled = true));
+      clockOut.disabled = true;
+      clockOut.textContent = 'Du er stemplet ud';
+      get('[data-message]').textContent = missing ? 'Tak for i dag.' : 'Så er den ged barberet! Tak for i dag.';
+      get('[data-sales]').textContent = 'Dagens salg er bogført';
+      get('[data-hours]').textContent = '6 timer er sendt til løn';
+      reset.focus({ preventScroll: true });
+    });
+
+    reset.addEventListener('click', () => {
+      closing.dataset.state = 'open';
+      tasks.forEach((task) => { task.disabled = false; task.checked = false; });
+      clockOut.disabled = false;
+      get('[data-sales]').textContent = 'Venter på dagens salg';
+      get('[data-hours]').textContent = 'Du er stemplet ind';
+      show();
+      tasks[0].focus({ preventScroll: true });
+    });
+  });
+</script>

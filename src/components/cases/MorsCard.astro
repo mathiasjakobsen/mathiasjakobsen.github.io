@@ -1,0 +1,57 @@
+---
+// Decorative loop: the closing tasks get ticked off
+const tasks = ['Rens espressomaskinen', 'Tøm opvaskeren', 'Sæt stole op'];
+---
+
+<div class="list" aria-hidden="true">
+  {tasks.map((task, index) => <div class="task" style={`--delay: ${index * 0.9}s`}><span class="box">✓</span><span class="name">{task}</span></div>)}
+  <p class="done">Så er den ged barberet!</p>
+</div>
+
+<style>
+  .list {
+    display: grid;
+    align-content: center;
+    gap: 0.375rem;
+    width: min(15rem, 100%);
+    height: 100%;
+    margin: 0 auto;
+    font-size: 0.875rem;
+    color: #2b1a12;
+  }
+
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 2rem;
+    padding: 0 0.625rem;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .box {
+    display: grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1px solid #713b2a;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: #fff;
+    background: #713b2a;
+    animation: tick 9s ease-in-out var(--delay) infinite;
+  }
+
+  .name { opacity: 0.75; text-decoration: line-through; animation: cross 9s step-end var(--delay) infinite; }
+  .done { height: 1.5rem; text-align: center; color: #713b2a; animation: done 9s ease-in-out infinite; }
+
+  @keyframes tick { 0%, 10% { background: #fff; } 14%, 65% { background: #713b2a; } 69%, 100% { background: #fff; } }
+  @keyframes cross { 0% { text-decoration-color: transparent; opacity: 1; } 12% { text-decoration-color: currentColor; opacity: 0.75; } 67% { text-decoration-color: transparent; opacity: 1; } }
+  @keyframes done { 0%, 36% { opacity: 0; transform: translateY(0.375rem); } 42%, 66% { opacity: 1; transform: none; } 72%, 100% { opacity: 0; } }
+
+  /* Rests on the finished list */
+  @media (prefers-reduced-motion: reduce) {
+    .box, .name, .done { animation: none; }
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 11
 title: Fælles CRM og intranet i Arnsbo Group
 product: CRM og intranet
 client: Arnsbo Group

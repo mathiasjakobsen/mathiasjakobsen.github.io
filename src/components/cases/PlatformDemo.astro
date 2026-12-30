@@ -1,0 +1,163 @@
+---
+import Demo from './Demo.astro';
+
+// Replace the old system one area at a time: new page next to the old one, then the old one goes. Orders keep moving.
+const areas = ['Salg', 'Ordrer', 'Projektledelse', 'Speakere', 'Kundesider', 'Økonomi'];
+---
+
+<Demo
+  title="Skift systemet ud"
+  intro="Tryk på et område for at bygge det nye ved siden af det gamle. Tryk igen, når det gamle kan slettes."
+  colors={{ background: '#e6edf5', ink: '#1b2b3f', accent: '#326295' }}
+>
+  <div class="migration">
+    <ul class="areas">
+      {areas.map((area) => (
+        <li>
+          <button type="button" class="area" data-area={area} data-stage="old">
+            <span class="name">{area}</span>
+            <span class="layers" aria-hidden="true">
+              <span class="old"><i></i><i></i><i></i></span>
+              <span class="new"><i></i><i></i></span>
+            </span>
+            <span class="stage text-sm" data-stage-text>Gammelt</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <div class="panel mt-3">
+      <h3>Ordrer imens</h3>
+      <div class="belt" aria-hidden="true">
+        {Array.from({ length: 7 }, (_, index) => <i style={`--index: ${index}`}></i>)}
+      </div>
+      <p role="status" data-status>Alt kører i det gamle system.</p>
+    </div>
+  </div>
+</Demo>
+
+<style>
+  .areas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  @container (min-width: 26rem) {
+    .areas { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 10px;
+    background: #fff;
+    text-align: left;
+    transition: box-shadow 0.25s ease;
+  }
+
+  .area:hover { box-shadow: 0 0 0 2px #326295; }
+  .area[data-stage='new'] { cursor: default; box-shadow: none; }
+
+  .layers {
+    display: flex;
+    gap: 0.375rem;
+    height: 3.25rem;
+  }
+
+  .old,
+  .new {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 5px;
+    transition: flex-grow 0.5s ease, opacity 0.4s ease, padding 0.5s ease;
+  }
+
+  .old { flex: 1 1 0; padding: 0.375rem; border: 1px solid #9a9a93; background: #dcdcd4; }
+  .old i { height: 0.3rem; background: #9a9a93; }
+  .new { flex: 0 1 0; padding: 0.375rem 0; background: #326295; opacity: 0; }
+  .new i { height: 0.375rem; border-radius: 1rem; background: rgb(255 255 255 / 0.75); }
+  .new i:last-child { width: 60%; }
+
+  .area:not([data-stage='old']) .new { flex-grow: 1; padding-inline: 0.5rem; opacity: 1; }
+  .area[data-stage='new'] .old { flex-grow: 0; padding-inline: 0; border-width: 0; opacity: 0; }
+  .area[data-stage='new'] .layers { gap: 0; }
+  .area[data-stage='new'] .stage { color: #326295; }
+
+  .belt {
+    position: relative;
+    height: 2rem;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+    border-bottom: 2px solid #326295;
+  }
+
+  .belt i {
+    position: absolute;
+    bottom: 0.25rem;
+    left: calc((100% + 1.5rem) / 6 * var(--index) - 1.5rem);
+    width: 1.5rem;
+    height: 1.25rem;
+    border-radius: 3px;
+    background: #7fa3c9;
+  }
+
+  /* Every step moves the orders one place along */
+  .belt.moving i { animation: along 0.8s ease-in-out; }
+
+  @keyframes along {
+    from { transform: translateX(calc(-1 * (100cqw - 1rem) / 6)); }
+    to { transform: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.migration').forEach((migration) => {
+    const demo = migration.closest('.demo')!;
+    const areas = [...migration.querySelectorAll<HTMLButtonElement>('.area')];
+    const belt = migration.querySelector('.belt')!;
+    const status = migration.querySelector('[data-status]')!;
+    const labels = { old: 'Gammelt', both: 'Side om side', new: 'Nyt' };
+    let delivered = 0;
+
+    function setStage(area: HTMLButtonElement, stage: keyof typeof labels) {
+      area.dataset.stage = stage;
+      area.querySelector('[data-stage-text]')!.textContent = labels[stage];
+      area.setAttribute('aria-disabled', String(stage === 'new'));
+    }
+
+    belt.addEventListener('animationend', () => belt.classList.remove('moving'));
+
+    areas.forEach((area) => area.addEventListener('click', () => {
+      if (area.dataset.stage === 'new') return;
+      const building = area.dataset.stage === 'old';
+      setStage(area, building ? 'both' : 'new');
+      delivered += 1;
+
+      // Restart the movement when the visitor is faster than the belt
+      belt.classList.remove('moving');
+      void migration.offsetWidth;
+      belt.classList.add('moving');
+
+      const orders = delivered === 1 ? '1 ordre' : `${delivered} ordrer`;
+      const finished = areas.every((other) => other.dataset.stage === 'new');
+      status.textContent = finished
+        ? `Det gamle system er slettet. ${orders} blev leveret undervejs.`
+        : `${area.dataset.area}: ${building ? 'det nye kører ved siden af det gamle' : 'det gamle er slettet'}. ${orders} leveret imens.`;
+    }));
+
+    demo.querySelector('[data-reset]')!.addEventListener('click', () => {
+      areas.forEach((area) => setStage(area, 'old'));
+      delivered = 0;
+      belt.classList.remove('moving');
+      status.textContent = 'Alt kører i det gamle system.';
+    });
+  });
+</script>

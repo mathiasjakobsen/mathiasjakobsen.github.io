@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 5
 title: Produktion af boligfilm på samlebånd
 product: Produktionssystem
 client: Fliva
@@ -12,26 +12,24 @@ highlights:
   - Filmen viser på plantegningen, hvilket rum man er i
   - Mægleren kan selv bestille en ny version med sommerbilleder
 tech: [PHP, MySQL, Backbone.js, Redis, AWS]
+featured:
+  logo: { src: /logos/Fliva.svg, width: 92, height: 26 }
+  teaser: Mange ens ordrer om dagen og for meget ventetid mellem trinnene. Jeg havde selv siddet med dem.
 ---
 
-## Udfordringen
+## Før
 
 For at lave en boligfilm skal man hente mæglerens sag, sortere billederne, tilpasse teksten, få den indtalt og klippe det hele sammen. Skal man nå mange film på en dag, må der ikke være for meget ventetid mellem trinnene. Mangler der et billede, går sagen i stå.
 
-## Løsningen
+## Med systemet
 
-I Flivas system kom sagerne automatisk ind fra mæglerens eget system. En operatør satte scenerne op, rettede teksten til og markerede rummene på plantegningen. Speaken blev bestilt hos søsterselskabet VoiceArchive, og den færdige film blev sendt retur til mægleren.
+Sagerne kom automatisk ind fra mæglerens eget system. En operatør satte scenerne op, rettede teksten til og markerede rummene på plantegningen. Speaken blev bestilt hos søsterselskabet VoiceArchive, og den færdige film blev sendt retur til mægleren.
 
-Var der et problem med en sag, blev den sat på hold med en årsag, så man kunne tage den næste.
-
-## Et par detaljer
-
-- Systemet fordelte sagerne efter vagtplan, pauser og den enkeltes tempo. Det gav kun folk arbejde til cirka en time ad gangen.
-- En oversigt viste, hvor mange film teamet stadig kunne nå den dag.
+- Systemet fordelte sagerne efter vagtplan, pauser og den enkeltes tempo.
+- Var der et problem med en sag, blev den sat på hold med en årsag, så man kunne tage den næste.
 - Hele sagen kunne klares med tastaturet. Det gør en forskel, når man er nået til nummer 40.
-- Mægleren kunne selv bestille rettelser eller skifte årstid på billederne og vælge, om filmen skulle tages ned imens.
 - Systemet fandt selv ordrer, der var gået i stå, og prøvede at genstarte dem, før det sendte en alarm.
 
-## Min rolle
+## Min del
 
-Jeg var begyndt som operatør nogle år før, mens jeg gik på HTX, så jeg vidste, hvad der var besværligt. I 2014 skiftede jeg til udviklingen og stod i spidsen for et lille team. Vi lavede blandt andet fordelingen af sager, leveringsoverblikket, statistikken, overvågningen og et live dashboard.
+Jeg var begyndt som operatør nogle år før, mens jeg gik på HTX, så jeg vidste, hvad der var besværligt. I 2014 skiftede jeg til udviklingen og stod i spidsen for et lille team. Vi lavede blandt andet fordelingen af sager, leveringsoverblikket, statistikken og overvågningen.

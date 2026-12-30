@@ -4,13 +4,24 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ContactButton from '../../components/ContactButton.astro';
+import Screens from '../../components/cases/Screens.astro';
+import MitOmsorgDemo from '../../components/cases/MitOmsorgDemo.astro';
+import MorsDemo from '../../components/cases/MorsDemo.astro';
+import PlatformDemo from '../../components/cases/PlatformDemo.astro';
+import KundeportalDemo from '../../components/cases/KundeportalDemo.astro';
+import BoligfilmDemo from '../../components/cases/BoligfilmDemo.astro';
 import '../../styles/prose.css';
 
 export async function getStaticPaths() {
   const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
-  return cases.map((entry, i) => ({
+  // Featured cases lead to featured cases, archived ones to archived ones
+  const nextInGroup = (entry: (typeof cases)[number]) => {
+    const group = cases.filter((other) => !other.data.featured === !entry.data.featured);
+    return group[(group.indexOf(entry) + 1) % group.length];
+  };
+  return cases.map((entry) => ({
     params: { slug: entry.id },
-    props: { entry, next: cases[(i + 1) % cases.length] },
+    props: { entry, next: nextInGroup(entry) },
   }));
 }
 
@@ -24,6 +35,15 @@ const facts = [
   { label: 'Periode', value: data.period },
   { label: 'Min rolle', value: data.role },
 ];
+
+// Cases with an interactive element show that instead of the highlights
+const Demo = {
+  mitomsorg: MitOmsorgDemo,
+  mors: MorsDemo,
+  platform: PlatformDemo,
+  kundeportal: KundeportalDemo,
+  boligfilm: BoligfilmDemo,
+}[entry.id];
 ---
 
 <Layout
@@ -34,32 +54,41 @@ const facts = [
   <Header />
   <main id="main-content">
     <article class="pt-24 md:pt-32 pb-16 md:pb-24">
-      <div class="max-w-4xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24">
+      <div class:list={[Demo ? 'max-w-7xl mr-0 sm:mr-12 lg:mr-24' : 'max-w-4xl', 'px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24']}>
         <p class="mb-6 text-frost-accent dark:text-gray-300">
           <a href="/cases/" class="hover:underline underline-offset-2 decoration-1"><span aria-hidden="true">←</span> Alle cases</a>
         </p>
-        <p class="text-frost-accent dark:text-gray-400 mb-2">{data.product}</p>
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight mb-6">
-          {data.title}
-        </h1>
-        <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-12">
-          {data.summary}
-        </p>
+        {/* Text on the left and the interactive element on the right on desktop */}
+        <div class:list={['mb-12', Demo && 'grid lg:grid-cols-2 gap-x-12 xl:gap-x-16 gap-y-10 items-start mb-16 md:mb-20']}>
+          <div class="min-w-0">
+            <p class="text-frost-accent dark:text-gray-400 mb-2">{data.product}</p>
+            <h1 class:list={['text-4xl md:text-5xl font-light text-frost-dark dark:text-gray-100 leading-tight mb-6', !Demo && 'lg:text-6xl']}>
+              {data.title}
+            </h1>
+            <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-10">
+              {data.summary}
+            </p>
+            <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-6 border-t border-b border-gray-200 dark:border-gray-700 py-8">
+              {facts.map((fact) => (
+                <div>
+                  <dt class="text-sm font-medium text-frost-accent dark:text-gray-400 mb-1">{fact.label}</dt>
+                  <dd class="text-lg text-frost-dark dark:text-gray-100">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          {Demo && <div class="min-w-0"><Demo /></div>}
+        </div>
 
-        <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-6 border-t border-b border-gray-200 dark:border-gray-700 py-8 mb-12">
-          {facts.map((fact) => (
-            <div>
-              <dt class="text-sm font-medium text-frost-accent dark:text-gray-400 mb-1">{fact.label}</dt>
-              <dd class="text-lg text-frost-dark dark:text-gray-100">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Screens screens={data.screens} />
 
-        <ul class="grid md:grid-cols-3 gap-6 mb-12">
-          {data.highlights.map((highlight) => (
-            <li class="bg-white dark:bg-gray-800 rounded-frost p-6 border border-gray-200 dark:border-gray-700 text-frost-dark dark:text-gray-100">{highlight}</li>
-          ))}
-        </ul>
+        {!Demo && (
+          <ul class="grid md:grid-cols-3 gap-6 mb-12">
+            {data.highlights.map((highlight) => (
+              <li class="bg-white dark:bg-gray-800 rounded-frost p-6 border border-gray-200 dark:border-gray-700 text-frost-dark dark:text-gray-100">{highlight}</li>
+            ))}
+          </ul>
+        )}
 
         <div class="prose prose-lg max-w-3xl text-lg text-frost-accent dark:text-gray-300">
           <Content />

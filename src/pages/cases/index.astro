@@ -3,10 +3,23 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import Button from '../../components/Button.astro';
+import MitOmsorgCard from '../../components/cases/MitOmsorgCard.astro';
+import MorsCard from '../../components/cases/MorsCard.astro';
+import PlatformCard from '../../components/cases/PlatformCard.astro';
+import KundeportalCard from '../../components/cases/KundeportalCard.astro';
+import BoligfilmCard from '../../components/cases/BoligfilmCard.astro';
 
 const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const featured = cases.flatMap(({ id, data }) => (data.featured ? [{ id, data, ...data.featured }] : []));
+const archive = cases.filter(({ data }) => !data.featured);
 
+const visuals: Record<string, typeof MitOmsorgCard> = {
+  mitomsorg: MitOmsorgCard,
+  mors: MorsCard,
+  platform: PlatformCard,
+  kundeportal: KundeportalCard,
+  boligfilm: BoligfilmCard,
+};
 ---
 
 <Layout
@@ -17,34 +30,76 @@ const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.dat
   <Header />
   <main id="main-content">
     <section class="pt-24 md:pt-32 pb-16 md:pb-24">
-      <div class="max-w-4xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24">
+      <div class="max-w-7xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24 mr-0 sm:mr-12 lg:mr-24">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight mb-6">
           Cases
         </h1>
-        <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-12 md:mb-16">
-          Et udvalg af de produkter og interne systemer, jeg har udviklet eller haft ansvaret for. Jeg har prøvet at holde fokus på, hvem der skulle bruge dem, og hvad de skulle løse. Teknologierne står nederst på hver side.
+        <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-3xl mb-6">
+          Fem systemer, jeg har udviklet eller haft ansvaret for. Start med den, der ligner jeres egen hverdag mest.
         </p>
+        <button id="motion-toggle" type="button" class="mb-6 text-sm text-frost-accent dark:text-gray-300 underline underline-offset-4 decoration-1 motion-reduce:hidden">Sæt animationer på pause</button>
 
-        <ul class="grid gap-6 md:gap-8">
-          {cases.map(({ id, data }) => (
-            <li class="relative bg-white dark:bg-gray-800 rounded-frost p-6 md:p-8 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow duration-250">
-              <p class="text-sm text-frost-accent dark:text-gray-400 mb-2">{data.client} <span aria-hidden="true">⋅</span> {data.product} <span aria-hidden="true">⋅</span> {data.period}</p>
-              <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mb-3">
-                <a href={`/cases/${id}/`} class="hover:underline underline-offset-4 decoration-1 after:absolute after:inset-0">{data.title}</a>
-              </h2>
-              <p class="text-lg text-frost-accent dark:text-gray-300 leading-relaxed">{data.summary}</p>
+        <ul id="featured-cases" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featured.map(({ id, data, logo, teaser }) => {
+            const Visual = visuals[id];
+            return (
+            <li class="group relative flex flex-col overflow-hidden rounded-frost border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:shadow-lg transition-shadow duration-250">
+              {/* Light in both themes, so the logos keep their own colours */}
+              <div class="flex flex-col h-64 p-5 bg-[#f3f1ed]">
+                <img src={logo.src} alt={data.client} width={logo.width} height={logo.height} class:list={['w-auto self-start object-contain', logo.height / logo.width > 0.4 ? 'h-12' : 'h-7']} />
+                <div class="flex-1 min-h-0">{Visual && <Visual />}</div>
+              </div>
+              <div class="flex flex-col flex-1 p-5 pb-16">
+                <h2 class="text-xl md:text-2xl font-light text-frost-dark dark:text-gray-100 mb-3">
+                  <a href={`/cases/${id}/`} class="after:absolute after:inset-0">{data.title}</a>
+                </h2>
+                <p class="text-frost-accent dark:text-gray-300">{teaser}</p>
+              </div>
+              <span class="absolute bottom-5 right-5 flex items-center justify-center w-8 h-8 rounded-full bg-frost-dark text-white dark:bg-gray-100 dark:text-frost-dark pointer-events-none" aria-hidden="true">
+                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-250 motion-reduce:transition-none" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </span>
+            </li>
+            );
+          })}
+          <li class="relative flex flex-col justify-between gap-8 p-5 min-h-64 rounded-frost bg-frost-dark dark:bg-gray-100 text-white dark:text-frost-dark">
+            <p class="text-xl md:text-2xl font-light">Sidder I med noget, der ligner?</p>
+            <p>
+              Fortæl mig om det, så siger jeg, hvad jeg selv ville gøre.
+              <a href="/kontakt/" class="block mt-4 underline underline-offset-4 decoration-1 after:absolute after:inset-0">Kom i kontakt</a>
+            </p>
+          </li>
+        </ul>
+
+        <h2 class="text-2xl md:text-3xl font-light text-frost-dark dark:text-gray-100 mt-16 md:mt-24 mb-3">Arkiv</h2>
+        <p class="text-lg text-frost-accent dark:text-gray-300 max-w-3xl mb-8">
+          Andre projekter, jeg har lavet siden 2014.
+        </p>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {archive.map(({ id, data }) => (
+            <li class="relative p-4 rounded-frost border border-gray-200 dark:border-gray-700 hover:bg-white dark:hover:bg-gray-800 transition-colors duration-250">
+              <p class="text-sm text-frost-accent dark:text-gray-400 mb-1">{data.client}, {data.period}</p>
+              <h3 class="text-frost-dark dark:text-gray-100">
+                <a href={`/cases/${id}/`} class="after:absolute after:inset-0">{data.title}</a>
+              </h3>
             </li>
           ))}
         </ul>
-
-        <div class="mt-16 md:mt-24 space-y-6">
-          <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
-            Sidder I med noget, der ligner? Så ring eller skriv.
-          </p>
-          <Button href="/kontakt">Kom i kontakt</Button>
-        </div>
       </div>
     </section>
   </main>
   <Footer />
 </Layout>
+
+<style is:global>
+  #featured-cases.paused * {
+    animation-play-state: paused !important;
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('motion-toggle');
+  toggle?.addEventListener('click', () => {
+    const paused = document.getElementById('featured-cases')?.classList.toggle('paused');
+    toggle.textContent = paused ? 'Start animationer' : 'Sæt animationer på pause';
+  });
+</script>

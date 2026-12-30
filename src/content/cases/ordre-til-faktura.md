@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 10
 title: Fra ordre til faktura i tre selskaber
 product: Regnskabsintegration
 client: VoiceArchive

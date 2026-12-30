@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 6
 title: Vælg en stemme og bliv enige om den
 product: VoiceFinder
 client: VoiceArchive

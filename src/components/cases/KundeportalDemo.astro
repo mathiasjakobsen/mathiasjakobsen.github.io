@@ -1,0 +1,226 @@
+---
+import Demo from './Demo.astro';
+
+// The form is put together from blocks, so every customer only sees the fields they need
+const customers = [
+  { id: 'reklame', name: 'Reklame' },
+  { id: 'elearning', name: 'E-learning' },
+  { id: 'telefon', name: 'Telefonsystem' },
+];
+const blocks = [
+  { label: 'Manuskript', value: 'spot-foraar.docx', for: ['reklame'], width: 'full' },
+  { label: 'Manuskript', value: 'modul-1-til-8.docx', for: ['elearning'], width: 'full' },
+  { label: 'Manuskript', value: 'Tast 1 for salg', for: ['telefon'], width: 'full' },
+  { label: 'Spotlængde', value: '20 sekunder', for: ['reklame'] },
+  { label: 'Sprog', value: 'Dansk, tysk, fransk', for: ['elearning'] },
+  { label: 'Stemme', value: 'Samme som sidst', for: ['reklame', 'elearning', 'telefon'] },
+  { label: 'Opdeling', value: 'Én fil pr. slide', for: ['elearning'] },
+  { label: 'Lydformat', value: 'Til telefoncentral', for: ['telefon'] },
+  { label: 'Udtale af brandnavn', for: ['reklame'], width: 'full', record: true },
+  { label: 'Deadline', value: 'Torsdag kl. 12', for: ['reklame', 'elearning', 'telefon'], width: 'full' },
+];
+---
+
+<Demo
+  title="Skift kunde"
+  intro="Vælg, hvad kunden skal bruge speak til. Så bliver bestillingen sat sammen af de felter, der er brug for."
+  colors={{ background: '#e6edf5', ink: '#1b2b3f', accent: '#326295' }}
+>
+  <form class="order">
+    <fieldset class="mb-3">
+      <legend class="sr-only">Hvad skal kunden bruge speak til?</legend>
+      <div class="choices">
+        {customers.map((customer, index) => (
+          <label class="choice"><input type="radio" name="customer" value={customer.id} checked={index === 0} class="sr-only" /><span>{customer.name}</span></label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="panel">
+      <h3>Ny bestilling</h3>
+      <div class="blocks">
+        {blocks.map((block) => (
+          <div class:list={['block', block.width]} data-for={block.for.join(' ')} hidden={!block.for.includes('reklame')}>
+            <p class="text-sm">{block.label}</p>
+            {block.record ? (
+              <button type="button" class="record" data-record>
+                <span class="mic" aria-hidden="true"></span>
+                <span data-record-text>Optag udtalen</span>
+                <span class="wave" aria-hidden="true">{Array.from({ length: 14 }, (_, index) => <i style={`--height: ${[30, 55, 90, 60, 35, 75, 100, 65, 40, 80, 55, 95, 45, 25][index]}%; --delay: ${index * 90}ms`}></i>)}</span>
+              </button>
+            ) : <p class="value">{block.value}</p>}
+          </div>
+        ))}
+      </div>
+      <button type="submit" class="action mt-3">Send bestilling</button>
+    </div>
+
+    <div class="panel mt-3">
+      <h3>Produktionen</h3>
+      <p role="status" data-status>Venter på bestillingen.</p>
+      <ul class="tasks">
+        <li data-for="elearning">Oversættelse</li>
+        <li data-for="reklame elearning telefon">Indtaling</li>
+        <li data-for="reklame elearning telefon">Klipning</li>
+        <li data-for="reklame elearning telefon">Kvalitetskontrol</li>
+      </ul>
+    </div>
+  </form>
+</Demo>
+
+<style>
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .choice span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 7px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .choice input:checked + span { background: #326295; color: #fff; }
+  .choice input:focus-visible + span { outline: 2px solid #1b2b3f; outline-offset: 2px; }
+
+  @container (max-width: 22rem) {
+    .choice span { font-size: 0.875rem; padding-inline: 0.125rem; }
+  }
+
+  /* Tall enough for the longest form, so nothing below moves when the customer changes */
+  .blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 0.625rem;
+    min-height: 17.5rem;
+  }
+
+  .block { animation: place 0.4s ease both; }
+  .block[hidden] { display: none; }
+  .full { grid-column: 1 / -1; }
+
+  .value,
+  .record {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid #b9c9da;
+    border-radius: 6px;
+  }
+
+  .record { gap: 0.625rem; min-height: 2.75rem; text-align: left; }
+  .record:hover { border-color: #326295; }
+
+  .mic {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: #b3372f;
+  }
+
+  .wave {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    height: 1.5rem;
+  }
+
+  .wave i {
+    width: 3px;
+    height: 3px;
+    border-radius: 2px;
+    background: #326295;
+    transition: height 0.2s ease var(--delay);
+  }
+
+  .record[data-recorded] .wave i { height: var(--height); }
+  .record[data-recorded] .mic { background: #326295; }
+
+  .tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    min-height: 2rem;
+    margin-top: 0.5rem;
+  }
+
+  .tasks li {
+    display: none;
+    padding: 0.25rem 0.625rem;
+    border-radius: 1rem;
+    background: #e6edf5;
+    font-size: 0.875rem;
+    animation: place 0.4s ease both;
+  }
+
+  .tasks li:nth-child(2) { animation-delay: 0.1s; }
+  .tasks li:nth-child(3) { animation-delay: 0.2s; }
+  .tasks li:nth-child(4) { animation-delay: 0.3s; }
+  .tasks li.sent { display: block; }
+
+  @keyframes place {
+    from { opacity: 0; transform: translateY(0.75rem); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.order').forEach((order) => {
+    const demo = order.closest('.demo')!;
+    const submit = order.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const record = order.querySelector<HTMLButtonElement>('[data-record]')!;
+    const status = order.querySelector('[data-status]')!;
+    const tasks = order.querySelectorAll<HTMLElement>('.tasks li');
+    const customer = () => String(new FormData(order).get('customer'));
+    const isFor = (element: HTMLElement) => element.dataset.for!.split(' ').includes(customer());
+
+    function show() {
+      order.querySelectorAll<HTMLElement>('.block').forEach((block) => (block.hidden = !isFor(block)));
+      tasks.forEach((task) => task.classList.remove('sent'));
+      submit.disabled = false;
+      submit.textContent = 'Send bestilling';
+      status.textContent = 'Venter på bestillingen.';
+      delete record.dataset.recorded;
+      record.querySelector('[data-record-text]')!.textContent = 'Optag udtalen';
+    }
+
+    order.addEventListener('change', show);
+
+    // Only a drawing of a recording, the microphone is never used
+    record.addEventListener('click', () => {
+      record.dataset.recorded = '';
+      record.querySelector('[data-record-text]')!.textContent = 'Udtalen er optaget';
+    });
+
+    order.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const created = [...tasks].filter(isFor);
+      created.forEach((task) => task.classList.add('sent'));
+      status.textContent = `Bestillingen blev til ${created.length} opgaver.`;
+      submit.textContent = 'Bestillingen er sendt';
+      submit.disabled = true;
+      demo.querySelector<HTMLElement>('[data-reset]')!.focus({ preventScroll: true });
+    });
+
+    demo.querySelector('[data-reset]')!.addEventListener('click', () => {
+      order.reset();
+      show();
+      order.querySelector<HTMLInputElement>('input:checked')!.focus({ preventScroll: true });
+    });
+  });
+</script>
