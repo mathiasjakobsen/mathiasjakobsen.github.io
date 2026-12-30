@@ -1,7 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
 import OfficeStatus from './OfficeStatus.astro';
+import HeroCopySwitcher from './HeroCopySwitcher.astro';
+import { heroCopy } from '../data/heroCopy';
 import hello from '../assets/hello.jpg';
+
+const [copy] = heroCopy;
 ---
 
 <section class="pt-32 md:pt-64 pb-16 md:pb-24">
@@ -9,11 +13,11 @@ import hello from '../assets/hello.jpg';
     <div class="flex flex-col md:flex-row justify-between items-start gap-12 md:gap-16">
       <!-- Text content -->
       <div class="flex-1 space-y-12">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight">
-          Brug for tech-hjælp fra en,<br /> der forstår jeres forretning?
+        <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-light text-frost-dark dark:text-gray-100 leading-tight max-w-4xl">
+          {copy.title}
         </h1>
-        <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-2xl">
-          Produkt- og softwareudvikling, ekstern ledelse og rådgivning til små og mellemstore virksomheder.
+        <p id="hero-subtitle" class="text-lg md:text-xl text-frost-accent dark:text-gray-300 leading-relaxed max-w-2xl">
+          {copy.subtitle}
         </p>
 
 
@@ -50,6 +54,8 @@ import hello from '../assets/hello.jpg';
       </div>
   </div>
 </section>
+
+{import.meta.env.DEV && <HeroCopySwitcher />}
 
 <style>
   /* Apply grayscale filter to hero image in dark mode */

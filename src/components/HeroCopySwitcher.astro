@@ -1,0 +1,30 @@
+---
+// Dev only: cycles through the sets in src/data/heroCopy.ts. Rendered by Hero.astro behind import.meta.env.DEV.
+import { heroCopy } from '../data/heroCopy';
+---
+
+<button
+  id="hero-copy-switcher"
+  type="button"
+  title="Next title/subtitle (shift-click for previous)"
+  class="fixed bottom-4 left-4 z-40 px-3 py-1.5 rounded-lg text-xs shadow-lg bg-frost-dark text-white dark:bg-gray-100 dark:text-gray-900"
+></button>
+
+<!-- Inline, so the chosen set is in place before first paint and nothing is bundled for production -->
+<script is:inline define:vars={{ heroCopy }}>
+  const KEY = 'dev-hero-copy';
+  const button = document.getElementById('hero-copy-switcher');
+  let index = Number(sessionStorage.getItem(KEY)) || 0;
+
+  function show(next) {
+    index = (next + heroCopy.length) % heroCopy.length;
+    sessionStorage.setItem(KEY, String(index));
+    document.getElementById('hero-title').textContent = heroCopy[index].title;
+    document.getElementById('hero-subtitle').textContent = heroCopy[index].subtitle;
+    button.textContent = `Copy ${index + 1}/${heroCopy.length}`;
+  }
+
+  // A set may have been deleted since the last reload
+  show(index < heroCopy.length ? index : 0);
+  button.addEventListener('click', (e) => show(index + (e.shiftKey ? -1 : 1)));
+</script>
