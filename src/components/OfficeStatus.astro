@@ -19,7 +19,14 @@ const { detailed = false } = Astro.props;
         <span data-live-text>Ikke på kontoret lige nu</span>
         <span class="sr-only">, læs hvordan min status virker</span>
       </button>
-      <span data-live-timer hidden class="text-sm tabular-nums text-frost-accent dark:text-gray-400"></span>
+      {/* Both share one grid cell, so switching between them never moves what comes after */}
+      <span data-live-activity hidden class="live-activity text-sm text-frost-accent dark:text-gray-400">
+        <span data-live-timer class="tabular-nums"></span>
+        <span data-live-typing class="inline-flex items-center gap-2">
+          skriver lige nu
+          <span class="live-wave" aria-hidden="true">{Array.from({ length: 22 }, () => <i />)}</span>
+        </span>
+      </span>
       <span data-live-announce role="status" class="sr-only"></span>
     </div>
 
@@ -34,7 +41,7 @@ const { detailed = false } = Astro.props;
       <dl class="mt-4 space-y-3">
         <div>
           <dt class="font-medium text-frost-dark dark:text-gray-100">Mac</dt>
-          <dd>Hvor længe det er siden, jeg sidst trykkede på en tast. Den ved ikke hvilken.</dd>
+          <dd>Om jeg skriver lige nu, og cirka hvor hurtigt. Ellers hvor længe det er siden, jeg sidst trykkede på en tast. Den ved ikke hvilken.</dd>
         </div>
         <div>
           <dt class="font-medium text-frost-dark dark:text-gray-100">iPhone</dt>
@@ -124,6 +131,48 @@ const { detailed = false } = Astro.props;
     .live-dot::after { animation: none !important; }
   }
 
+  .live-activity:not([hidden]) { display: inline-grid; }
+  .live-activity > * { grid-area: 1 / 1; }
+  .live-activity[data-level='0'] > [data-live-typing],
+  .live-activity:not([data-level='0']) > [data-live-timer] { visibility: hidden; }
+
+  /* Faster typing gives a faster and taller wave. */
+  .live-wave {
+    --speed: 1.4s;
+    --low: 0.2;
+    --high: 0.5;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 0.875rem;
+  }
+
+  .live-activity[data-level='2'] .live-wave { --speed: 0.9s; --high: 0.75; }
+  .live-activity[data-level='3'] .live-wave { --speed: 0.5s; --low: 0.3; --high: 1; }
+
+  .live-wave i {
+    width: 2px;
+    height: 100%;
+    border-radius: 1px;
+    background: theme('colors.green.500');
+    transform: scaleY(var(--high));
+    animation: live-wave var(--speed) ease-in-out infinite alternate;
+  }
+
+  .live-wave i:nth-child(5n + 2) { animation-delay: calc(var(--speed) * -0.7); }
+  .live-wave i:nth-child(5n + 3) { animation-delay: calc(var(--speed) * -0.3); }
+  .live-wave i:nth-child(5n + 4) { animation-delay: calc(var(--speed) * -1.2); }
+  .live-wave i:nth-child(5n + 5) { animation-delay: calc(var(--speed) * -0.5); }
+
+  @keyframes live-wave {
+    from { transform: scaleY(var(--low)); }
+    to { transform: scaleY(var(--high)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-wave i { animation: none; }
+  }
+
   .live-status-trigger { anchor-name: --live-status; }
 
   .live-status-info {
@@ -165,12 +214,15 @@ const { detailed = false } = Astro.props;
   const dots = document.querySelectorAll<HTMLElement>('[data-live-dot]');
   const texts = document.querySelectorAll<HTMLElement>('[data-live-text]');
   const timer = document.querySelector<HTMLElement>('[data-live-timer]');
+  const activity = document.querySelector<HTMLElement>('[data-live-activity]');
   const announcer = document.querySelector<HTMLElement>('[data-live-announce]');
 
   let isLive = false;
   let shownText = '';
   /** performance.now() of the last key press, so the visitor's own clock doesn't matter. */
   let keyPressedAt: number | null = null;
+  /** 0 is not typing, 1-3 is calm, normal and fast. */
+  let typingLevel = 0;
 
   function show(text: string, tone: Tone) {
     if (text === shownText) return;
@@ -181,10 +233,11 @@ const { detailed = false } = Astro.props;
   }
 
   function tick() {
-    if (!timer) return;
+    if (!timer || !activity) return;
     const age = keyPressedAt === null ? Infinity : Math.floor((performance.now() - keyPressedAt) / 1000);
-    timer.hidden = age >= TIMER_LIMIT;
-    if (timer.hidden) return;
+    activity.hidden = age >= TIMER_LIMIT;
+    activity.dataset.level = String(typingLevel);
+    if (activity.hidden) return;
     // Always mm:ss, so the text keeps its width while it counts
     const twoDigits = (value: number) => String(value).padStart(2, '0');
     timer.textContent = `sidste tastetryk for ${twoDigits(Math.floor(age / 60))}:${twoDigits(age % 60)} siden`;
@@ -205,6 +258,7 @@ const { detailed = false } = Astro.props;
 
     isLive = false;
     keyPressedAt = null;
+    typingLevel = 0;
     show(isOpen ? 'På kontoret' : 'Ikke på kontoret lige nu', isOpen ? 'green' : 'grey');
     tick();
   }
@@ -226,11 +280,12 @@ const { detailed = false } = Astro.props;
     source = new EventSource(STREAM_URL);
 
     source.onmessage = (event) => {
-      const { state, keystrokeAge } = JSON.parse(event.data);
+      const { state, keystrokeAge, typing: level = 0 } = JSON.parse(event.data);
       if (!Object.hasOwn(STATES, state)) return;
       clearTimeout(fallbackTimer);
       fallbackTimer = undefined;
       keyPressedAt = keystrokeAge === null ? null : performance.now() - keystrokeAge * 1000;
+      typingLevel = level;
       show(...STATES[state]);
       isLive = true;
       tick();
