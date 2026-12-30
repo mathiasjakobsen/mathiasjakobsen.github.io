@@ -3,7 +3,7 @@ order: 2
 title: En kundeportal, der kan tilpasses den enkelte kunde
 product: VoiceFlow
 client: VoiceArchive
-audience: Marketing- og produktionsteams, der bestiller meget speak
+audience: Marketing- og produktionsteams, der bestiller meget speak, blandt andre hos Spotify
 period: 2021–2022
 role: CTO og hovedudvikler
 summary: I VoiceFlow kan kunderne bestille speak, følge produktionen og hente de færdige filer. Bestillingsformularen bliver sat op til den enkelte kunde.
@@ -18,7 +18,7 @@ tech: [React, Tailwind CSS, PHP, MySQL, Redis]
 
 Når man bestiller speak til reklamer, e-learning eller telefonsystemer, skal der tages stilling til manuskript, stemme, spotlængde, deadline, udtale og lydformat. Og behovene er meget forskellige fra kunde til kunde.
 
-Da VoiceArchive fik en stor ny kunde, kunne vi mærke, hvor meget der stadig blev gjort i hånden. Lydprøver og leverancer krævede manuelt arbejde, og det gav ekstra travlhed hos både salg og produktion.
+Da VoiceArchive fik Spotify som kunde, kunne vi mærke, hvor meget der stadig blev gjort i hånden. Lydprøver og leverancer krævede manuelt arbejde, og det gav ekstra travlhed hos både salg og produktion.
 
 ## Løsningen
 
@@ -37,3 +37,5 @@ Når kunden sender en bestilling, bliver den automatisk oprettet som opgaver i p
 ## Min rolle
 
 Jeg stod i spidsen for VoiceFlow fra idé til drift, både som CTO og som den, der skrev en stor del af koden. Første version gik live i februar 2021, og derefter udvidede vi den løbende. Samme efterår kunne vi lukke de gamle kundesider.
+
+Hos Spotify var min kontaktperson deres Associate Director (Production Lead).
