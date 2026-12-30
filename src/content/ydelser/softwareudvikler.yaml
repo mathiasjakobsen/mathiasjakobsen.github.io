@@ -17,6 +17,10 @@ offerings:
     text: Vi finder ud af, hvad første version skal kunne, og får den ud til rigtige brugere. Jeg bygger den på en moden stack, så I ikke skal starte forfra, hvis den bliver en succes.
   - title: Legacy og modernisering
     text: Jeg har stået for moderniseringen af et ti år gammelt system, som en hel virksomhed arbejdede i imens. Det foregik ét område ad gangen, og det er stadig sådan, jeg helst gør det.
+  - title: Apps
+    text: Apps til iPhone og Android i React Native, enten som et selvstændigt produkt eller koblet på det system, I har.
+  - title: Hjælp til jeres eget team
+    text: Jeg udvikler gerne sammen med jeres egne udviklere. Det kan være nye features, et API, en langsom database eller CI/CD, og jeg hjælper også med code review og sparring.
 process:
   - title: Vi starter hos dem, der skal bruge det
     text: Jeg vil gerne se, hvordan I arbejder i dag, før vi taler features. Det plejer at ændre listen en del.

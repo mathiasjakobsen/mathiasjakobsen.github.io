@@ -9,6 +9,8 @@ symptoms:
   - I skal købe eller investere i en virksomhed, hvor softwaren er en stor del af værdien
   - Ingen i ledelsen har teknisk baggrund
 offerings:
+  - title: Digital strategi og roadmap
+    text: En gennemgang af de systemer, I har, og en plan for de næste 12 måneder. I får et prioriteret roadmap og en anbefaling af tech stack, hosting og drift, som også holder, når I vokser.
   - title: Build or buy
     text: Skal I købe et standardsystem, få noget udviklet eller vente et år? Jeg ser på behov, budget og hvem der skal drive det, og giver jer én anbefaling.
   - title: Tilbud og leverandører

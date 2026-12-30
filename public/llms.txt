@@ -18,7 +18,7 @@ Mathias Lynnerup Jakobsen is the founder of JKBSN ApS (CVR: DK45522717), a softw
 
 1. Digital Strategy for SMEs - Technical roadmaps, architecture reviews, and technology selection for small and medium businesses.
 2. Hands-on Product & Software Development - Full-stack development, from MVP to production systems.
-3. Fractional CTO - Part-time technical leadership on a monthly retainer: strategy, team building, and technical governance without a full-time hire.
+3. Fractional CTO - Part-time technical leadership: strategy, team building, and technical governance without a full-time hire.
 4. Technical Advisory (Raadgivning) - Technical due diligence, architecture reviews, technology choice consulting, and team/process optimization.
 
 ## Clients
@@ -27,7 +27,7 @@ Omsorg A/S, VoiceArchive, Arnsbo Group, Spotify, M2 Film, Fliva, ADRENALINE Stud
 
 ## Pages
 
-- [Home](https://mathiasjakobsen.dk/): services overview, client logos, common client challenges
+- [Home](https://mathiasjakobsen.dk/): client logos, common client challenges
 - [About Mathias](https://mathiasjakobsen.dk/om/): background, career and way of working
 - [Cases](https://mathiasjakobsen.dk/cases/): products and internal systems built for morˢ, VoiceArchive, Fliva and Arnsbo Group
 - [Tech stack](https://mathiasjakobsen.dk/tech-stack/): technologies used in production, preferred choices per category

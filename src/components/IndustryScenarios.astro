@@ -55,10 +55,12 @@ const scenarios = [
     link: { href: '/web-og-ehandel/', label: 'Web & e-handel' },
   },
 ];
+
+const linkClass = 'underline underline-offset-4 decoration-1 text-frost-dark dark:text-gray-100 hover:text-frost-accent dark:hover:text-gray-300 transition-colors';
 ---
 
-<section class="py-16 md:py-24">
-  <div class="max-w-4xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24">
+<section id="udfordringer" class="py-16 md:py-24 bg-white dark:bg-gray-800 border-t border-b border-gray-200 dark:border-gray-700">
+  <div class="max-w-7xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24 mr-0 sm:mr-12 lg:mr-24">
     <div class="mb-12 md:mb-16">
       <h2 class="text-3xl md:text-4xl lg:text-5xl font-light text-frost-dark dark:text-gray-100 mb-4">
         Kan du genkende din udfordring her?
@@ -68,25 +70,104 @@ const scenarios = [
       </p>
     </div>
 
-    <div class="grid md:grid-cols-2 gap-6 md:gap-8">
-      {scenarios.map((scenario) => (
-        <div class="flex flex-col bg-white dark:bg-gray-800 rounded-frost p-6 md:p-8 hover:shadow-lg transition-all duration-250 border border-gray-200 dark:border-gray-700">
-          <h3 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-3">
-            &ldquo;{scenario.quote}&rdquo;
+    <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {scenarios.map((scenario, i) => (
+        <li class="scenario relative grid overflow-hidden rounded-frost border border-gray-200 dark:border-gray-700 bg-frost-light dark:bg-gray-900">
+          <h3 class="layer p-5 pb-16 text-xl md:text-2xl font-light text-frost-dark dark:text-gray-100">
+            <button
+              type="button"
+              class="scenario-toggle cursor-help text-left after:absolute after:inset-0 after:z-20 focus:outline-none"
+              aria-expanded="false"
+              aria-controls={`scenario-${i}`}
+            >
+              &ldquo;{scenario.quote}&rdquo;
+            </button>
           </h3>
-          <p class="text-frost-accent dark:text-gray-300 mb-4">{scenario.challenge}</p>
-          <p class="text-frost-dark dark:text-gray-100 mb-6">
-            <span aria-hidden="true">→</span> {scenario.solution}
-          </p>
-          <p class="mt-auto">
-            <a href={scenario.link.href} class="text-frost-dark dark:text-gray-100 underline underline-offset-4 decoration-1">{scenario.link.label}</a>
-          </p>
-        </div>
+          <div id={`scenario-${i}`} class="scenario-solution layer z-30 pointer-events-none p-5 pb-16 bg-frost-dark dark:bg-gray-100">
+            <p class="text-sm text-gray-300 dark:text-gray-600 mb-2">{scenario.challenge}</p>
+            <p class="text-white dark:text-frost-dark"><span aria-hidden="true">→</span> {scenario.solution}</p>
+            <a href={scenario.link.href} class="pointer-events-auto absolute left-5 bottom-5 leading-8 text-white dark:text-frost-dark underline underline-offset-4 decoration-1">{scenario.link.label}</a>
+          </div>
+          <span class="scenario-icon absolute z-40 bottom-5 right-5 flex items-center justify-center w-8 h-8 rounded-full bg-frost-dark text-white dark:bg-gray-100 dark:text-frost-dark pointer-events-none" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M8 3v10M3 8h10" />
+            </svg>
+          </span>
+        </li>
       ))}
-    </div>
+    </ul>
 
-    <p class="mt-8 md:mt-12 text-lg text-frost-accent dark:text-gray-300">
-      Er jeres ikke på listen, så spørg alligevel. <a href="https://calendar.app.google/sjJBuMZGrPCXMLYH7" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 decoration-1 hover:text-frost-dark dark:hover:text-gray-100 transition-colors">Book en gratis sparring</a>, eller se <a href="/tech-stack" class="underline underline-offset-2 decoration-1 hover:text-frost-dark dark:hover:text-gray-100 transition-colors">min tech stack</a>.
+    <p class="mt-8 md:mt-12 text-lg text-frost-accent dark:text-gray-300 max-w-3xl">
+      Læs mere om <a href="/softwareudvikler/" class={linkClass}>softwareudvikling</a>, <a href="/automatisering-og-ai/" class={linkClass}>automatisering og AI</a>, <a href="/integrationer/" class={linkClass}>integrationer og API'er</a>, <a href="/web-og-ehandel/" class={linkClass}>web og e-handel</a>, <a href="/raadgiver/" class={linkClass}>teknisk rådgivning</a> og <a href="/fractional-cto/" class={linkClass}>Fractional CTO</a>.
+    </p>
+    <p class="mt-4 text-lg text-frost-accent dark:text-gray-300 max-w-3xl">
+      Er jeres udfordring ikke på listen, så spørg alligevel. <a href="https://calendar.app.google/sjJBuMZGrPCXMLYH7" target="_blank" rel="noopener noreferrer" class={linkClass}>Book en gratis sparring</a>, eller se <a href="/tech-stack" class={linkClass}>min tech stack</a>.
     </p>
   </div>
 </section>
+
+<style>
+  /* Quote and solution share one grid cell, so the card fits the longest and never changes height */
+  .layer {
+    grid-area: 1 / 1;
+  }
+
+  /* On the card, since the open solution covers the button */
+  .scenario:has(.scenario-toggle:focus-visible) {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  /* The solution grows out of the plus icon */
+  .scenario-solution {
+    clip-path: circle(0 at calc(100% - 2.25rem) calc(100% - 2.25rem));
+    visibility: hidden;
+    transition: clip-path 0.5s ease, visibility 0s 0.5s;
+  }
+
+  .scenario-icon svg {
+    transition: transform 0.5s ease;
+  }
+
+  .scenario:has([aria-expanded='true']) .scenario-solution {
+    clip-path: circle(150% at calc(100% - 2.25rem) calc(100% - 2.25rem));
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .scenario:has([aria-expanded='true']) .scenario-icon svg {
+    transform: rotate(45deg);
+  }
+
+  /* Only with a real pointer: on touch, hover sticks after a tap and the card could not be closed */
+  @media (hover: hover) {
+    .scenario:hover .scenario-solution {
+      clip-path: circle(150% at calc(100% - 2.25rem) calc(100% - 2.25rem));
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    .scenario:hover .scenario-icon svg {
+      transform: rotate(45deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scenario-solution,
+    .scenario-icon svg {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const toggles = document.querySelectorAll<HTMLButtonElement>('.scenario-toggle');
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      // One open card at a time
+      toggles.forEach((other) => other.setAttribute('aria-expanded', String(other === toggle && open)));
+    });
+  });
+</script>
