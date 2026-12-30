@@ -1,17 +1,166 @@
 ---
+interface Props {
+  /** Adds the keystroke timer and the "how does this work" popover. Use once per page. */
+  detailed?: boolean;
+}
+
+const { detailed = false } = Astro.props;
 ---
 
-<div class="flex items-center gap-2">
-  <span class="relative flex items-center justify-center">
-    <span id="office-status-pulse" class="absolute w-3 h-3 rounded-full animate-pulse opacity-75"></span>
-    <span id="office-status-dot" class="relative w-2 h-2 rounded-full"></span>
-  </span>
-  <span id="office-status-text" class="text-sm text-frost-accent dark:text-gray-400">Ikke på kontoret lige nu</span>
-</div>
+{detailed ? (
+  <div>
+    <div class="flex flex-wrap items-center gap-x-2 min-h-[2.5rem] content-start sm:min-h-0">
+      <button
+        type="button"
+        popovertarget="live-status-info"
+        class="live-status-trigger inline-flex items-center gap-2 text-sm text-frost-accent dark:text-gray-400 hover:text-frost-dark dark:hover:text-gray-100 transition-colors underline decoration-dotted decoration-1 underline-offset-4"
+      >
+        <span class="live-dot" data-live-dot aria-hidden="true"></span>
+        <span data-live-text>Ikke på kontoret lige nu</span>
+        <span class="sr-only">, læs hvordan min status virker</span>
+      </button>
+      <span data-live-timer hidden class="text-sm tabular-nums text-frost-accent dark:text-gray-400"></span>
+      <span data-live-announce role="status" class="sr-only"></span>
+    </div>
+
+    <div
+      id="live-status-info"
+      popover
+      role="dialog"
+      aria-labelledby="live-status-title"
+      class="live-status-info w-[min(26rem,calc(100vw-4rem))] rounded-frost border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 text-sm leading-relaxed text-frost-accent dark:text-gray-300 shadow-xl"
+    >
+      <h2 id="live-status-title" class="text-lg font-light text-frost-dark dark:text-gray-100">Min status er live</h2>
+      <dl class="mt-4 space-y-3">
+        <div>
+          <dt class="font-medium text-frost-dark dark:text-gray-100">Mac</dt>
+          <dd>Hvor længe det er siden, jeg sidst trykkede på en tast. Den ved ikke hvilken.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-frost-dark dark:text-gray-100">iPhone</dt>
+          <dd>Om jeg er på kontoret, på farten eller sover.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-frost-dark dark:text-gray-100">Kalender</dt>
+          <dd>Om jeg er out of office.</dd>
+        </div>
+      </dl>
+      <p class="mt-4 border-t border-gray-200 dark:border-gray-700 pt-4">
+        Min egen server samler signalerne til én status og sender den til din browser, så snart den ændrer sig. Min
+        position og hvornår jeg er tilbage, bliver ikke sendt med, og serveren gemmer ingen historik.
+      </p>
+      <p class="mt-3 text-gray-600 dark:text-gray-400">Bygget med Node, server-sent events, CloudKit og Genveje på iPhone.</p>
+    </div>
+  </div>
+) : (
+  <div class="flex items-center gap-2 text-sm text-frost-accent dark:text-gray-400">
+    <span class="live-dot" data-live-dot aria-hidden="true"></span>
+    <span data-live-text>Ikke på kontoret lige nu</span>
+  </div>
+)}
+
+<style>
+  .live-dot {
+    --dot: theme('colors.gray.400');
+    position: relative;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0 0.125rem;
+    border-radius: 9999px;
+    background: var(--dot);
+  }
+
+  .live-dot[data-tone='green'] { --dot: theme('colors.green.500'); }
+  .live-dot[data-tone='amber'] { --dot: theme('colors.amber.500'); }
+  .live-dot[data-tone='red'] { --dot: theme('colors.red.500'); }
+  .live-dot[data-tone='indigo'] { --dot: theme('colors.indigo.400'); }
+
+  .live-dot[data-tone='green']::after {
+    content: '';
+    position: absolute;
+    inset: -0.125rem;
+    border-radius: inherit;
+    background: var(--dot);
+    opacity: 0.5;
+    animation: live-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes live-pulse {
+    50% { opacity: 0.15; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot[data-tone='green']::after { animation: none; }
+  }
+
+  .live-status-trigger { anchor-name: --live-status; }
+
+  .live-status-info {
+    margin: auto;
+  }
+
+  /* Next to the status where anchors are supported and there's room, centred elsewhere. */
+  @media (min-width: 768px) {
+    @supports (position-area: bottom) {
+      .live-status-info {
+        position-anchor: --live-status;
+        position-area: bottom span-right;
+        position-try-fallbacks: flip-block;
+        margin: 0.75rem 0;
+      }
+    }
+  }
+</style>
 
 <script>
-  function updateOfficeStatus() {
-    // Office hours follow Danish time, not the visitor's clock
+  type Tone = 'green' | 'amber' | 'red' | 'indigo' | 'grey';
+
+  const STREAM_URL = `${import.meta.env.PUBLIC_STATUS_URL ?? 'https://status.notrs.dk'}/stream`;
+  const TIMER_LIMIT = 30 * 60; // seconds; the server stops sending the age here too
+  const FALLBACK_DELAY = 15_000;
+  const RECONNECT_DELAY = 60_000;
+
+  const STATES: Record<string, [text: string, tone: Tone]> = {
+    office: ['På kontoret', 'green'],
+    remote: ['Arbejder remote', 'green'],
+    keyboard: ['Ved tastaturet', 'green'],
+    away: ['Væk fra tastaturet', 'amber'],
+    moving: ['På farten', 'amber'],
+    ooo: ['Out of office', 'red'],
+    off: ['Holder fri', 'grey'],
+    sleeping: ['Sover', 'indigo'],
+  };
+
+  const dots = document.querySelectorAll<HTMLElement>('[data-live-dot]');
+  const texts = document.querySelectorAll<HTMLElement>('[data-live-text]');
+  const timer = document.querySelector<HTMLElement>('[data-live-timer]');
+  const announcer = document.querySelector<HTMLElement>('[data-live-announce]');
+
+  let isLive = false;
+  let shownText = '';
+  /** performance.now() of the last key press, so the visitor's own clock doesn't matter. */
+  let keyPressedAt: number | null = null;
+
+  function show(text: string, tone: Tone) {
+    if (text === shownText) return;
+    if (announcer && isLive && shownText) announcer.textContent = text;
+    shownText = text;
+    texts.forEach((el) => (el.textContent = text));
+    dots.forEach((el) => (el.dataset.tone = tone));
+  }
+
+  function tick() {
+    if (!timer) return;
+    const age = keyPressedAt === null ? Infinity : Math.floor((performance.now() - keyPressedAt) / 1000);
+    timer.hidden = age >= TIMER_LIMIT;
+    if (timer.hidden) return;
+    const minutes = Math.floor(age / 60);
+    timer.textContent = `sidste tastetryk for ${minutes ? `${minutes} min. ` : ''}${age % 60} sek. siden`;
+  }
+
+  /** Office hours in Danish time. Used until the live status answers, and whenever it doesn't. */
+  function showOfficeHours() {
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Copenhagen',
       weekday: 'short',
@@ -20,48 +169,71 @@
       hourCycle: 'h23',
     }).formatToParts(new Date());
     const part = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+    const minutes = Number(part('hour')) * 60 + Number(part('minute'));
+    const isOpen = !['Sat', 'Sun'].includes(part('weekday')) && minutes >= 8 * 60 + 30 && minutes < 18 * 60 + 30;
 
-    const isWeekday = !['Sat', 'Sun'].includes(part('weekday'));
-    const currentTime = Number(part('hour')) * 60 + Number(part('minute')); // Minutes since midnight
+    isLive = false;
+    keyPressedAt = null;
+    show(isOpen ? 'På kontoret' : 'Ikke på kontoret lige nu', isOpen ? 'green' : 'grey');
+    tick();
+  }
 
-    const officeStart = 8 * 60 + 30; // 08:30
-    const officeEnd = 18 * 60 + 30; // 18:30
+  let source: EventSource | null = null;
+  let fallbackTimer: number | undefined;
+  let reconnectTimer: number | undefined;
 
-    const isInOffice = isWeekday && currentTime >= officeStart && currentTime < officeEnd;
+  function disconnect() {
+    source?.close();
+    source = null;
+    clearTimeout(fallbackTimer);
+    clearTimeout(reconnectTimer);
+    fallbackTimer = undefined;
+  }
 
-    // Update all instances on the page
-    const statusDots = document.querySelectorAll('#office-status-dot');
-    const statusPulses = document.querySelectorAll('#office-status-pulse');
-    const statusTexts = document.querySelectorAll('#office-status-text');
+  function connect() {
+    disconnect();
+    source = new EventSource(STREAM_URL);
 
-    statusDots.forEach((dot) => {
-      if (isInOffice) {
-        dot.classList.add('bg-green-500');
-        dot.classList.remove('bg-red-500');
-      } else {
-        dot.classList.add('bg-red-500');
-        dot.classList.remove('bg-green-500');
+    source.onmessage = (event) => {
+      const { state, keystrokeAge } = JSON.parse(event.data);
+      if (!Object.hasOwn(STATES, state)) return;
+      clearTimeout(fallbackTimer);
+      fallbackTimer = undefined;
+      keyPressedAt = keystrokeAge === null ? null : performance.now() - keystrokeAge * 1000;
+      show(...STATES[state]);
+      isLive = true;
+      tick();
+    };
+
+    source.onerror = () => {
+      // The browser retries by itself, so a short dropout shouldn't change what's shown.
+      fallbackTimer ??= window.setTimeout(showOfficeHours, FALLBACK_DELAY);
+      if (source?.readyState === EventSource.CLOSED) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = window.setTimeout(connect, RECONNECT_DELAY);
       }
-    });
+    };
+  }
 
-    statusPulses.forEach((pulse) => {
-      if (isInOffice) {
-        pulse.classList.add('bg-green-500');
-        pulse.classList.remove('bg-red-500');
-      } else {
-        pulse.classList.add('bg-red-500');
-        pulse.classList.remove('bg-green-500');
-      }
+  function start() {
+    if (document.visibilityState === 'visible') connect();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') connect();
+      else disconnect();
     });
-
-    statusTexts.forEach((text) => {
-      text.textContent = isInOffice ? 'På kontoret' : 'Ikke på kontoret lige nu';
+    // An open stream would keep the page out of the back/forward cache.
+    window.addEventListener('pagehide', disconnect);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) connect();
     });
   }
 
-  // Update immediately
-  updateOfficeStatus();
+  showOfficeHours();
+  setInterval(() => {
+    if (isLive) tick();
+    else if (new Date().getSeconds() === 0) showOfficeHours();
+  }, 1000);
 
-  // Update every minute
-  setInterval(updateOfficeStatus, 60000);
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 </script>

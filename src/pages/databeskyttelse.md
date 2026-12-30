@@ -12,6 +12,8 @@ Her kan du læse, hvilke oplysninger jeg gemmer, når du besøger siden, skriver
 
 Jeg bruger Umami til at se, hvilke sider der bliver læst. Det kører på min egen server og registrerer blandt andet, hvilken side du besøger, hvor du kom fra, dit land og din browser- og enhedstype. Der bliver ikke sat cookies, og du bliver ikke fulgt på tværs af hjemmesider.
 
+Min live-status hentes fra min egen server, mens du har siden åben. Serveren gemmer ikke noget om dig.
+
 Vælger du mørkt eller lyst tema, bliver det gemt i din egen browser. Siden er hostet hos GitHub, som kan logge din IP-adresse af hensyn til sikkerheden.
 
 ## Når du kontakter mig
