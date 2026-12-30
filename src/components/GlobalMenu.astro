@@ -25,7 +25,7 @@ const getSizeClass = (size: string) => {
 <!-- Global Menu Overlay -->
 <div
   id="global-menu-overlay"
-  class="fixed inset-0 bg-black/20 dark:bg-black/40 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 z-40"
+  class="fixed inset-0 bg-black/20 dark:bg-black/40 backdrop-blur-md invisible opacity-0 pointer-events-none transition-[opacity,visibility] duration-300 z-40"
 >
 </div>
 
@@ -111,7 +111,7 @@ const getSizeClass = (size: string) => {
   const menuLinks = document.querySelectorAll('.global-menu-link');
 
   function openMenu() {
-    menuOverlay?.classList.remove('pointer-events-none', 'opacity-0');
+    menuOverlay?.classList.remove('pointer-events-none', 'opacity-0', 'invisible');
     menuPanel?.classList.remove('translate-x-full');
     document.body.style.overflow = 'hidden';
     // Notify that menu is open
@@ -119,7 +119,7 @@ const getSizeClass = (size: string) => {
   }
 
   function closeMenu() {
-    menuOverlay?.classList.add('pointer-events-none', 'opacity-0');
+    menuOverlay?.classList.add('pointer-events-none', 'opacity-0', 'invisible');
     menuPanel?.classList.add('translate-x-full');
     document.body.style.overflow = '';
     // Notify that menu is closed
