@@ -13,7 +13,7 @@ export const heroCopy: [HeroCopy, ...HeroCopy[]] = [
   {
     title: "Produkt- og softwareudvikling, digitalisering og tech rådgivning til SMV'er.",
     subtitle:
-      'AI, automatisering, udvikling fra A-Z, implementering, forandringsledelse og på ryggen af 15 år erfarings some softwareudvikler, CTO og CEO.',
+      'AI, automatisering, udvikling fra A-Z, implementering, forandringsledelse og på ryggen af 16 års erfaring som softwareudvikler, CTO og CEO.',
   },
   {
     title: 'Din virksomheds egen tech-chef og udvikler. Uden at ansætte nogen.',
