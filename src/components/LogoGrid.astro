@@ -1,50 +1,79 @@
 ---
 // Add your client logos to public/logos/ directory as SVG files
 // The logos will automatically invert colors between light/dark mode
+// Set caseId (file name in src/content/cases) to link a logo to its case
 const logos = [
   { name: 'Efektive', file: '/logos/Efektive.svg', width: 454, height: 99 },
   { name: 'Adapt Studio', file: '/logos/Adapt.svg', width: 173, height: 32 },
   { name: 'morˢ coffee', file: '/logos/Mors.svg', width: 1333, height: 371 },
   { name: 'Omsorg A/S', file: '/logos/Omsorg.svg', width: 551, height: 331 },
-  { name: 'VoiceArchive', file: '/logos/VoiceArchive.svg', width: 454, height: 73 },
+  { name: 'VoiceArchive', file: '/logos/VoiceArchive.svg', width: 454, height: 73, caseId: 'platform' },
   { name: 'Arnsbo Group', file: '/logos/AG.svg', width: 711, height: 127 },
-  { name: 'Spotify', file: '/logos/Spotify.svg', width: 559, height: 168 },
+  { name: 'Spotify', file: '/logos/Spotify.svg', width: 559, height: 168, caseId: 'kundeportal' },
   { name: 'M2 Film', file: '/logos/M2.webp', width: 171, height: 192 },
   { name: 'Fliva', file: '/logos/Fliva.svg', width: 92, height: 26 },
   { name: 'ADRENALINE Studios', file: '/logos/ADRENALINE.svg', width: 450, height: 100 },
-  { name: '3P Learning', file: '/logos/3P.svg', width: 1549, height: 378 },
+  { name: 'Telenor', file: '/logos/Telenor.svg', width: 224, height: 86 },
 ];
 ---
 
-<section id="logo-grid" class="py-16 md:py-24 bg-white dark:bg-gray-800 border-t border-b border-gray-200 dark:border-gray-700">
+<section id="logo-grid" class="py-16 md:py-24">
   <div class="max-w-4xl px-4 sm:px-6 lg:px-8 ml-4 sm:ml-12 lg:ml-24">
     <div class="mb-12 md:mb-16 space-y-4">
       <h2 class="text-3xl md:text-4xl lg:text-5xl font-light text-frost-dark dark:text-gray-100 mb-4">
         Vil du i godt selskab?
       </h2>
       <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
-        Jeg har arbejdet sammen med både startups, SMV'er og etablerede virksomheder. Nogle gange som udvikler, andre gange som CTO, direktør eller advisor.
+        Jeg har arbejdet med både startups, SMV- og enterprise virksomheder. Spørg dem bare, og hils fra Math-IT-as 👨🏻‍💻
       </p>
-      <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
-        Spørg dem bare, og hils fra Math-IT-as 👋🏻
-      <p>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 md:gap-8">
-      {logos.map((logo) => (
-        <div class="flex items-center justify-center p-6 bg-frost-light dark:bg-gray-900 rounded-frost border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-250">
-          <img
-            src={logo.file}
-            alt={logo.name}
-            title={logo.name}
-            width={logo.width}
-            height={logo.height}
-            loading="lazy"
-            decoding="async"
-            class="w-full h-auto max-h-12 object-contain opacity-60 dark:opacity-70 hover:opacity-100 dark:hover:opacity-100 transition-opacity duration-250 logo-invert"
-          />
-        </div>
-      ))}
+      {logos.map((logo) => {
+        const Tile = logo.caseId ? 'a' : 'div';
+        const linkProps = logo.caseId ? { href: `/cases/${logo.caseId}/`, 'aria-label': `${logo.name}: Gå til case` } : {};
+        return (
+          <Tile
+            {...linkProps}
+            class:list={[
+              'group relative flex items-center justify-center p-6 bg-white dark:bg-gray-800 rounded-frost border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-250',
+              logo.caseId ? 'cursor-pointer' : 'cursor-default',
+            ]}
+          >
+            <img
+              src={logo.file}
+              alt={logo.name}
+              title={logo.name}
+              width={logo.width}
+              height={logo.height}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto max-h-12 object-contain opacity-60 dark:opacity-70 group-hover:opacity-100 dark:group-hover:opacity-100 transition-opacity duration-250 logo-invert"
+            />
+            {logo.caseId && (
+              <span
+                class="absolute top-2 right-2.5 flex items-center gap-1 text-xs leading-none text-frost-accent dark:text-gray-400 group-hover:text-frost-dark dark:group-hover:text-gray-100 group-focus-visible:text-frost-dark dark:group-focus-visible:text-gray-100 transition-colors duration-250"
+                aria-hidden="true"
+              >
+                <span class="whitespace-nowrap font-[system-ui,sans-serif] font-bold text-[10px] leading-none uppercase tracking-wide opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition duration-250 motion-reduce:transition-none">
+                  Gå til case
+                </span>
+                <svg
+                  class="w-3 h-3 group-hover:rotate-45 group-focus-visible:rotate-45 transition-transform duration-250 motion-reduce:transition-none"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M2.5 9.5l7-7M4 2.5h5.5V8" />
+                </svg>
+              </span>
+            )}
+          </Tile>
+        );
+      })}
     </div>
   </div>
 </section>
