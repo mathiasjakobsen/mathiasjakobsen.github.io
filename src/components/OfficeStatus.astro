@@ -2,7 +2,7 @@
 import { liveStates } from '../data/liveStates';
 
 interface Props {
-  /** Adds the typing wave and the popover with the keystroke timer and how it works. Use once per page. */
+  /** Adds the popover with the keystroke timer and how it works. Use once per page. */
   detailed?: boolean;
 }
 
@@ -17,12 +17,10 @@ const { detailed = false } = Astro.props;
         popovertarget="live-status-info"
         class="live-status-trigger inline-flex items-center gap-2 text-sm text-frost-accent dark:text-gray-400 hover:text-frost-dark dark:hover:text-gray-100 transition-colors underline decoration-dotted decoration-1 underline-offset-4"
       >
-        <span class="live-dot" data-live-dot aria-hidden="true"></span>
+        <span class="live-dot" data-live-dot aria-hidden="true"><i></i><i></i><i></i></span>
         <span data-live-text>Ikke på kontoret lige nu</span>
         <span class="sr-only">, læs hvordan min status virker</span>
       </button>
-      {/* Keeps its space when still, so what comes after never moves */}
-      <span data-live-wave class="live-wave text-frost-accent dark:text-gray-400" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span data-live-announce role="status" class="sr-only"></span>
     </div>
 
@@ -45,8 +43,8 @@ const { detailed = false } = Astro.props;
             </li>
           ))}
           <li>
-            <span class="live-wave" data-level="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="font-medium text-frost-dark dark:text-gray-100">Bølgen</span>
+            <span class="live-dot" data-tone="green" data-typing="2" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="font-medium text-frost-dark dark:text-gray-100">Tre prikker</span>
             <span>Skriver lige nu</span>
           </li>
         </ul>
@@ -74,7 +72,7 @@ const { detailed = false } = Astro.props;
   </div>
 ) : (
   <div class="flex items-center gap-2 text-sm text-frost-accent dark:text-gray-400">
-    <span class="live-dot" data-live-dot aria-hidden="true"></span>
+    <span class="live-dot" data-live-dot aria-hidden="true"><i></i><i></i><i></i></span>
     <span data-live-text>Ikke på kontoret lige nu</span>
   </div>
 )}
@@ -144,45 +142,43 @@ const { detailed = false } = Astro.props;
     .live-dot::after { animation: none !important; }
   }
 
-  /* Faster typing gives a faster and taller wave. */
-  .live-wave {
-    --speed: 1.4s;
-    --low: 0.2;
-    --high: 0.5;
-    display: inline-flex;
+  /* Typing: three bouncing dots in place of the dot, faster when I type faster.
+     They stick out evenly on both sides, so the text next to them doesn't move. */
+  .live-dot i { display: none; }
+
+  .live-dot[data-typing]:not([data-typing='0']) {
+    display: flex;
     align-items: center;
+    justify-content: center;
     gap: 2px;
-    height: 0.875rem;
-    /* Solid bars look darker than thin letters in the same colour */
-    opacity: 0.75;
-    visibility: hidden;
+    background: none;
   }
 
-  .live-wave[data-level]:not([data-level='0']) { visibility: visible; }
+  .live-dot[data-typing='1'] { --speed: 1.4s; }
+  .live-dot[data-typing='2'] { --speed: 1s; }
+  .live-dot[data-typing='3'] { --speed: 0.65s; }
+  .live-dot[data-typing]:not([data-typing='0'])::after { content: none; }
 
-  .live-wave[data-level='2'] { --speed: 0.9s; --high: 0.75; }
-  .live-wave[data-level='3'] { --speed: 0.5s; --low: 0.3; --high: 1; }
-
-  .live-wave i {
-    width: 2px;
-    height: 100%;
-    border-radius: 1px;
-    background: currentColor;
-    transform: scaleY(var(--high));
-    animation: live-wave var(--speed) ease-in-out infinite alternate;
+  .live-dot[data-typing]:not([data-typing='0']) i {
+    display: block;
+    flex: none;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--dot);
+    animation: live-typing var(--speed) ease-in-out calc(var(--speed) * var(--order, 0)) infinite;
   }
 
-  .live-wave i:nth-child(2) { animation-delay: calc(var(--speed) * -0.7); }
-  .live-wave i:nth-child(3) { animation-delay: calc(var(--speed) * -0.3); }
-  .live-wave i:nth-child(4) { animation-delay: calc(var(--speed) * -1.2); }
+  .live-dot i:nth-child(2) { --order: 0.15; }
+  .live-dot i:nth-child(3) { --order: 0.3; }
 
-  @keyframes live-wave {
-    from { transform: scaleY(var(--low)); }
-    to { transform: scaleY(var(--high)); }
+  @keyframes live-typing {
+    0%, 60%, 100% { transform: none; opacity: 0.5; }
+    30% { transform: translateY(-3px); opacity: 1; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .live-wave i { animation: none; }
+    .live-dot[data-typing]:not([data-typing='0']) i { animation: none; }
   }
 
   .live-legend li {
@@ -199,7 +195,6 @@ const { detailed = false } = Astro.props;
     top: 0.4375rem;
   }
 
-  .live-legend .live-wave { position: relative; top: 0.25rem !important; }
   .live-legend .live-dot::before,
   .live-legend .live-dot::after { animation: none; }
 
@@ -233,7 +228,6 @@ const { detailed = false } = Astro.props;
   const dots = document.querySelectorAll<HTMLElement>('[data-live-dot]');
   const texts = document.querySelectorAll<HTMLElement>('[data-live-text]');
   const activity = document.querySelector<HTMLElement>('[data-live-activity]');
-  const wave = document.querySelector<HTMLElement>('[data-live-wave]');
   const announcer = document.querySelector<HTMLElement>('[data-live-announce]');
 
   let isLive = false;
@@ -252,8 +246,8 @@ const { detailed = false } = Astro.props;
   }
 
   function tick() {
-    if (!activity || !wave) return;
-    wave.dataset.level = String(typingLevel);
+    dots.forEach((el) => (el.dataset.typing = String(typingLevel)));
+    if (!activity) return;
     const age = keyPressedAt === null ? Infinity : Math.floor((performance.now() - keyPressedAt) / 1000);
     activity.hidden = age >= TIMER_LIMIT;
     if (activity.hidden) return;
