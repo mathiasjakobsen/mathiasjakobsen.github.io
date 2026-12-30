@@ -5,7 +5,6 @@ export interface AiUseCase {
   human: string;
 }
 
-// The first three are also shown on the front page.
 export const aiUseCases: AiUseCase[] = [
   {
     title: 'Bogføring af bilag',

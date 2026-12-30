@@ -1,16 +1,9 @@
 ---
 import { aiUseCases } from '../data/aiUseCases';
-
-interface Props {
-  limit?: number;
-}
-
-const { limit } = Astro.props;
-const items = aiUseCases.slice(0, limit);
 ---
 
 <ul class="grid gap-6 md:gap-8">
-  {items.map((item) => (
+  {aiUseCases.map((item) => (
     <li class="bg-white dark:bg-gray-800 rounded-frost p-6 md:p-8 border border-gray-200 dark:border-gray-700">
       <h3 class="text-2xl font-light text-frost-dark dark:text-gray-100 mb-5">{item.title}</h3>
       <dl class="grid md:grid-cols-3 gap-5 md:gap-8">
