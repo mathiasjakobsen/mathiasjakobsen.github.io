@@ -120,14 +120,30 @@ const canonicalUrl = canonicalPath ? `${siteUrl}${canonicalPath}` : Astro.url.hr
     <!-- Umami: self-hosted, cookieless analytics -->
     <script is:inline defer src="https://umami.notrs.dk/script.js" data-website-id="f4293547-80dc-4dc4-8da4-e8ce5749bb40" data-domains="mathiasjakobsen.dk"></script>
 
-    <!-- Dark mode: prevent flash -->
+    <!-- Theme: follows the system unless the visitor has picked the opposite. Inline to prevent flash -->
     <script is:inline>
       (function() {
-        var theme = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (theme === 'dark' || (!theme && prefersDark)) {
-          document.documentElement.classList.add('dark');
+        var KEY = 'theme-override';
+        var root = document.documentElement;
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function apply() {
+          var override = localStorage.getItem(KEY);
+          root.classList.toggle('dark', override ? override === 'dark' : systemDark.matches);
         }
+
+        // The old key was also written without a choice being made, so it can't be trusted
+        localStorage.removeItem('theme');
+        apply();
+        systemDark.addEventListener('change', apply);
+
+        document.addEventListener('theme:toggle', function() {
+          var dark = !root.classList.contains('dark');
+          // Toggling back to the system theme means following the system again
+          if (dark === systemDark.matches) localStorage.removeItem(KEY);
+          else localStorage.setItem(KEY, dark ? 'dark' : 'light');
+          apply();
+        });
       })();
     </script>
   </head>

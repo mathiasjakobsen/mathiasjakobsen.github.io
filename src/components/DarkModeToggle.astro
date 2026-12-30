@@ -38,40 +38,8 @@
 </button>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const toggle = document.getElementById('dark-mode-toggle');
-
-    console.log('Dark mode toggle found:', toggle);
-
-    function setDarkMode(isDark) {
-      console.log('Setting dark mode to:', isDark);
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-      }
-    }
-
-    // Initialize theme from localStorage or system preference
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setDarkMode(true);
-    }
-
-    // Toggle on click
-    if (toggle) {
-      toggle.addEventListener('click', function(e) {
-        e.preventDefault();
-        console.log('Toggle clicked!');
-        const isDark = document.documentElement.classList.contains('dark');
-        setDarkMode(!isDark);
-      });
-    } else {
-      console.error('Dark mode toggle button not found!');
-    }
+  // Theme state lives in Layout.astro
+  document.getElementById('dark-mode-toggle')?.addEventListener('click', () => {
+    document.dispatchEvent(new Event('theme:toggle'));
   });
 </script>

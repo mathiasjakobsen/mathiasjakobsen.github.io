@@ -146,9 +146,7 @@
         });
         break;
       case 'theme':
-        document.documentElement.classList.toggle('dark');
-        const isDark = document.documentElement.classList.contains('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        document.dispatchEvent(new Event('theme:toggle'));
         break;
     }
   }
