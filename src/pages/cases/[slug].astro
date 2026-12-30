@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import Button from '../../components/Button.astro';
+import ContactButton from '../../components/ContactButton.astro';
 import '../../styles/prose.css';
 
 export async function getStaticPaths() {
@@ -76,7 +76,7 @@ const facts = [
           <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
             Sidder I med noget, der ligner? Så ring eller skriv.
           </p>
-          <Button href="/kontakt">Kom i kontakt</Button>
+          <ContactButton />
         </div>
 
         <p class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700 text-lg text-frost-accent dark:text-gray-300">

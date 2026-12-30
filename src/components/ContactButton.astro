@@ -1,0 +1,16 @@
+---
+// The contact CTA everywhere on the site. Leads to /kontakt/, or to the booking calendar with `booking`.
+import type { ComponentProps } from 'astro/types';
+import Button from './Button.astro';
+
+interface Props extends Pick<ComponentProps<typeof Button>, 'size' | 'class'> {
+  booking?: boolean;
+}
+
+const { booking = false, ...rest } = Astro.props;
+const target = booking
+  ? { href: 'https://calendar.app.google/sjJBuMZGrPCXMLYH7', external: true, label: 'Gratis sparring' }
+  : { href: '/kontakt/', external: false, label: 'Kom i kontakt' };
+---
+
+<Button href={target.href} external={target.external} {...rest}><slot>{target.label}</slot></Button>

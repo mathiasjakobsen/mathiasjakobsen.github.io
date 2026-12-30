@@ -1,5 +1,7 @@
 ---
+import ContactButton from './ContactButton.astro';
 import OfficeStatus from './OfficeStatus.astro';
+import { heroCopy } from '../data/heroCopy';
 
 const currentYear = new Date().getFullYear();
 
@@ -44,7 +46,7 @@ const legalLinks = [
       <div class="space-y-6">
         <h2 class="text-xl font-light mb-4 text-frost-dark dark:text-gray-100">Mathias Lynnerup Jakobsen</h2>
         <p class="text-frost-accent dark:text-gray-300 leading-relaxed">
-          Produkt- og softwareudvikling, ekstern ledelse og rådgivning til små og mellemstore virksomheder.
+          {heroCopy[0].title}
         </p>
         <address class="text-frost-accent dark:text-gray-300 not-italic">
           <a
@@ -106,14 +108,7 @@ const legalLinks = [
             </li>
           ))}
           <li class="pt-4">
-            <a
-              href="https://calendar.app.google/sjJBuMZGrPCXMLYH7"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-block px-6 py-3 bg-frost-dark dark:bg-gray-800 text-white rounded-frost hover:bg-frost-accent dark:hover:bg-gray-700 transition-all duration-250 hover:scale-105"
-            >
-              Gratis sparring
-            </a>
+            <ContactButton booking />
           </li>
         </ul>
       </div>

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Button from '../components/Button.astro';
+import ContactButton from '../components/ContactButton.astro';
 
 const timeline = [
   { period: '2025 –', title: 'Selvstændig, JKBSN ApS', text: 'Fractional CTO, rådgiver og softwareudvikler for små og mellemstore virksomheder.' },
@@ -82,7 +82,7 @@ const linkClass = 'underline underline-offset-2 decoration-1 hover:text-frost-da
           <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
             Vil du vide mere, eller har du et projekt, du gerne vil vende? Så giver jeg gerne en kop kaffe.
           </p>
-          <Button href="/kontakt">Kom i kontakt</Button>
+          <ContactButton />
         </div>
       </div>
     </section>

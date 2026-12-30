@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Button from '../components/Button.astro';
+import ContactButton from '../components/ContactButton.astro';
 
 interface Tool {
   name: string;
@@ -172,7 +172,7 @@ const graveyard: Tool[] = [
           <p class="text-lg md:text-xl text-frost-accent dark:text-gray-300 max-w-3xl">
             Skal I vælge stack, eller er I i tvivl om den, I har? Så lad os tage en snak.
           </p>
-          <Button href="/kontakt">Kom i kontakt</Button>
+          <ContactButton />
         </div>
       </div>
     </section>

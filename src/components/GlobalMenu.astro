@@ -1,4 +1,6 @@
 ---
+import ContactButton from './ContactButton.astro';
+
 const menuItems = [
   { href: '/', label: 'Hjem', size: 'large' },
   { href: '/om', label: 'Om', size: 'large' },
@@ -81,14 +83,7 @@ const getSizeClass = (size: string) => {
 
       <!-- CTA Button -->
       <div class="mt-12">
-        <a
-          href="https://calendar.app.google/sjJBuMZGrPCXMLYH7"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-block px-8 py-4 bg-frost-dark dark:bg-gray-800 text-white rounded-frost hover:bg-frost-accent dark:hover:bg-gray-700 transition-all duration-250 hover:scale-105 hover:shadow-lg global-menu-link"
-        >
-          Gratis sparring
-        </a>
+        <ContactButton booking class="global-menu-link" />
       </div>
     </nav>
 

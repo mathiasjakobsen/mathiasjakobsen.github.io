@@ -83,9 +83,13 @@ const linkClass = 'underline underline-offset-4 decoration-1 text-frost-dark dar
               &ldquo;{scenario.quote}&rdquo;
             </button>
           </h3>
-          <div id={`scenario-${i}`} class="scenario-solution layer z-30 pointer-events-none p-5 pb-16 bg-frost-dark dark:bg-gray-100">
-            <p class="text-sm text-gray-300 dark:text-gray-600 mb-2">{scenario.challenge}</p>
-            <p class="text-white dark:text-frost-dark"><span aria-hidden="true">→</span> {scenario.solution}</p>
+          <div id={`scenario-${i}`} class="scenario-solution layer z-30 pointer-events-none bg-frost-dark dark:bg-gray-100">
+            <div class="min-h-0 overflow-hidden">
+              <div class="p-5 pb-16">
+                <p class="text-sm text-gray-300 dark:text-gray-600 mb-2">{scenario.challenge}</p>
+                <p class="text-white dark:text-frost-dark"><span aria-hidden="true">→</span> {scenario.solution}</p>
+              </div>
+            </div>
             <a href={scenario.link.href} class="pointer-events-auto absolute left-5 bottom-5 leading-8 text-white dark:text-frost-dark underline underline-offset-4 decoration-1">{scenario.link.label}</a>
           </div>
           <span class="scenario-icon absolute z-40 bottom-5 right-5 flex items-center justify-center w-8 h-8 rounded-full bg-frost-dark text-white dark:bg-gray-100 dark:text-frost-dark pointer-events-none" aria-hidden="true">
@@ -107,7 +111,7 @@ const linkClass = 'underline underline-offset-4 decoration-1 text-frost-dark dar
 </section>
 
 <style>
-  /* Quote and solution share one grid cell, so the card fits the longest and never changes height */
+  /* Quote and solution share one grid cell, so on desktop the card fits the longest and never changes height */
   .layer {
     grid-area: 1 / 1;
   }
@@ -123,6 +127,19 @@ const linkClass = 'underline underline-offset-4 decoration-1 text-frost-dark dar
     clip-path: circle(0 at calc(100% - 2.25rem) calc(100% - 2.25rem));
     visibility: hidden;
     transition: clip-path 0.5s ease, visibility 0s 0.5s;
+  }
+
+  /* On mobile the closed card is only as tall as the quote, and grows with the solution */
+  @media (max-width: 767.98px) {
+    .scenario-solution {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: clip-path 0.5s ease, grid-template-rows 0.5s ease, visibility 0s 0.5s;
+    }
+
+    .scenario:has([aria-expanded='true']) .scenario-solution {
+      grid-template-rows: 1fr;
+    }
   }
 
   .scenario-icon svg {
@@ -142,6 +159,7 @@ const linkClass = 'underline underline-offset-4 decoration-1 text-frost-dark dar
   /* Only with a real pointer: on touch, hover sticks after a tap and the card could not be closed */
   @media (hover: hover) {
     .scenario:hover .scenario-solution {
+      grid-template-rows: 1fr;
       clip-path: circle(150% at calc(100% - 2.25rem) calc(100% - 2.25rem));
       visibility: visible;
       transition-delay: 0s;
@@ -161,13 +179,16 @@ const linkClass = 'underline underline-offset-4 decoration-1 text-frost-dark dar
 </style>
 
 <script>
+  const mobile = window.matchMedia('(max-width: 767.98px)');
   const toggles = document.querySelectorAll<HTMLButtonElement>('.scenario-toggle');
 
   toggles.forEach((toggle) => {
     toggle.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') !== 'true';
-      // One open card at a time
-      toggles.forEach((other) => other.setAttribute('aria-expanded', String(other === toggle && open)));
+      toggle.setAttribute('aria-expanded', String(open));
+      // One open card at a time, except on mobile, where a card collapsing above would make the page jump
+      if (mobile.matches) return;
+      toggles.forEach((other) => other !== toggle && other.setAttribute('aria-expanded', 'false'));
     });
   });
 </script>

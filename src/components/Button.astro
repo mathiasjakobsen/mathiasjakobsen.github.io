@@ -2,15 +2,22 @@
 interface Props {
   href: string;
   external?: boolean;
+  size?: 'sm' | 'md';
+  class?: string;
 }
 
-const { href, external = false } = Astro.props;
+const { href, external = false, size = 'md', class: className } = Astro.props;
 const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const sizeClass = { sm: 'px-3 sm:px-4 py-2 text-sm leading-5', md: 'px-8 py-3' }[size];
 ---
 
 <a
   href={href}
-  class="inline-block px-8 py-3 bg-frost-dark dark:bg-gray-800 text-white rounded-frost hover:bg-frost-accent dark:hover:bg-gray-700 transition-all duration-250 hover:scale-105 hover:shadow-lg"
+  class:list={[
+    'inline-block whitespace-nowrap bg-frost-dark dark:bg-gray-800 text-white rounded-frost hover:bg-frost-accent dark:hover:bg-gray-700 transition-all duration-250 hover:scale-105 hover:shadow-lg',
+    sizeClass,
+    className,
+  ]}
   {...externalAttrs}
 >
   <slot />
