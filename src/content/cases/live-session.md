@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 8
 title: Vær med, når der bliver optaget
 product: Live Session
 client: VoiceArchive

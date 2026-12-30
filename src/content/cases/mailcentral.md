@@ -1,5 +1,5 @@
 ---
-order: 12
+order: 13
 title: Automatiske mails, som ikke kræver en udvikler at rette
 product: E-mail-platform
 client: Arnsbo Group

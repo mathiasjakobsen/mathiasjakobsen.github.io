@@ -29,7 +29,7 @@ Omsorg A/S, VoiceArchive, Arnsbo Group, Spotify, M2 Film, Fliva, ADRENALINE Stud
 
 - [Home](https://mathiasjakobsen.dk/): client logos, common client challenges
 - [About Mathias](https://mathiasjakobsen.dk/om/): background, career and way of working
-- [Cases](https://mathiasjakobsen.dk/cases/): products and internal systems built for morˢ, VoiceArchive, Fliva and Arnsbo Group
+- [Cases](https://mathiasjakobsen.dk/cases/): products and internal systems built for morˢ, Omsorg A/S, VoiceArchive, Fliva and Arnsbo Group
 - [Tech stack](https://mathiasjakobsen.dk/tech-stack/): technologies used in production, preferred choices per category
 - [Contact](https://mathiasjakobsen.dk/kontakt/): contact information
 - [Technical advisory](https://mathiasjakobsen.dk/raadgiver/): system and vendor choices, architecture reviews, due diligence

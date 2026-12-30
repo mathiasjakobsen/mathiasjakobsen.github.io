@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 title: Onboarding af nye speakere
 product: Speaker onboarding
 client: VoiceArchive
