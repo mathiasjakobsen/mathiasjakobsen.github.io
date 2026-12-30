@@ -20,8 +20,9 @@ const [copy] = heroCopy;
           {copy.subtitle}
         </p>
 
-        <div class="space-y-2 md:space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-2 md:gap-3 lg:gap-2">
           <OfficeStatus detailed />
+          <span class="hidden lg:inline text-sm text-frost-accent dark:text-gray-400" aria-hidden="true">⋅</span>
           <div class="flex flex-col md:flex-row items-start md:items-center gap-2 text-sm text-frost-accent dark:text-gray-400">
             <a href="tel:+4593967688" class="hover:text-frost-dark dark:hover:text-gray-100 transition-colors text-sm hover:underline underline-offset-2 decoration-1">
               +45 93 96 76 88

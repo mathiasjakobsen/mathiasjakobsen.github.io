@@ -86,12 +86,42 @@ const { detailed = false } = Astro.props;
     animation: live-pulse 2s ease-in-out infinite;
   }
 
+  /* Sleeping: two z's drifting up instead of the dot */
+  .live-dot[data-tone='indigo'] {
+    width: 0.875rem;
+    background: none;
+  }
+
+  .live-dot[data-tone='indigo']::before,
+  .live-dot[data-tone='indigo']::after {
+    content: 'z';
+    position: absolute;
+    bottom: -0.125rem;
+    left: 0;
+    font: 700 0.6875rem/1 system-ui, sans-serif;
+    color: var(--dot);
+    animation: live-snooze 3s ease-in-out infinite;
+  }
+
+  .live-dot[data-tone='indigo']::after {
+    bottom: 0.1875rem;
+    left: 0.4375rem;
+    font-size: 0.875rem;
+    animation-delay: 0.5s;
+  }
+
   @keyframes live-pulse {
     50% { opacity: 0.15; }
   }
 
+  @keyframes live-snooze {
+    0%, 100% { opacity: 0.25; transform: translateY(0.125rem); }
+    50% { opacity: 1; transform: translateY(-0.0625rem); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .live-dot[data-tone='green']::after { animation: none; }
+    .live-dot::before,
+    .live-dot::after { animation: none !important; }
   }
 
   .live-status-trigger { anchor-name: --live-status; }
@@ -155,8 +185,9 @@ const { detailed = false } = Astro.props;
     const age = keyPressedAt === null ? Infinity : Math.floor((performance.now() - keyPressedAt) / 1000);
     timer.hidden = age >= TIMER_LIMIT;
     if (timer.hidden) return;
-    const minutes = Math.floor(age / 60);
-    timer.textContent = `sidste tastetryk for ${minutes ? `${minutes} min. ` : ''}${age % 60} sek. siden`;
+    // Always mm:ss, so the text keeps its width while it counts
+    const twoDigits = (value: number) => String(value).padStart(2, '0');
+    timer.textContent = `sidste tastetryk for ${twoDigits(Math.floor(age / 60))}:${twoDigits(age % 60)} siden`;
   }
 
   /** Office hours in Danish time. Used until the live status answers, and whenever it doesn't. */
